@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceria and Oxygen Vacancies | Christian Andrade</title>
+<meta name="description" content="Platinum-doped ceria models at PNNL: oxygen vacancy formation, hydrogen chemistry and agreement with X-ray data.">
+<meta name="theme-color" content="#0e3a42">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE   professional and warm: a scientist's portfolio that explains itself, plain words first, detail second
+   IDEA    a lab notebook spread: the bench (warm, experimental) facing the supercomputer (cool, computational)
+   PICTURE CPK ball models in SVG: ruthenium clusters on MgO drifting in a night-lab hero; one moving model per project
+   COLOUR  split-complementary: petrol teal #0E3A42 (30%), coral #F26B4F accent (10%), white and stone neutrals (60%)
+   TYPE    Archivo 800 display, Atkinson Hyperlegible text, JetBrains Mono for code only
+   LAYOUT  hero: model full-bleed with the title in its quiet corner; phone: title, model, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c181c);--ink:light-dark(#10232a,#e6eeee);--muted:light-dark(#4d5e64,#a3b5b6);--line:light-dark(#e2ded6,#22383d);--panel:light-dark(#f6f3ee,#12242a);--panel2:light-dark(#fbfaf7,#0f1f24);--teal:light-dark(#0f7c80,#6fd3cf);--coral:#f26b4f;--coralink:light-dark(#b8432e,#ff8f75);--petrol:#0e3a42;--petrol2:#0a2c33;--petrol3:#155059;--rim:light-dark(rgba(16,35,42,.32),rgba(255,255,255,.5));--bar:light-dark(#a9b4b6,#55686c);--expbg:light-dark(#fde7e1,#47231a);--expink:light-dark(#8a2e1c,#ffb4a3);--compbg:light-dark(#dcf1f0,#113f3e);--compink:light-dark(#0b5c5f,#8fe3df)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .45em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.22}
+h4{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+main:focus{outline:none}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.dark{background:var(--petrol);color:#fff}
+.dark a{color:#9fe6e2}
+.dark :focus-visible{outline-color:#fff}
+.dark .muted,.dark p.sub{color:#c9dcdc}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,6vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.flush{padding-top:0}
+.tint{background:var(--panel)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{top:12px}
+.muted{color:var(--muted)}
+.intro{font-size:19px;max-width:60ch}
+.at{stroke:var(--rim);stroke-width:1}
+
+/* header */
+.site-head{background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:30}
+@media(min-width:900px){.site-head{position:sticky;top:0}}
+.head-in{max-width:1240px;margin:auto;padding:6px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:52px;color:var(--ink);text-decoration:none;font:800 19px/1 Archivo,system-ui,sans-serif;letter-spacing:-.01em}
+.brand svg{width:36px;height:36px;flex:none}
+.nav{display:flex;gap:2px;list-style:none;margin:0;padding:3px 3px 6px;overflow-x:auto;scrollbar-width:none}
+.nav li{flex:none}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+.nav a:hover{background:var(--panel)}
+.nav a[aria-current]{background:var(--petrol);color:#fff}
+.nav a.cta{background:var(--coral);color:#10232a}
+@media(max-width:800px){.head-in nav{width:100%}.nav{margin-inline:-12px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.nav li:last-child{padding-right:28px}}
+
+/* buttons and chips */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid currentColor;font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;text-decoration:none;white-space:nowrap;background:transparent;color:inherit;cursor:pointer}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#10232a}
+.btn.coral:hover{background:#ff8466;border-color:#ff8466}
+.dark .btn:not(.coral){color:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;line-height:1.2;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.chip.exp{background:var(--expbg);color:var(--expink)}
+.chip.comp{background:var(--compbg);color:var(--compink)}
+.chip.bridge{background:linear-gradient(90deg,var(--expbg),var(--compbg));color:var(--ink)}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.dark .chip{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 14px}
+.tags li{font-size:14px;line-height:1.3;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.dark .tags li{background:transparent;border-color:rgba(255,255,255,.3);color:#e6f2f2}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 78% 72%,#1a525b 0%,#0e3a42 50%,#071f24 100%);color:#fff}
+.hero-in{position:relative;max-width:1240px;margin:auto;padding:clamp(40px,6vw,84px) max(5vw,16px) clamp(32px,4vw,52px)}
+.hero-text{max-width:600px}
+.hero h1{margin-bottom:.3em}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:34em;color:#d6e8e7}
+.avail{display:inline-flex;align-items:center;gap:10px;font-weight:700;margin:0;color:#fff}
+.avail::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:var(--coral);box-shadow:0 0 0 4px rgba(242,107,79,.25)}
+.hero-fig{margin:22px calc(-1*max(5vw,16px)) 0;height:clamp(280px,48vw,460px)}
+.hero-fig svg{display:block;width:100%;height:100%}
+.hero svg .at{stroke:rgba(255,255,255,.35)}
+.hero svg text{font:700 18px "Atkinson Hyperlegible",system-ui,sans-serif;fill:#e9f6f5;paint-order:stroke;stroke:#0e3a42;stroke-width:5px;stroke-linejoin:round}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+.bob{animation:bob 4.8s ease-in-out infinite alternate}
+.bob.d1{animation-delay:-1.2s}.bob.d2{animation-delay:-2.4s}.bob.d3{animation-delay:-3.6s}
+@media(max-width:599px){.hero svg text{display:none}}
+@media(min-width:1100px){.hero{min-height:clamp(640px,84svh,820px)}.hero-in{position:static}.hero-text,.btns.hb{position:relative;z-index:1}.hero-fig{position:absolute;inset:0;margin:0;height:auto}}
+
+/* section heads */
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:28px}
+.sec-head h2{margin:0}
+.sec-head p{margin:0;max-width:52ch;color:var(--muted)}
+.dark .sec-head p{color:#c9dcdc}
+
+/* about */
+.about{display:grid;gap:32px 56px}
+@media(min-width:900px){.about{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.bio p{font-size:18px}
+.glance{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.glance dl{margin:0;display:grid;gap:14px}
+.glance dt{font-weight:700;font-size:15px;color:var(--muted)}
+.glance dd{margin:2px 0 0}
+
+/* two sides */
+.sides{display:grid;gap:18px;margin-bottom:30px}
+@media(min-width:860px){.sides{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.side{border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 18px;align-items:start}
+.side.exp{background:var(--expbg)}
+.side.comp{background:var(--compbg)}
+.side svg{grid-row:span 3;width:76px;height:76px}
+.side h3{margin:0;color:var(--ink)}
+.side p{margin:0;font-size:16px}
+.side ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.lens button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.lens button:hover{border-color:var(--teal)}
+.lens button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.lens .count{font-size:13px;opacity:.75}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.dot.exp{background:var(--coral)}
+.dot.comp{background:#1f9ea0}
+.dot.bridge{background:linear-gradient(90deg,var(--coral) 50%,#1f9ea0 50%)}
+.cards{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.card:has(.go:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+.card[hidden]{display:none}
+.th{display:block;aspect-ratio:2/1;background:radial-gradient(120% 100% at 70% 80%,#1a525b,#0e3a42 60%,#0a2c33);color-scheme:dark;--panel:#0e3a42;--ink:#e9f6f5;--muted:#b9d3d2;--teal:#6fd3cf;--rim:rgba(255,255,255,.4);--bg:#123f47;--line:rgba(255,255,255,.25)}
+.th.warm{background:radial-gradient(120% 100% at 70% 80%,#5a2f24,#3a1f19 60%,#2a1612);--panel:#3a1f19;--bg:#4a2a22}
+.th svg{display:block;width:100%;height:100%}
+.th text,.th .ln{display:none}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.cb .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ctx{font-size:15px;color:var(--muted);margin:0 0 6px}
+.cb p{font-size:16px}
+.go{margin-top:auto;font-weight:700}
+.go::after{content:"";position:absolute;inset:0;border-radius:20px}
+.go:focus-visible{outline:none}
+
+/* bridge loop */
+.loop{display:grid;gap:28px 48px;align-items:center}
+@media(min-width:960px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.loop-fig{position:relative;max-width:520px;margin:auto;width:100%}
+.loop-fig svg{display:block;width:100%;height:auto}
+.loop-fig text{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:#fff}
+.stage{cursor:pointer}
+.stage circle.pad{fill:var(--petrol3);stroke:rgba(255,255,255,.35);stroke-width:2;transition:fill .2s}
+.stage.on circle.pad{fill:var(--coral);stroke:#fff}
+.stage.on text{fill:#10232a}
+.stage:focus-visible{outline:none}
+.stage:focus-visible circle.pad{stroke:#fff;stroke-width:4}
+.loop-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px}
+.loop-panel h3{color:#fff;margin-bottom:8px}
+.loop-panel ul{margin:0;padding-left:1.1em}
+.loop-panel li{margin-bottom:8px;color:#dbeceb}
+.loop-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.loop-tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.loop-tabs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#10232a}
+
+/* ventures and community */
+.pipeline{list-style:none;margin:8px 0 26px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));counter-reset:p}
+.pipeline li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px;font-size:15px;line-height:1.35}
+.pipeline li b{display:block;font:700 16px/1.2 Archivo,system-ui,sans-serif;margin-bottom:4px}
+.pipeline li::after{content:"";position:absolute;right:-9px;top:50%;width:14px;height:14px;border-top:3px solid var(--coral);border-right:3px solid var(--coral);transform:translateY(-50%) rotate(45deg);z-index:1}
+.pipeline li:last-child::after{display:none}
+@media(max-width:620px){.pipeline li::after{display:none}}
+.venture{display:grid;gap:22px 48px}
+@media(min-width:900px){.venture{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
+.bigstat{font:800 clamp(52px,7vw,84px)/1 Archivo,system-ui,sans-serif;color:var(--coralink);letter-spacing:-.03em;margin:0}
+.comm{display:grid;gap:22px}
+@media(min-width:900px){.comm{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.feature{background:var(--panel2);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.feature .pic{background:linear-gradient(180deg,#e7f3f6,#d3e9ee);padding:14px}
+:root[data-theme=dark] .feature .pic{background:linear-gradient(180deg,#14303a,#0f262e)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feature .pic{background:linear-gradient(180deg,#14303a,#0f262e)}}
+.feature .pic svg{display:block;width:100%;height:auto}
+.feature .pic text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.feature .body{padding:20px 22px 22px}
+.stack{display:grid;gap:18px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--panel2)}
+.mini p{font-size:16px;margin-bottom:.6em}
+
+/* lab teaser */
+.teaser{display:grid;gap:22px 48px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+@media(min-width:900px){.teaser{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.teaser svg{display:block;width:100%;height:auto;max-height:320px}
+.labpic text{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+
+/* numbers */
+.stats{display:grid;gap:30px 22px;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}}
+.stat b{display:block;font:800 clamp(36px,4vw,50px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;color:#ff9b82;white-space:nowrap}
+.stat span{display:block;margin-top:8px;font-size:17px;line-height:1.4;color:#fff}
+.stat small{display:block;margin-top:6px;font-size:14px;color:#c9dcdc}
+
+/* artifacts */
+.arts{list-style:none;margin:0;padding:0}
+.art{display:grid;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.art:last-child{border-bottom:1px solid var(--line)}
+@media(min-width:880px){.art{grid-template-columns:8em minmax(0,1.15fr) minmax(0,1fr)}}
+.kind{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin:2px 0 0}
+.kind::before{content:"";width:14px;height:14px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff 0,var(--k) 58%)}
+.art h3{font-size:19px;margin:0 0 6px}
+.meta{font-size:15px;color:var(--muted);margin:0}
+.shows{margin:0 0 6px;font-size:16px}
+.award{display:block;font-weight:700;color:var(--coralink);font-size:15px;margin-top:6px}
+
+/* journey */
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.path li{position:relative;display:grid;gap:2px 24px;padding:0 0 22px 44px}
+@media(min-width:760px){.path li{grid-template-columns:8em minmax(0,1fr)}}
+.path li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--d,#0f7c80) 58%,color-mix(in srgb,var(--d,#0f7c80),#000 30%) 100%)}
+.yr{font-weight:700;white-space:nowrap}
+.path p{margin:0}
+
+/* contact and footer */
+.contact{display:grid;gap:24px 56px}
+@media(min-width:900px){.contact{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}}
+.reach{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.reach li{display:grid;gap:2px}
+.reach b{font-size:15px;color:#c9dcdc}
+.reach a{font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.site-foot{border-top:1px solid var(--line)}
+.foot-in{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 44px;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.foot-in p{margin:0;max-width:96ch}
+
+/* case studies */
+.cs-head{background:radial-gradient(120% 120% at 85% 80%,#17606a,#0e3a42 55%,#0a2c33)}
+.cs-head.warm{background:radial-gradient(120% 120% at 85% 80%,#6b3427,#3f221b 55%,#2a1612)}
+.crumb{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-bottom:8px}
+.cs-grid{display:grid;gap:24px 48px}
+.cs-pic{display:none}
+@media(min-width:960px){.cs-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}.cs-pic{display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden}}
+.cs-head h1{font-size:clamp(36px,5vw,60px);max-width:15em}
+.ctxline{font-weight:700;margin:0 0 8px;color:#fff}
+.people{margin:0 0 12px;color:#c9dcdc;font-size:16px}
+.sum{font-size:clamp(18px,1.5vw,20px);max-width:42em;color:#e3f0ef}
+.cs-head .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ex-grid{display:grid;gap:28px 44px}
+@media(min-width:960px){.ex-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.ex-fig{position:sticky;top:96px}}
+.ex-fig{margin:0}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{width:15px;height:15px;border-radius:50%;flex:none;border:1px solid var(--rim)}
+.note{font-size:15px;color:var(--muted);margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{all:unset;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px 14px;width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.step:hover{border-color:var(--teal)}
+.step:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.step[aria-pressed=true]{border-color:var(--teal);background:var(--panel)}
+.step .n{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:radial-gradient(circle at 35% 30%,#8ad8d4 0,#1f9ea0 55%,#0b5257 100%)}
+.warmsteps .step .n{background:radial-gradient(circle at 35% 30%,#ffc0b0 0,#f26b4f 55%,#9c3624 100%)}
+.step strong{font:700 18px/1.25 Archivo,system-ui,sans-serif;padding-top:7px}
+.step .t{font-size:16px;line-height:1.5;color:var(--muted)}
+.step[aria-pressed=true] .t{color:var(--ink)}
+.ex-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ex-nav button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.ex-nav button:disabled{opacity:.4;cursor:default}
+.science{display:grid;gap:28px 44px}
+@media(min-width:960px){.science{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.eqs{display:grid;gap:14px}
+.eq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;overflow-x:auto}
+.eq b{display:block;font-size:15px;margin-bottom:6px}
+.eq math{font-size:1.18em}
+.eq p{font-size:15px;color:var(--muted);margin:8px 0 0}
+.energy{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 16px 12px}
+.energy h3{margin:4px 6px 4px}
+.energy .note{margin:0 6px 8px}
+.efig{position:relative;height:300px}
+.efig svg{position:absolute;inset:0;width:100%;height:100%}
+.efig text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.efig .curve{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linecap:round}
+.efig .level{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.efig .axis{stroke:var(--muted);stroke-width:1.5}
+.efig .ghost{fill:none;stroke:var(--bar);stroke-width:2.5;stroke-dasharray:6 6}
+.efig .marker{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.estates{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 6px 0;padding:0}
+.estates button{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.estates button[aria-pressed=true]{border-color:var(--teal);background:var(--compbg);color:var(--compink)}
+.edesc{margin:10px 6px 4px;font-size:15px;min-height:3em}
+.toggle{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:2px 6px 6px}
+.toggle button{min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--petrol);color:#fff}
+.eng ul{margin:0;padding-left:1.1em}
+.eng li{margin-bottom:.55em}
+.eng h3{margin-top:4px}
+.cols3{display:grid;gap:30px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.skills-h{margin-top:36px}
+.pager{border-top:1px solid var(--line)}
+.pager .pos{font-weight:700;color:var(--muted);margin:0 0 12px}
+.pager-row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pager a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.pager a:hover{border-color:var(--teal)}
+.pager span{display:block;font-size:15px;color:var(--muted)}
+.pager strong{font:700 19px/1.25 Archivo,system-ui,sans-serif}
+.pager .next{text-align:right}
+
+/* ball-model scenes */
+.scene text{font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.scene text.in{font-size:13px;fill:#10232a;stroke:none}
+.scene text.big{font:800 26px Archivo,system-ui,sans-serif;fill:var(--teal)}
+.scene text.cur{fill:var(--teal)}
+.scene text.chip{font:800 14px Archivo,system-ui,sans-serif;fill:#fff;stroke:none}
+.scene .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.scene .ar{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.scene .arw{fill:none;stroke:var(--coral);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.scene .dash{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}
+.scene .vac{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4}
+.scene .ring{fill:none;stroke:var(--teal);stroke-width:2.6}
+.scene .box{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.scene .box.on{stroke:var(--teal);stroke-width:4}
+.scene .route{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.scene .pin{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round}
+.scene .tick{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.scene .lens{fill:none;stroke:var(--ink);stroke-width:3.5}
+.scene .handle{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.scene .db{fill:var(--bg);stroke:var(--teal);stroke-width:3}
+.scene .tube{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.scene .heat{fill:#e2622b}
+.scene .pipe{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.scene .peak{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+.scene .stem{fill:#8cb369;stroke:#3d5c2a;stroke-width:2}
+.scene .leaf{fill:#5f9446;stroke:#3d5c2a;stroke-width:2}
+.scene .cut{fill:#efe8c8;stroke:#3d5c2a;stroke-width:2}
+.scene .ring2{fill:none;stroke:#9a8f5a;stroke-width:1.5}
+.scene .bolt{fill:#f5cd3b;stroke:#6b5a1e;stroke-width:1.5}
+.scene .hot{fill:#e2622b;opacity:.85}
+.scene .plate{fill:var(--muted);opacity:.55}
+.scene .items>*{transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s ease}
+.scene.still .items>*{transition:none}
+
+/* code */
+.code{background:#0b252b;color:#e3eeee;border-radius:18px;overflow:hidden;border:1px solid #1d4048;margin:0 0 18px}
+.code header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#0e3038;border-bottom:1px solid #1d4048;font-size:14px}
+.code header b{font-weight:700;color:#cfe5e4}
+.code header span{display:flex;gap:8px;flex-wrap:wrap}
+.code .run{background:var(--coral);border-color:var(--coral);color:#10232a}
+.code button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3d6a72;background:transparent;color:#e3eeee;font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55;tab-size:4}
+.code .kw{color:#ff9b82}.code .st{color:#b9e88f}.code .cm{color:#86a9ad;font-style:italic}.code .nu{color:#f5cd3b}.code .fn{color:#7fd8f2}
+.console{background:#06191d;color:#c8f0d8;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;padding:12px 16px;border-radius:14px;min-height:5em;white-space:pre-wrap;overflow-x:auto;margin:10px 0 0}
+
+/* charts and tools */
+.race{margin:0;padding:24px clamp(18px,3vw,32px);border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.race h2{font-size:clamp(24px,2.6vw,32px)}
+.race p{margin:0;color:var(--muted);font-size:15px}
+.rows{display:grid;gap:16px;margin-top:22px}
+.rr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;align-items:center;gap:6px 16px}
+.rl{font-size:16px;font-weight:700}
+.rt{position:relative;height:30px;background:linear-gradient(var(--line),var(--line)) 34.9% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 61.9% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 78.5% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 90.9% 0/1px 100% no-repeat}
+.rb{height:100%;border-radius:0 6px 6px 0;background:var(--bar)}
+.rb.after{background:var(--teal)}
+.rv{font-weight:700;white-space:nowrap;font-size:17px}
+.ticks{position:relative;height:22px;font-size:14px;color:var(--muted)}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.tickrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;gap:6px 16px;margin-top:6px}
+.tickrow::after{content:"~2 months";visibility:hidden;font-weight:700}
+@media(max-width:640px){.rr,.tickrow{grid-template-columns:minmax(0,1fr) max-content}.rl{grid-column:1/-1}.tickrow>span:first-child{display:none}}
+.calc{display:grid;gap:22px 40px}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.sliders{display:grid;gap:12px}
+.sl{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.sl label{font-weight:700}
+.sl output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.result .big2{font:800 48px/1 Archivo,system-ui,sans-serif;margin:4px 0}
+.result .cat{font-weight:700;font-size:17px}
+.meter{height:12px;border-radius:999px;background:linear-gradient(90deg,#c0392b,#e67e22 30%,#f1c40f 50%,#7cb342 72%,#1f9ea0);position:relative;margin:12px 0 4px}
+.meter i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transition:left .3s}
+.wqi{display:grid;gap:18px;align-items:center;margin-top:8px}
+@media(min-width:900px){.wqi{grid-template-columns:minmax(0,1fr) 40px auto 40px minmax(0,1.15fr)}}
+.params{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.params li{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.flow{width:40px;height:40px;color:var(--muted);margin:auto;display:block}
+@media(max-width:899px){.flow{transform:rotate(90deg)}}
+.score{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;font-weight:700;line-height:1.25;color:#fff;margin:auto;background:radial-gradient(circle at 35% 30%,#8fd0d5 0,#1f9ea0 45%,#0b5257 100%)}
+.river{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.river svg{display:block;width:100%;height:auto}
+.river text,.plant text{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+
+/* adsorption lab */
+.lab-grid{display:grid;gap:22px 32px}
+@media(min-width:1000px){.lab-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}}
+.ptable{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px}
+.el{all:unset;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr auto;min-height:74px;padding:6px 8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+.el small{font-size:12px;color:var(--muted)}
+.el b{font:800 24px/1 Archivo,system-ui,sans-serif;align-self:center}
+.el span{font-size:12px;color:var(--muted)}
+.el:hover{border-color:var(--teal)}
+.el:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.el[aria-pressed=true]{border-color:var(--teal);background:var(--compbg)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.picker button{min-height:44px;min-width:56px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.picker button[aria-pressed=true]{border-color:var(--coral);background:var(--expbg);color:var(--expink)}
+.lab h3{margin:18px 0 6px;font-size:18px}
+.surface{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.surface svg{display:block;width:100%;height:auto}
+.surface text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.readout{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));margin:14px 0}
+.readout div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.readout small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.readout b{display:block;font:800 26px/1.15 Archivo,system-ui,sans-serif;white-space:nowrap}
+.readout span{display:block;font-size:13px;color:var(--muted)}
+.scatter{position:relative;height:300px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.scatter svg{position:absolute;inset:0;width:100%;height:100%}
+.scatter text{font:13px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--muted)}
+.scatter text.lab{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.scatter .grid{stroke:var(--line);stroke-width:1}
+.scatter .fit{stroke:var(--teal);stroke-width:2.5;stroke-dasharray:7 5}
+.scatter .pt{fill:var(--bar);stroke:var(--panel);stroke-width:2}
+.scatter .pt.sel{fill:var(--coral)}
+.scatter .pred{fill:none;stroke:var(--coral);stroke-width:2.5}
+.compare{display:grid;gap:8px;margin:10px 0 0}
+.cmp{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content;gap:8px;align-items:center;font-size:14px}
+.cmp .tr{height:16px;background:var(--line);border-radius:999px;position:relative}
+.cmp .tr i{position:absolute;top:0;bottom:0;right:0;border-radius:999px;background:var(--teal)}
+.cmp .tr i.x{background:var(--coral)}
+.cmp output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:520px){.cmp{grid-template-columns:minmax(0,1fr) max-content}.cmp>span:first-child{grid-column:1/-1}}
+
+/* cv */
+.resume{max-width:900px;margin:auto}
+.rtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:16px}
+.resume h1{font-size:clamp(36px,5vw,52px);margin-bottom:.2em}
+.rhl{font-weight:700;margin:0 0 4px}
+.rcontact{margin:0;overflow-wrap:anywhere}
+.rsec{margin-top:34px}
+.rsec>h2{font-size:22px;letter-spacing:.01em;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.role{margin-bottom:18px}
+.role-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px}
+.role-h h3{font-size:18px;margin:0}
+.when{font-size:15px;color:var(--muted);white-space:nowrap}
+.org{font-style:italic;color:var(--muted);margin:0 0 4px}
+.role ul,.rlist{margin:6px 0 0;padding-left:1.15em}
+.role li,.rlist li{margin-bottom:6px}
+.skills{display:grid;gap:10px;margin:0}
+.skills div{display:grid;gap:0 16px}
+@media(min-width:760px){.skills div{grid-template-columns:12.5em minmax(0,1fr)}}
+.skills dt{font-weight:700}
+.skills dd{margin:0}
+.cvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin:6px 0 10px}
+.cmpt{border-collapse:collapse;width:100%;min-width:720px;font-size:16px}
+.cmpt th,.cmpt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmpt thead th{background:var(--panel);font-size:15px}
+.cmpt tbody tr:last-child>*{border-bottom:0}
+.stackbar{height:18px;margin:10px 6px 6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.stackbar i{display:block;height:100%;border-radius:6px;background:repeating-linear-gradient(90deg,#8a63d2 0 6px,#d6402f 6px 12px);transition:width .3s}
+.meter i.m{background:var(--bg);border:2px solid var(--ink);width:8px}
+.aldcalc .result{background:transparent;border:0;padding:0}
+@media(prefers-reduced-motion:reduce){.stackbar i{transition:none}}
+
+/* photos and press */
+.photo{margin:0}
+.photo img{display:block;width:100%;height:auto;border-radius:18px;object-fit:cover}
+.photo figcaption,.cs-pic.photo figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+.dark .cs-pic.photo figcaption{color:#c9dcdc}
+.photo.tall img{aspect-ratio:3/4;object-position:center 35%}
+.cs-pic.photo{display:block;aspect-ratio:auto;overflow:visible;border-radius:0;margin:0}
+.cs-pic.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 32%;border-radius:20px}
+@media(max-width:959px){.cs-pic.photo{max-width:560px}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.me img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--teal)}
+.me b{display:block;font:800 19px/1.2 Archivo,system-ui,sans-serif}
+.me span{display:block;font-size:15px;color:var(--muted)}
+.ven-media{display:grid;gap:22px;margin-top:30px}
+@media(min-width:900px){.ven-media{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start}}
+.press{background:#fbf8f1;color:#1d1d1b;border:1px solid #d9d2c3;border-radius:6px;padding:20px 22px;font-family:Georgia,"Times New Roman",serif}
+.press .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:2px solid #1d1d1b;padding-bottom:6px;margin-bottom:12px;font:14px/1.3 Georgia,serif;color:#333}
+.press .mast-name{font:800 18px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;color:#111}
+.press .mast-sec{color:#2b7a3d;font:800 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.press h3{font:700 clamp(26px,3vw,36px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0 0 8px;color:#111}
+.press .deck{font-size:17px;margin:0 0 14px;color:#333}
+.press .deck b{color:#2b7a3d;font-style:italic}
+.press-grid{display:grid;gap:16px}
+@media(min-width:640px){.press-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.press figure{margin:0}
+.press img{display:block;width:100%;height:auto}
+.press figcaption{font-size:13px;color:#555;margin-top:6px;font-style:italic}
+.press p{font-size:16px;line-height:1.55;color:#222}
+.press .callout{border:2px solid #2b7a3d;border-radius:10px;padding:10px 12px;text-align:center;font-size:14px;color:#333}
+.press .callout b{display:block;font:800 30px/1.1 Archivo,system-ui,sans-serif;color:#2b7a3d}
+.press .note{color:#555;margin:6px 0 0}
+.press a{color:#1b5e7a}
+.labshot{display:grid;gap:22px 40px;align-items:center}
+@media(min-width:900px){.labshot{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.labshot .photo{max-width:420px}
+.guide{padding-left:1.3em;display:grid;gap:16px;margin:0;max-width:880px}
+.guide li{padding-left:4px}
+.guide pre{background:#0b252b;color:#e3eeee;border-radius:12px;padding:10px 14px;overflow-x:auto;font-size:13.5px;margin:8px 0 0;line-height:1.5}
+.guide code,.note code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:5px}
+.guide pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.repo{margin:0 0 18px}
+.evidence{display:grid;gap:22px;margin-top:36px}
+@media(min-width:760px){.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dark .photo figcaption{color:#c9dcdc}
+.gallery{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.eqs .photo img{border-radius:16px}
+/* site map skeleton */
+.sitemap .frame{border:2px solid var(--line);border-radius:22px;padding:14px;background:var(--bg);display:grid;gap:10px}
+.sk,.sk-head{display:block;border-radius:14px;background:var(--panel);border:2px solid transparent;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.sk:hover,.sk-head:hover{border-color:var(--teal)}
+.sk b,.sk-head b{display:block;font:700 16px/1.25 Archivo,system-ui,sans-serif}
+.sk i{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:7px;width:58%}
+.sk i+i{width:36%}
+.sk-hero{background:var(--petrol);color:#fff}
+.sk-hero i{background:rgba(255,255,255,.28)}
+.sk[aria-current],.sk-card[aria-current]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+.here{display:inline-block;align-self:flex-start;margin-top:8px;font:700 12px/1 "Atkinson Hyperlegible",system-ui,sans-serif;font-style:normal;background:var(--coral);color:#10232a;border-radius:999px;padding:4px 9px}
+.sk-work{border-radius:14px;background:var(--panel);padding:4px}
+.sk-work .sk-head{background:transparent}
+.sk-groups{display:grid;gap:12px;padding:0 10px 10px}
+@media(min-width:760px){.sk-groups{grid-template-columns:minmax(0,5fr) minmax(0,3fr)}}
+.sk-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--muted);margin:2px 0 8px}
+.sk-cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,124px),1fr))}
+.sk-card{display:flex;flex-direction:column;gap:7px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 9px 10px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;font-weight:700}
+.sk-card:hover{border-color:var(--teal)}
+.sk-card .thumb{display:block;height:28px;border-radius:7px;background:linear-gradient(120deg,#1a525b,#0e3a42)}
+.sk-card.exp .thumb{background:linear-gradient(120deg,#6b3427,#3a1f19)}
+.sk-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+/* floating back button */
+.backfab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:35;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--petrol);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.backfab.show,.backfab:focus-visible{opacity:1;transform:none;pointer-events:auto}
+.backfab:hover{background:#155059}
+@media(max-width:599px){.backfab .long{display:none}}
+.backfab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media print{.site-head,.site-foot,.no-print,.skip,.backfab{display:none!important}body{font-size:10.5pt;color:#000;background:#fff}.band{padding:0}a{color:#000;text-decoration:none}.rsec{margin-top:14px}.role{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){.scene .items>*,.efig .marker,.card,.meter i,.backfab{transition:none}.bob{animation:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="g-O" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9edc6"/><stop offset=".55" stop-color="#9BD06A"/><stop offset="1" stop-color="#638544"/></radialGradient><radialGradient id="g-Al" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d3c4ee"/><stop offset=".55" stop-color="#8A63D2"/><stop offset="1" stop-color="#583f86"/></radialGradient><radialGradient id="g-Ru" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aadadb"/><stop offset=".55" stop-color="#1F9EA0"/><stop offset="1" stop-color="#146566"/></radialGradient><radialGradient id="g-C" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#b5b6b8"/><stop offset=".55" stop-color="#3B3F45"/><stop offset="1" stop-color="#26282c"/></radialGradient><radialGradient id="g-o" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-H" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#c3c8cf"/></radialGradient><radialGradient id="g-Ce" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ce3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fcf4dd"/><stop offset=".55" stop-color="#F7E2A6"/><stop offset="1" stop-color="#9e916a"/></radialGradient><radialGradient id="g-Pt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Oc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Cat" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c0d6dd"/><stop offset=".55" stop-color="#5993A6"/><stop offset="1" stop-color="#395e6a"/></radialGradient><radialGradient id="g-Bio" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1e9d3"/><stop offset=".55" stop-color="#D9C68C"/><stop offset="1" stop-color="#8b7f5a"/></radialGradient><radialGradient id="g-Ni" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aab7e0"/><stop offset=".55" stop-color="#1F42AD"/><stop offset="1" stop-color="#142a6f"/></radialGradient><radialGradient id="g-Co" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1cddd"/><stop offset=".55" stop-color="#D97BA6"/><stop offset="1" stop-color="#8b4f6a"/></radialGradient><radialGradient id="g-Te" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d3b0"/><stop offset=".55" stop-color="#E08A2E"/><stop offset="1" stop-color="#8f581d"/></radialGradient><radialGradient id="g-Sub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Film" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ar" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#cee2ef"/><stop offset=".55" stop-color="#7FB3D5"/><stop offset="1" stop-color="#517388"/></radialGradient></defs></svg>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-head"><div class="head-in">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="at" cx="13" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="29" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="21" cy="14" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="33" cy="9" r="5" fill="url(#g-o) #D6402F"/></svg><span>Christian Andrade</span></a>
+<nav aria-label="Main"><ul class="nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#ventures">Entrepreneurship</a></li><li><a href="index.html#community">Community</a></li><li><a href="adsorption-lab.html">Adsorption lab</a></li><li><a href="cv.html">CV</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="band dark cs-head" aria-labelledby="cs-h">
+ <div class="wrap cs-grid">
+ <div>
+  <a class="crumb backbtn" href="index.html#card-ceria">Back to all work</a>
+  <div class="chips"><span class="chip comp">Computational</span><span class="chip bridge">Experiment + theory</span></div>
+  <h1 id="cs-h">How platinum-doped ceria releases oxygen and activates hydrogen</h1>
+  <p class="ctxline">Research Associate, Pacific Northwest National Laboratory, August 2025 to present</p>
+  <p class="people">With Dr. Honghong “Crystal” Shi at PNNL.</p>
+  <p class="sum">Ceria (CeO<sub>2</sub>) is a catalyst material that can release oxygen atoms and take them back, like a sponge. At PNNL I build atom-scale models of platinum-doped ceria, constrained by experimental data, to understand where oxygen leaves the surface and how hydrogen reacts on it.</p>
+  <ul class="tags"><li>Density functional theory (VASP)</li><li>Oxygen vacancies and dopants</li><li>XAS/EXAFS/STEM-constrained models</li><li>Hydrogen surface chemistry</li></ul>
+ </div>
+ <div class="cs-pic th" aria-hidden="true"><svg class="scene thumb" data-scene="ce" data-step="3" data-vb="130 120 400 300" preserveAspectRatio="xMidYMid meet" focusable="false"></svg></div>
+ </div>
+</section>
+
+<section class="band explain" data-scene="ce" aria-labelledby="ex-h">
+ <div class="wrap">
+  <h2 id="ex-h">In plain words</h2>
+  <div class="ex-grid">
+   <figure class="ex-fig">
+    <div class="fig"><svg class="scene" role="img" aria-label="Step 1 of 5: An oxygen sponge."></svg></div>
+    <figcaption>
+     <ul class="legend">
+      <li><i style="background:#E9B949"></i>Cerium</li><li><i style="background:#F7E2A6"></i>Cerium 3+ (marked 3+)</li><li><i style="background:#D6402F"></i>Oxygen</li><li><i style="background:#AEB6C1"></i>Platinum</li><li><i style="background:#FFFFFF"></i>Hydrogen</li>
+     </ul>
+     <p class="note">Simplified side view, not to scale. Choose a step to move the atoms.</p>
+    </figcaption>
+   </figure>
+   <div>
+    <ol class="steps">
+     <li><button type="button" class="step" aria-pressed="true"><span class="n" aria-hidden="true">1</span><strong>An oxygen sponge</strong><span class="t">Ceria is built from cerium (gold) and oxygen (red). Its surface can lose oxygen atoms and take them back, which makes it useful in catalysts.</span></button></li>
+     <li><button type="button" class="step" aria-pressed="false"><span class="n" aria-hidden="true">2</span><strong>Add platinum</strong><span class="t">Replacing one cerium with a platinum atom changes how easily the oxygen around it can leave.</span></button></li>
+     <li><button type="button" class="step" aria-pressed="false"><span class="n" aria-hidden="true">3</span><strong>Pull out an oxygen</strong><span class="t">When an oxygen atom leaves, it leaves a hole called a vacancy. The two electrons it leaves behind turn two cerium ions from Ce⁴⁺ into Ce³⁺.</span></button></li>
+     <li><button type="button" class="step" aria-pressed="false"><span class="n" aria-hidden="true">4</span><strong>Hydrogen visits</strong><span class="t">A hydrogen molecule splits into two atoms that hold on to surface oxygen. They can join again and leave as H₂, or leave with an oxygen as water. I map these steps for hydrogen and for deuterium, its heavier twin.</span></button></li>
+     <li><button type="button" class="step" aria-pressed="false"><span class="n" aria-hidden="true">5</span><strong>Check against experiment</strong><span class="t">A model only counts if it matches reality. My structures agreed 98% with structures measured by X-ray absorption (XAS, EXAFS) and electron microscopy (STEM).</span></button></li>
+    </ol>
+    <div class="ex-nav"><button type="button" class="prev">Previous step</button><button type="button" class="next">Next step</button></div>
+    <p class="live sr" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" aria-labelledby="sci-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="sci-h">The science, in equations</h2><p>How DFT counts the cost of a missing oxygen, and what hydrogen does next.</p></div>
+  <div class="science">
+   <div class="eqs">
+    <div class="eq"><b>Oxygen vacancy formation energy</b>
+     <math display="block"><msub><mi>E</mi><mtext>vac</mtext></msub><mo>=</mo><msub><mi>E</mi><mtext>CeO₂ with vacancy</mtext></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>E</mi><msub><mtext>O</mtext><mn>2</mn></msub></msub><mo>−</mo><msub><mi>E</mi><mtext>CeO₂</mtext></msub></math>
+     <p>Lower E<sub>vac</sub> means the surface gives up oxygen more easily. Platinum doping lowers it near the dopant.</p></div>
+    <div class="eq"><b>The same event in Kröger–Vink notation</b>
+     <math display="block"><msubsup><mtext>O</mtext><mtext>O</mtext><mo>×</mo></msubsup><mo>+</mo><mn>2</mn><msubsup><mtext>Ce</mtext><mtext>Ce</mtext><mo>×</mo></msubsup><mo>→</mo><msubsup><mtext>V</mtext><mtext>O</mtext><mrow><mo>•</mo><mo>•</mo></mrow></msubsup><mo>+</mo><mn>2</mn><msubsup><mtext>Ce</mtext><mtext>Ce</mtext><mo>′</mo></msubsup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mtext>O</mtext><mn>2</mn></msub><mo stretchy="false">(</mo><mtext>g</mtext><mo stretchy="false">)</mo></math>
+     <p>The two electrons left behind turn two Ce⁴⁺ ions into Ce³⁺ (the pale balls in the drawing).</p></div>
+    <div class="eq"><b>Hydrogen on the surface</b>
+     <math display="block"><msub><mtext>H</mtext><mn>2</mn></msub><mo stretchy="false">(</mo><mtext>g</mtext><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><msup><mtext>O</mtext><mo>*</mo></msup><mo>→</mo><mn>2</mn><msup><mtext>OH</mtext><mo>*</mo></msup><mo>→</mo><msub><mtext>H</mtext><mn>2</mn></msub><mtext>O</mtext><mo stretchy="false">(</mo><mtext>g</mtext><mo stretchy="false">)</mo><mo>+</mo><msub><mtext>V</mtext><mtext>O</mtext></msub><mo>+</mo><msup><mtext>O</mtext><mo>*</mo></msup></math>
+     <p>Hydrogen splits onto surface oxygen; the OH groups can recombine to H₂ or leave as water and create a vacancy. I map both paths for H₂ and D₂.</p></div></div>
+   <div class="energy" data-profile="ce">
+    <h3>Energy diagram: hydrogen on platinum-doped ceria</h3>
+    <p class="note">Schematic shape, not my computed values.</p>
+    <div class="efig"><svg aria-hidden="true" focusable="false"></svg></div>
+    <ul class="estates" aria-label="Reaction states"></ul>
+    <p class="edesc" aria-live="polite"></p>
+    <p class="sr">Schematic energy diagram: hydrogen gas, a weakly held molecule, a barrier to split it, two hydroxyls lower in energy, then water leaving and an oxygen vacancy.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band eng" aria-labelledby="eng-h">
+ <div class="wrap">
+  <h2 id="eng-h">For engineers</h2>
+  <div class="cols3">
+   <div>
+    <h3>The problem</h3>
+    <p>Platinum on ceria is a classic catalyst, but its active surface depends on the surface termination, where the dopant sits, and how reduced the surface is. A model that ignores experimental constraints can describe a structure that never forms.</p>
+   </div>
+   <div>
+    <h3>What I did</h3>
+    <ul>
+     <li>Built DFT (VASP) models of Pt-doped CeO<sub>2</sub> constrained by XAS, EXAFS, and STEM data from experimental collaborators.</li>
+     <li>Quantified oxygen-vacancy formation across CeO<sub>2</sub> surface terminations and how Pt doping shifts it.</li>
+     <li>Mapped multi-step energetic and kinetic profiles for H<sub>2</sub> and D<sub>2</sub> activation and recombination, identifying the reactive sites and facets.</li>
+     <li>Led cross-functional meetings with experimental scientists, turning predictions into executable experiments: temperature windows, water-formation analysis, and targeted characterization.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What came of it</h3>
+    <ul>
+     <li>98% agreement between the models and the measured structures.</li>
+     <li>Experiments planned from the models, which reduced uncertainty about the surface chemistry.</li>
+     <li>Technical reports and presentations for cross-functional teams and leadership.</li>
+    </ul>
+   </div>
+  </div>
+  <h3 class="skills-h">Skills this shows</h3>
+  <ul class="tags"><li>Density functional theory</li><li>Defect and dopant energetics</li><li>Model validation with experimental data</li><li>Reaction energetics and kinetics</li><li>Cross-functional communication</li></ul>
+ </div>
+</section>
+<nav class="band pager" aria-label="Previous and next case study"><div class="wrap"><p class="pos">Case study 2 of 8 · Computational</p><div class="pager-row"><a class="prev" href="fischer-tropsch.html"><span>← Previous case study</span><strong>Making liquid fuels with tiny metal clusters</strong></a><a class="next" href="cote.html"><span>Next case study →</span><strong>Electrocatalysis: the catalyst that rebuilds itself</strong></a></div></div></nav><nav class="band tint sitemap no-print" aria-labelledby="map-h"><div class="wrap">
+ <div class="sec-head"><h2 id="map-h">Where you are</h2><p>The whole portfolio, laid out like the home page. Your page is highlighted; choose any block to go there.</p></div>
+ <div class="frame">
+  <a class="sk sk-hero" href="index.html#top"><b>Home</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
+  <a class="sk" href="index.html#about"><b>About</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
+  <div class="sk-work has-here">
+   <a class="sk-head" href="index.html#work"><b>Work: all case studies</b></a>
+   <div class="sk-groups">
+    <div><p class="sk-label"><i class="dot comp" aria-hidden="true"></i>Computational</p><div class="sk-cards"><a class="sk-card comp" href="fischer-tropsch.html"><span class="thumb" aria-hidden="true"></span>Liquid fuels with tiny metal clusters</a><a class="sk-card comp" href="ceria.html" aria-current="page"><span class="thumb" aria-hidden="true"></span>Platinum-doped ceria and hydrogen<em class="here">You are here</em></a><a class="sk-card comp" href="cote.html"><span class="thumb" aria-hidden="true"></span>Electrocatalysis: a catalyst that rebuilds itself</a><a class="sk-card comp" href="ald.html"><span class="thumb" aria-hidden="true"></span>Painting platinum with atoms</a><a class="sk-card comp" href="umaflow.html"><span class="thumb" aria-hidden="true"></span>UMAFlow: two months to seven minutes</a></div></div>
+    <div><p class="sk-label"><i class="dot exp" aria-hidden="true"></i>Experimental</p><div class="sk-cards"><a class="sk-card exp" href="hydrogen.html"><span class="thumb" aria-hidden="true"></span>Hydrogen from banana waste</a><a class="sk-card exp" href="thin-films.html"><span class="thumb" aria-hidden="true"></span>Growing films one layer at a time</a><a class="sk-card exp" href="water.html"><span class="thumb" aria-hidden="true"></span>A report card for water</a></div></div>
+   </div>
+  </div>
+  <div class="sk-row"><a class="sk" href="index.html#bridge"><b>Experiment meets theory</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="adsorption-lab.html"><b>Adsorption lab</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
+  <div class="sk-row"><a class="sk" href="index.html#ventures"><b>Entrepreneurship</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#community"><b>Community</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#artifacts"><b>Artifacts</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
+  <div class="sk-row"><a class="sk" href="index.html#journey"><b>My path</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="cv.html"><b>CV</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#contact"><b>Contact</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
+ </div>
+</div></nav>
+<a class="backfab backbtn" href="index.html#card-ceria">← Back<span class="long">&nbsp;to where you were</span></a>
+</main>
+<footer class="site-foot"><div class="foot-in">
+<p>© 2026 Christian Andrade, Corvallis, Oregon. <a href="mailto:andradch@oregonstate.edu">andradch@oregonstate.edu</a></p>
+<p>Accessibility: semantic headings, a text description for every diagram, keyboard-friendly controls, colours checked for contrast and for colour-blind readers, and less motion when your device asks for it. Body text is set in Atkinson Hyperlegible, a typeface designed for readability. Atom drawings are simplified illustrations, not to scale.</p>
+</div></footer>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const R={O:10,Mg:15,Al:15,Ru:14,C:11,o:11,H:7,Ce:18,Ce3:18,Pt:14,Oc:12,Cat:9,Bio:8,Co:12,Te:17,Ni:4,Sub:14,Film:12,Ar:9};
+const FB={O:'#D6402F',Mg:'#9BD06A',Al:'#8A63D2',Ru:'#1F9EA0',C:'#3B3F45',o:'#D6402F',H:'#FFFFFF',Ce:'#E9B949',Ce3:'#F7E2A6',Pt:'#AEB6C1',Oc:'#D6402F',Cat:'#5993A6',Bio:'#D9C68C',Co:'#D97BA6',Te:'#E08A2E',Ni:'#1F42AD',Sub:'#AEB6C1',Film:'#E9B949',Ar:'#7FB3D5'};
+const A=(k,e,x,y,o=1,r=0)=>({k,t:'a',e,x,y,o,r});
+const T=(k,s,x,y,o=1,a='middle',c='')=>({k,t:'t',s,x,y,o,a,c});
+const P=(k,d,o=1,c='ln')=>({k,t:'p',d,o,c});
+const V=(k,x,y,o=1,r=12,c='vac')=>({k,t:'v',x,y,o,r,c});
+const B=(k,x,y,w,h,o=1,c='box')=>({k,t:'b',x,y,w,h,o,c});
+const on=b=>b?1:0;
+const f1=v=>Math.round(v*10)/10;
+const arrow=(x1,y1,x2,y2,cx,cy,both)=>{
+  cx=cx??(x1+x2)/2;cy=cy??(y1+y2)/2;
+  const hd=(px,py,qx,qy)=>{const a=Math.atan2(py-qy,px-qx);return `M${f1(px-9*Math.cos(a-.5))} ${f1(py-9*Math.sin(a-.5))}L${px} ${py}L${f1(px-9*Math.cos(a+.5))} ${f1(py-9*Math.sin(a+.5))}`;};
+  return `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`+hd(x2,y2,cx,cy)+(both?hd(x1,y1,cx,cy):'');
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={};
+
+/* Fischer–Tropsch: Ru cluster on (Al-doped) MgO turns CO + H2 into a carbon chain */
+S.ft=(s,n)=>{
+  const L=[];
+  for(let r=2;r>=0;r--)for(let i=0;i<20;i++){const k=`m${r}_${i}`;let e=(i+r)%2?'Mg':'O';if(k==='m0_13'&&s>=4)e='Al';L.push(A(k,e,15+30*i,352+30*r));}
+  [[258,326],[286,326],[314,326],[342,326],[272,302],[300,302],[328,302],[286,278],[314,278],[300,254]].forEach(([x,y],i)=>L.push(A('ru'+i,'Ru',x,y)));
+  const cC=s===0?[120,120]:s===1?[300,230]:[246,300];
+  const cO=s===0?[142,108]:s===1?[300,208]:s===2?[352,300]:[470,236];
+  const hw=s<2?[[420,170],[434,170]]:s===2?[[368,288],[368,312]]:[[486,224],[486,248]];
+  L.push(A('cc','C',...cC),A('co','o',...cO,on(s<4)),A('w1','H',...hw[0],on(s<4)),A('w2','H',...hw[1],on(s<4)));
+  L.push(A('xc','C',452,96),A('xo','o',474,104),A('xh1','H',150,200),A('xh2','H',164,200),A('xh3','H',520,232),A('xh4','H',534,232));
+  const g=on(s>=3);
+  [[228,290],[222,270],[204,260],[198,240]].forEach(([x,y],i)=>L.push(A('k'+i,'C',s>=3?x:246,s>=3?y:300,g)));
+  [[223,308],[209,292],[241,268],[227,252],[199,278],[185,262],[193,222],[211,226],[180,236]].forEach(([x,y],i)=>L.push(A('kh'+i,'H',s>=3?x:246,s>=3?y:300,g)));
+  L.push(
+    T('lru','Ru cluster',368,266,on(s<2),'start'),
+    T('lmg','MgO support',110,324,1,'start'),
+    T('lco','CO',s===0?131:318,s===0?86:212,on(s<2),s===0?'middle':'start'),
+    T('lh2','H₂',157,180),
+    T('lc','carbon stays',224,280,on(s===2),'end'),
+    T('lw',s===2?'water forms':'water',s===2?384:478,s===2?300:206,on(s===2||s===3),s===2?'start':'middle'),
+    T('lch','fuel chain (C₅₊)',224,200,on(s>=3),'start'),
+    T('lal','Al dopant',430,284,on(s>=4)),
+    T('le','e⁻',372,300,on(s>=4)),
+    P('pal','M428 293L409 340',on(s>=4)),
+    P('pe',arrow(398,344,356,316,388,318,true),on(s>=4),'ar'));
+  return {vb:n?'100 66 400 360':'0 66 600 360',items:L};
+};
+
+/* Ceria (CeO2): Pt dopant, oxygen vacancy, hydrogen, check against experiment */
+S.ce=(s,n)=>{
+  const L=[];
+  [[410,'Ce',60],[378,'Oc',40],[346,'Ce',60],[314,'Oc',40],[282,'Ce',60],[250,'Oc',40]].forEach(([y,e,x0],r)=>{
+    for(let i=0;i<(e==='Ce'?13:14);i++){let el=e,X=x0+40*i,Y=y,o=1;
+      if(r===4&&i===3&&s>=1)el='Pt';
+      if(r===4&&(i===5||i===6)&&s>=2)el='Ce3';
+      if(r===5&&i===6&&s>=2){X=360;Y=140;o=on(s===2);}
+      L.push(A(`c${r}_${i}`,el,X,Y,o));}});
+  L.push(
+    V('vac',280,250,on(s>=2)),
+    T('t5','3+',260,282,on(s>=2),'middle','in'),T('t6','3+',300,282,on(s>=2),'middle','in'),
+    P('pout','M280 236Q298 176 346 146',on(s===2),'dash'),
+    A('h1','H',s===3?320:470,s===3?230:150,on(s===3),9),A('h2','H',s===3?360:488,s===3?230:150,on(s===3),9),
+    A('h3','H',470,150,on(s===3),9),A('h4','H',488,150,on(s===3),9),
+    T('lce','cerium',140,198,on(s===0)),P('pce','M140 206L140 262',on(s===0)),
+    T('lox','oxygen',400,198,on(s===0)),P('pox','M400 206L400 236',on(s===0)),
+    T('lpt','platinum',180,176,on(s>=1&&s<4)),P('ppt','M180 184L180 262',on(s>=1&&s<4)),
+    T('lvac','vacancy',306,206,on(s===2),'start'),P('pvac','M304 212L290 238',on(s===2)),
+    T('lout','O leaves',380,140,on(s===2),'start'),
+    T('lh','H atoms on O',340,196,on(s===3)),T('lgas','H₂',479,126,on(s===3)),
+    V('r1',180,282,on(s===4),24,'ring'),V('r2',140,282,on(s===4),22,'ring'),V('r3',220,282,on(s===4),22,'ring'),
+    T('l98','98% agreement',300,150,on(s===4),'middle','big'),T('l98b','model vs. measured structure',300,180,on(s===4)));
+  return {vb:n?'100 108 400 320':'0 108 600 320',items:L};
+};
+
+/* ALD: alumina painted onto a stepped Pt surface, propane to propylene */
+S.ald=(s,n)=>{
+  const L=[];
+  for(let i=0;i<20;i++)L.push(A('ps'+i,'Pt',34+28*i,388));
+  for(let i=0;i<21;i++)L.push(A('pl'+i,'Pt',20+28*i,360));
+  for(let k=0;k<9;k++)L.push(A('pu'+k,'Pt',342+28*k,332));
+  [['Oc',316,338],['Al',334,312],['Oc',356,306],['Al',378,310],['Oc',398,306],['Oc',128,338],['Al',146,338],['Oc',164,338]]
+    .forEach(([e,x,y],i)=>L.push(A('i'+i,e,x,s>=1?y:y-150,on(s>=1))));
+  const up=s>=3?-110:0,pv=on(s===2||s===3);
+  [[452,292],[476,278],[500,292]].forEach(([x,y],i)=>L.push(A('pc'+i,'C',x,(s>=2?y:y-160)+up,pv)));
+  [[432,292],[446,274],[442,309],[464,262],[488,262],[520,292],[506,274],[510,309]].forEach(([x,y],i)=>{
+    let X=x,Y=(s>=2?y:y-160)+up,o=pv;
+    if(i===1&&s>=3){X=392;Y=206;o=on(s===3);}
+    if(i===4&&s>=3){X=406;Y=206;o=on(s===3);}
+    L.push(A('ph'+i,'H',X,Y,o));});
+  L.push(
+    T('lter','terrace',170,312,on(s===0)),
+    T('ledge','step edge',342,280,on(s===0)),P('pedge','M342 288L342 316',on(s===0)),
+    P('pa1',arrow(230,152,230,232),on(s===1),'ar'),P('pa2',arrow(470,152,470,232),on(s===1),'ar'),
+    T('lp1','Al pulse',230,134,on(s===1)),T('lp2','water pulse',470,134,on(s===1)),
+    T('lcoat','alumina coating',356,262,on(s>=1)),P('pcoat','M356 270L356 292',on(s>=1)),
+    T('lprop',s>=3?'propylene C₃H₆':'propane C₃H₈',460,s>=3?128:226,pv),
+    T('lhh','H₂',399,186,on(s===3)),
+    ...[426,454,482,510,538].map((x,i)=>V('or'+i,x,332,on(s===4),17,'ring')),
+    T('lopen','open sites',470,290,on(s===4)));
+  return {vb:n?'92 112 436 300':'0 112 600 300',items:L};
+};
+
+/* Cobalt telluride under oxygen evolution: vacancy, restructuring, O2 */
+S.cote=(s,n)=>{
+  const L=[];
+  [[400,'Co',20],[370,'Te',40],[340,'Co',20],[310,'Te',40],[280,'Co',20],[250,'Te',40]].forEach(([y,e,x0],r)=>{
+    for(let i=0;i<(e==='Te'?14:15);i++){const x=x0+40*i;let X=x,Y=y,o=1;
+      if(r===5&&i===7&&s>=2){X=318;Y=120;o=on(s===2);}
+      if(r===5&&(i===6||i===8)&&s>=3){X=i===6?x-6:x+6;}
+      L.push(A(`q${r}_${i}`,e,X,Y,o));}});
+  const w=[[180,150],[240,120],[420,140]];
+  w.forEach(([x,y],i)=>{const near=s>=1&&s<3;const X=near?x+(i===1?60:0):x,Y=near?y+40:y;
+    L.push(A('wo'+i,'o',X,Y,on(s>=1&&s<4)),A('wh'+i+'a','H',X-12,Y+9,on(s>=1&&s<4)),A('wh'+i+'b','H',X+12,Y+9,on(s>=1&&s<4)));});
+  L.push(A('ox1','Oc',300,s>=3?262:220,on(s>=3&&s<4)),A('ox2','Oc',340,s>=3?262:220,on(s>=3)),A('oh2','H',340,s>=3?240:200,on(s===3)),
+    A('ox3','Oc',s>=4?330:300,s>=4?150:262,on(s>=4)),A('ox4','Oc',s>=4?352:300,s>=4?146:262,on(s>=4)));
+  L.push(
+    V('qv',320,250,on(s>=2)),
+    T('lco2','cobalt',100,214,on(s===0)),P('pco2','M100 222L100 266',on(s===0)),
+    T('lte','tellurium',200,214,on(s===0)),P('pte','M200 222L200 234',on(s===0)),
+    T('lvolt','+ voltage',520,214,on(s>=1&&s<4)),P('bolt','M530 160L512 190L526 190L510 222L540 182L524 182L538 160Z',on(s>=1&&s<4),'bolt'),
+    T('lwat','water',180,118,on(s===1)),
+    T('ltv','Te vacancy',362,212,on(s===2),'start'),P('ptv','M360 218L330 242',on(s===2)),
+    T('lrest','restructured surface (schematic)',320,206,on(s===3)),
+    T('lo2','O₂',380,140,on(s>=4),'start'));
+  return {vb:n?'100 96 400 330':'0 96 600 330',items:L};
+};
+
+/* Thin films: ALD, CVD, evaporation (PVD), sputtering */
+S.film=(s,n)=>{
+  const L=[];
+  for(let i=0;i<20;i++)L.push(A('sb'+i,'Sub',20+30*i,384));
+  for(let i=0;i<19;i++)L.push(A('sc'+i,'Sub',35+30*i,410));
+  // ALD: one ordered layer
+  for(let i=0;i<10;i++){const x=50+60*i;L.push(A('al'+i,'Al',x,s===0?360:-40,on(s===0)),A('ao'+i,'Oc',x+30,s===0?360:-40,on(s===0)));}
+  // ALD gas molecules (precursor + water)
+  [[120,200],[300,170],[470,210]].forEach(([x,y],i)=>{L.push(A('pa'+i,'Al',x,y,on(s===0),9),A('pm'+i+'a','C',x-14,y-8,on(s===0),7),A('pm'+i+'b','C',x+14,y-8,on(s===0),7),A('pm'+i+'c','C',x,y+15,on(s===0),7));});
+  // CVD: uneven growth + gas
+  const cvd=[[40,358,1],[70,358,1],[100,358,1],[130,358,1],[160,358,1],[190,358,1],[220,358,1],[250,358,1],[280,358,1],[310,358,1],[340,358,1],[370,358,1],[400,358,1],[430,358,1],[460,358,1],[490,358,1],[520,358,1],[550,358,1],[85,334,0],[175,334,0],[265,334,0],[355,334,0],[445,334,0],[505,334,0]];
+  cvd.forEach(([x,y],i)=>L.push(A('cv'+i,'Film',x,s===1?y:y-220,on(s===1))));
+  [[150,190],[330,160],[480,200],[240,240]].forEach(([x,y],i)=>L.push(A('cg'+i,'Film',x,y,on(s===1),9),A('cg'+i+'h','C',x+14,y-8,on(s===1),7)));
+  L.push(B('heat',10,424,580,12,on(s===1),'hot'));
+  // PVD evaporation: source at top, straight paths
+  for(let i=0;i<14;i++)L.push(A('pv'+i,'Film',60+38*i,s===2?358:150,on(s===2)));
+  [[150,210],[260,250],[380,200],[470,260]].forEach(([x,y],i)=>L.push(A('pf'+i,'Film',x,y,on(s===2),10)));
+  L.push(B('crucible',220,104,160,26,on(s===2),'plate'));
+  // Sputtering: target plate, Ar ions, ejected atoms
+  for(let i=0;i<14;i++)L.push(A('sp'+i,'Film',60+38*i,s===3?358:120,on(s===3)));
+  L.push(B('target',120,100,360,22,on(s===3),'plate'));
+  [[200,170],[330,190],[420,160]].forEach(([x,y],i)=>L.push(A('ar'+i,'Ar',x,y,on(s===3)),P('pa'+i+'r',arrow(x+30,y+44,x+6,y+12),on(s===3),'arw')));
+  [[250,230],[370,250]].forEach(([x,y],i)=>L.push(A('ej'+i,'Film',x,y,on(s===3),10)));
+  L.push(
+    T('lsub','substrate',300,440-30,1),
+    T('l0','pulse 1: aluminum precursor, pulse 2: water',300,130,on(s===0)),T('l0b','one layer per cycle',300,330,on(s===0)),
+    T('l1','precursor gas reacts on a hot surface',300,130,on(s===1)),T('l1b','heater',540,420,on(s===1)),
+    T('l2','hot source',300,92,on(s===2)),T('l2b','atoms fly in straight lines',300,300,on(s===2)),
+    T('l3','target',300,88,on(s===3)),T('l3b','argon ions knock atoms loose',300,300,on(s===3)));
+  return {vb:n?'60 70 480 380':'0 70 600 380',items:L};
+};
+
+/* UMAFlow pipeline */
+const ICON=[
+  ()=>`<path d="M-24 -32H12L26 -18V32H-24Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M12 -32V-18H26" fill="none" stroke="var(--ink)" stroke-width="3"/>`+[[-10,4],[6,4],[-2,-10],[-10,18],[6,18]].map(([x,y])=>`<circle class="at" cx="${x}" cy="${y}" r="6" fill="url(#g-Ru) #1F9EA0"/>`).join(''),
+  ()=>`<path class="pin" d="M-32 30H34M-30 34V-34"/><path d="M-24 -24C-14 30 14 30 26 -14" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round"/>`+[[-20,-6],[-11,12],[0,18],[11,13],[20,0]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink)"/>`).join(''),
+  ()=>[0,1,2].map(r=>[0,1,2,3].map(i=>`<circle class="at" cx="${-27+18*i+(r%2?9:0)}" cy="${22-15*r}" r="9" fill="url(#g-Pt) #AEB6C1"${r===0?' opacity=".55"':''}/>`).join('')).join('')+`<path d="M-34 30H34" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 4"/>`,
+  ()=>`<rect x="-30" y="-22" width="60" height="44" rx="7" fill="#2b3036"/>`+[-18,-6,6,18].map(x=>`<path class="pin" d="M${x} -22v-8M${x} 22v8"/>`).join('')+[-10,10].map(y=>`<path class="pin" d="M-30 ${y}h-8M30 ${y}h8"/>`).join('')+`<text class="chip" x="0" y="0" text-anchor="middle" dominant-baseline="central">UMA</text>`,
+  ()=>`<path class="db" d="M-26 -20v40a26 8 0 0 0 52 0v-40"/><ellipse class="db" cx="0" cy="-20" rx="26" ry="8"/><path class="db" d="M-26 0a26 8 0 0 0 52 0"/>`];
+S.uf=(s,n)=>{
+  const st=n?[0,1,2,3,4].map(i=>[60,62+104*i]):[[95,105],[300,105],[505,105],[400,295],[195,295]];
+  const hw=n?44:55,sc=n?.8:1,nm=['Crystal file','Fit the crystal','Cut the surface','Screen sites','Rank and report'];
+  const L=st.map(([x,y],i)=>B('pn'+i,x-hw,y-hw,hw*2,hw*2,1,i===s?'box on':'box'));
+  const [tx,ty]=st[s],tk=n?[300,ty]:[tx,ty-hw-20];
+  L.push(A('tc','C',tk[0]-11,tk[1]),A('to','o',tk[0]+11,tk[1]));
+  st.forEach(([x,y],i)=>L.push(T('nm'+i,nm[i],n?x+hw+18:x,n?y:y+hw+24,1,n?'start':'middle',i===s?'cur':'')));
+  return {vb:n?'0 0 360 540':'0 12 600 380',
+    bg:`<path class="route" d="${n?'M60 62V478':'M95 105H505Q575 105 575 200Q575 295 400 295H195'}"/>`,
+    fg:st.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${sc})">${ICON[i]()}</g>`).join(''),items:L};
+};
+
+/* Banana biomass and steam to hydrogen over Ni/Al2O3 in a fixed-bed reactor */
+S.h2=(s,n)=>{
+  const r=n?{x:150,y:40}:{x:220,y:46},g=n?{x:196,y:378}:{x:410,y:266},b=n?{x:14,y:36}:{x:36,y:44};
+  const cx=r.x+35,by=r.y+276,L=[];
+  L.push(B('hl',r.x-16,r.y+56,16,180,s>=1?1:.22,'heat'),B('hr',r.x+70,r.y+56,16,180,s>=1?1:.22,'heat'));
+  [[-17,30],[1,24],[17,34],[-9,50],[11,52]].forEach(([dx,dy],i)=>L.push(A('bm'+i,'Bio',s>=1?cx+dx:b.x+54+dx*1.6,s>=1?r.y+dy+8:b.y+42+(i%2?-8:8))));
+  [[n?118:150,n?16:18],[n?136:168,n?22:24]].forEach(([x,y],i)=>L.push(A('st'+i,'o',s>=1?cx-14+28*i:x,s>=1?r.y+86:y,on(s>=1),7),A('st'+i+'a','H',(s>=1?cx-14+28*i:x)-9,(s>=1?r.y+86:y)+7,on(s>=1),5),A('st'+i+'b','H',(s>=1?cx-14+28*i:x)+9,(s>=1?r.y+86:y)+7,on(s>=1),5)));
+  for(let i=0;i<12;i++){const x=cx-18+18*(i%3),y=r.y+176+18*((i/3)|0);L.push(A('cat'+i,'Cat',x,y));if(i%2===0)L.push(A('ni'+i,'Ni',x+3,y-3,s>=2?1:.6));}
+  [['C',-14,112],['o',-2,106],['H',10,128],['H',20,128],['C',-16,150],['o',-4,144]].forEach(([e,dx,dy],i)=>L.push(A('ga'+i,e,cx+dx,r.y+dy,on(s>=1),e==='H'?5:7)));
+  [[-12,254],[-2,254],[8,266],[18,266]].forEach(([dx,dy],i)=>L.push(A('gb'+i,'H',cx+dx,r.y+dy,on(s>=2),5)));
+  (n?[[cx,by+40],[cx,by+80],[cx,by+120]]:[[cx+50,by+28],[cx+90,by+28],[cx+130,by+28]]).forEach(([x,y],i)=>L.push(A('p'+i+'a','H',x-5,y,on(s>=3),5),A('p'+i+'b','H',x+5,y,on(s>=3),5)));
+  L.push(
+    V('ring',cx,r.y+203,on(s===2),48,'ring'),
+    T('lban','banana stem',b.x+56,b.y+92),
+    T('lsteam','steam',n?110:150,n?40:10,on(s===0),'start'),
+    T('lheat','368 °C',r.x+96,r.y+70,on(s>=1),'start'),
+    T('lcat','Ni/Al₂O₃ bed',r.x-28,r.y+203,on(s>=2),'end'),
+    T('lgc','gas chromatograph',g.x+80,g.y-16),
+    T('lpk','H₂',g.x+48,g.y+22,on(s>=3)));
+  const bg=`<rect class="stem" x="${b.x+8}" y="${b.y+22}" width="92" height="40" rx="20"/><path class="leaf" d="M${b.x+30} ${b.y+24}Q${b.x+24} ${b.y-6} ${b.x+52} ${b.y-14}Q${b.x+50} ${b.y+10} ${b.x+30} ${b.y+24}Z"/><ellipse class="cut" cx="${b.x+100}" cy="${b.y+42}" rx="11" ry="20"/><ellipse class="ring2" cx="${b.x+100}" cy="${b.y+42}" rx="6" ry="11"/>`+
+    `<path class="ar" d="${arrow(b.x+116,b.y+30,cx,r.y-10,cx-34,b.y)}"/>`+
+    `<rect class="tube" x="${r.x}" y="${r.y}" width="70" height="276" rx="16"/>`+
+    `<path class="pipe" d="M${cx} ${by}V${g.y+(n?78:84)}H${g.x}"/>`+
+    `<rect class="tube" x="${g.x}" y="${g.y}" width="160" height="100" rx="12"/><path class="ln" d="M${g.x+14} ${g.y+84}H${g.x+146}"/>`+
+    `<path class="peak" d="M${g.x+14} ${g.y+84}H${g.x+36}Q${g.x+48} ${g.y-10} ${g.x+60} ${g.y+84}H${g.x+88}Q${g.x+96} ${g.y+50} ${g.x+104} ${g.y+84}H${g.x+120}Q${g.x+127} ${g.y+60} ${g.x+134} ${g.y+84}H${g.x+146}"/>`;
+  return {vb:n?'0 0 380 490':'0 0 600 380',bg,items:L};
+};
+
+/* keyed renderer: items keep their identity between steps, so atoms glide */
+const mk=it=>{const n=document.createElementNS(NS,{a:'circle',v:'circle',t:'text',p:'path',b:'rect'}[it.t]);n.dataset.k=it.k;if(it.t==='t')n.setAttribute('dominant-baseline','central');return n;};
+const upd=(n,it)=>{
+  if(it.t==='a'){n.setAttribute('r',it.r||R[it.e]);n.setAttribute('fill',`url(#g-${it.e}) ${FB[it.e]}`);n.setAttribute('class','at');}
+  else if(it.t==='v'){n.setAttribute('r',it.r);n.setAttribute('class',it.c);}
+  else if(it.t==='t'){if(n.textContent!==it.s)n.textContent=it.s;n.setAttribute('text-anchor',it.a);n.setAttribute('class',it.c);}
+  else if(it.t==='p'){n.setAttribute('d',it.d);n.setAttribute('class',it.c);}
+  else{n.setAttribute('width',it.w);n.setAttribute('height',it.h);n.setAttribute('rx',it.c==='box'||it.c==='box on'?12:6);n.setAttribute('class',it.c);}
+  if(it.t!=='p')n.style.transform=`translate(${it.x}px,${it.y}px)`;
+  n.style.opacity=it.o;
+};
+const layer=(svg,c,html)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class',c);if(html)g.innerHTML=html;svg.appendChild(g);return g;};
+const render=(svg,sc,s,narrow,anim)=>{
+  const d=sc(s,narrow);
+  if(svg.dataset.lay!==String(narrow)){
+    svg.textContent='';svg.dataset.lay=String(narrow);anim=false;
+    layer(svg,'bg',d.bg);layer(svg,'items');layer(svg,'fg',d.fg);}
+  svg.setAttribute('viewBox',d.vb);
+  if(!anim)svg.classList.add('still');
+  const g=svg.querySelector('.items');
+  for(const it of d.items){let el=g.querySelector(`[data-k="${it.k}"]`);if(!el){el=mk(it);g.appendChild(el);}upd(el,it);}
+  if(!anim){svg.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('still')));}
+};
+
+/* step-by-step explainers */
+for(const ex of document.querySelectorAll('.explain[data-scene]')){
+  const sc=S[ex.dataset.scene],svg=ex.querySelector('svg.scene'),box=svg.parentElement;
+  const btns=[...ex.querySelectorAll('.step')],live=ex.querySelector('.live'),prev=ex.querySelector('.prev'),next=ex.querySelector('.next');
+  let s=0,narrow=null;
+  const label=i=>`Step ${i+1} of ${btns.length}: ${btns[i].querySelector('strong').textContent}`;
+  const go=(i,anim=true,say=false)=>{
+    s=Math.max(0,Math.min(btns.length-1,i));
+    btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===s)));
+    render(svg,sc,s,narrow,anim);
+    svg.setAttribute('aria-label',`${label(s)}. ${btns[s].querySelector('.t').textContent}`);
+    prev.disabled=s===0;next.disabled=s===btns.length-1;
+    if(say&&live)live.textContent=label(s);
+  };
+  btns.forEach((b,j)=>b.addEventListener('click',()=>go(j,true,true)));
+  prev.addEventListener('click',()=>go(s-1,true,true));
+  next.addEventListener('click',()=>go(s+1,true,true));
+  const exRO=new ResizeObserver(()=>{const nw=box.clientWidth<520;if(nw!==narrow){narrow=nw;go(s,false);}});
+  exRO.observe(box);
+}
+
+/* card and header thumbnails reuse the scenes */
+for(const svg of document.querySelectorAll('svg.thumb')){
+  const sc=S[svg.dataset.scene];
+  if(!sc)continue;
+  render(svg,sc,+svg.dataset.step||0,false,false);
+  svg.setAttribute('viewBox',svg.dataset.vb);
+}
+
+/* hero framing follows the width of the band */
+const hs=document.querySelector('.hero-fig svg');
+if(hs){
+  const wide=matchMedia('(min-width:1100px)');
+  const heroRO=new ResizeObserver(()=>{
+    const w=hs.parentElement.clientWidth;
+    hs.setAttribute('viewBox',wide.matches?'0 0 1200 700':w>=600?'400 120 800 580':'520 150 680 550');
+    hs.setAttribute('preserveAspectRatio',wide.matches?'xMaxYMax slice':'xMidYMax slice');
+  });
+  heroRO.observe(hs.parentElement);
+}
+
+/* experimental / computational lens on the project grid */
+const lens=document.querySelector('.lens');
+if(lens){
+  const cards=[...document.querySelectorAll('.cards .card')],btns=[...lens.querySelectorAll('button')],live=document.querySelector('.lens-live');
+  btns.forEach(b=>{const k=b.dataset.k,n=k==='all'?cards.length:cards.filter(c=>c.dataset.kind.includes(k)).length;b.querySelector('.count').textContent=n;});
+  const pick=k=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));let n=0;cards.forEach(c=>{const show=k==='all'||c.dataset.kind.includes(k);c.hidden=!show;n+=show;});if(live)live.textContent=`${n} projects shown`;};
+  btns.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+}
+
+/* experiment-theory loop */
+const loop=document.querySelector('.loop');
+if(loop){
+  const stages=[...loop.querySelectorAll('.stage')],tabs=[...loop.querySelectorAll('.loop-tabs button')],panels=[...loop.querySelectorAll('.loop-panel [data-p]')];
+  const pick=i=>{stages.forEach((g,j)=>g.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));panels.forEach((p,j)=>p.hidden=j!==i);};
+  stages.forEach((g,i)=>{g.addEventListener('click',()=>pick(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i);}});});
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  pick(0);
+}
+
+/* energy diagrams */
+const PROFILES={
+  ft:{title:'CO activation on a Ru cluster (schematic)',states:[['CO(g)',.72,'Gas-phase CO above the cluster.'],['CO*',.36,'CO binds to Ru; the drop is the adsorption energy.'],['TS',.86,'Transition state: the barrier to break the C–O bond.',1],['C* + O*',.44,'Carbon and oxygen bound separately, ready to make water and chains.']],marks:[[0,1,'ΔE_ads'],[1,2,'E_a']]},
+  ce:{title:'Hydrogen on platinum-doped ceria (schematic)',states:[['H₂(g)',.68,'Hydrogen gas near the surface.'],['H₂*',.6,'Weakly held molecule.'],['TS',.9,'Barrier to split the H–H bond.',1],['2 OH*',.32,'Two hydrogen atoms on surface oxygen (hydroxyls).'],['H₂O(g) + V_O',.5,'Water leaves and an oxygen vacancy remains; recombination back to H₂ competes.']],marks:[[1,2,'E_a']]},
+  ald:{title:'Propane dehydrogenation on platinum (schematic)',states:[['C₃H₈(g)',.6,'Propane in the gas phase.'],['C₃H₈*',.52,'Propane held on an open Pt site.'],['TS1',.86,'First C–H bond breaks.',1],['C₃H₇* + H*',.46,'Propyl and a hydrogen atom on the surface.'],['TS2',.8,'Second C–H bond breaks.',1],['C₃H₆* + 2H*',.5,'Propylene still on the surface.'],['C₃H₆(g) + H₂(g)',.72,'Propylene and hydrogen leave.']],marks:[[1,2,'E_a1'],[3,4,'E_a2']]},
+  h2:{real:true,axis:'ΔH (kJ/mol)',states:[['C + 2H₂O',0,'Starting point: carbon from the biomass plus steam (idealized: biomass treated as pure carbon).'],['CO + H₂ + H₂O',131,'Steam gasification, C + H₂O → CO + H₂, takes in heat: about +131 kJ per mole of carbon. That is why the reactor is heated.'],['CO₂ + 2H₂',90,'The water-gas shift, CO + H₂O → CO₂ + H₂, gives back about 41 kJ/mol and makes one more H₂. Net: about +90 kJ/mol.']]},
+  oer:{title:'Oxygen evolution on an ideal catalyst',oer:true,states:[['*',0,'Clean site plus two water molecules.'],['OH*',1.23,'First proton and electron removed.'],['O*',2.46,'Second step.'],['OOH*',3.69,'Third step.'],['O₂(g)',4.92,'Oxygen leaves; four electrons in total.']]}
+};
+for(const box of document.querySelectorAll('.energy[data-profile]')){
+  const pr=PROFILES[box.dataset.profile],fig=box.querySelector('.efig'),svg=fig.querySelector('svg'),list=box.querySelector('.estates'),desc=box.querySelector('.edesc'),tog=box.querySelector('.toggle');
+  let sel=0,U=0;
+  list.innerHTML=pr.states.map((s,i)=>`<li><button type="button" aria-pressed="${i===0}">${i+1}. ${esc(s[0])}</button></li>`).join('');
+  const btns=[...list.querySelectorAll('button')];
+  const draw=()=>{
+    const W=fig.clientWidth,H=fig.clientHeight,ml=34,mr=14,mt=(pr.oer||pr.real)?54:36,mb=44,n=pr.states.length,slot=(W-ml-mr)/n,lw=Math.min(slot*.55,90);
+    let ys;
+    if(pr.oer){const vals=pr.states.map((s,i)=>s[1]-U*i);const top=4.92,bot=-0.2;ys=vals.map(v=>mt+(top-v)/(top-bot)*(H-mt-mb));}
+    else if(pr.real){const v=pr.states.map(s=>s[1]),lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.22||1;ys=v.map(x=>mt+(hi+pad-x)/(hi-lo+2*pad)*(H-mt-mb));}
+    else ys=pr.states.map(s=>mt+(1-s[1])*(H-mt-mb));
+    const xs=pr.states.map((s,i)=>ml+slot*(i+.5)),short=pr.states.some(s=>s[0].length*7.4>slot-6);
+    let out=`<path class="axis" d="M${ml-14} ${H-mb+8}V30"/><path class="axis" d="M${ml-20} 38L${ml-14} 28L${ml-8} 38"/><text x="${ml-20}" y="14" text-anchor="start">${pr.oer?'ΔG (eV)':pr.real?pr.axis:'Energy'}</text>`;
+    let path='';
+    pr.states.forEach((s,i)=>{const x=xs[i],y=ys[i];
+      if(i>0){const px=xs[i-1]+lw/2,py=ys[i-1],qx=x-lw/2;path+=`M${f1(px)} ${f1(py)}C${f1((px+qx)/2)} ${f1(py)} ${f1((px+qx)/2)} ${f1(y)} ${f1(qx)} ${f1(y)}`;}
+      if(s[3])out+=`<path class="curve" d="M${f1(x-lw/2)} ${f1(y+18)}Q${f1(x)} ${f1(y-18)} ${f1(x+lw/2)} ${f1(y+18)}"/>`;
+      else out+=`<path class="level" d="M${f1(x-lw/2)} ${f1(y)}H${f1(x+lw/2)}"/>`;
+      out+=`<text x="${f1(x)}" y="${H-mb+26}" text-anchor="middle">${short?i+1:esc(s[0])}</text>`;
+      if(pr.oer)out+=`<text x="${f1(x)}" y="${f1(y-34)}" text-anchor="middle">${(s[1]-U*i).toFixed(2)}</text>`;
+      if(pr.real)out+=`<text x="${f1(x)}" y="${f1(y-34)}" text-anchor="middle">${s[1]>0?'+':''}${s[1]}</text>`;});
+    out=`<path class="ghost" d="${path}"/>`+out;
+    (pr.marks||[]).forEach(([a,b,l])=>{const x=xs[b]-lw/2-8,y1=ys[a],y2=ys[b];out+=`<path class="axis" d="M${f1(x)} ${f1(y1)}V${f1(y2+(y2<y1?10:-10))}"/><text x="${f1(x-4)}" y="${f1((y1+y2)/2)}" text-anchor="end">${esc(l)}</text>`;});
+    const my=pr.states[sel][3]?ys[sel]-16:ys[sel]-14;
+    out+=`<g class="marker" style="transform:translate(${f1(xs[sel])}px,${f1(my)}px)"><circle r="10" fill="url(#g-Oc) #D6402F" stroke="var(--rim)"/></g>`;
+    svg.innerHTML=out;
+  };
+  const pick=i=>{sel=i;btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));desc.textContent=pr.states[i][2];draw();};
+  btns.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  if(tog)tog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{U=+b.dataset.u;tog.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();}));
+  const eRO=new ResizeObserver(draw);eRO.observe(fig);
+  pick(0);
+}
+
+/* water quality index calculator (NSF weights) */
+const wq=document.querySelector('.calc[data-wqi]');
+if(wq){
+  const P=[['Dissolved oxygen',.17],['Fecal coliforms',.16],['pH',.11],['BOD₅',.11],['Temperature change',.10],['Total phosphate',.10],['Nitrates',.10],['Turbidity',.08],['Total solids',.07]];
+  const host=wq.querySelector('.sliders'),init=[82,48,90,70,85,66,72,60,75];
+  host.innerHTML=P.map(([n,w],i)=>`<div class="sl"><label for="q${i}">${esc(n)} <span class="muted">(w ${w.toFixed(2)})</span></label><input type="range" id="q${i}" min="0" max="100" step="1" value="${init[i]}"><output for="q${i}">${init[i]}</output></div>`).join('');
+  const cat=v=>v>=91?'Excellent':v>=71?'Good':v>=51?'Medium':v>=26?'Bad':'Very bad';
+  const out=()=>{const q=P.map((p,i)=>+host.querySelector('#q'+i).value);host.querySelectorAll('output').forEach((o,i)=>o.textContent=q[i]);
+    const ar=q.reduce((s,v,i)=>s+v*P[i][1],0),mu=q.reduce((s,v,i)=>s*Math.pow(Math.max(v,1),P[i][1]),1);
+    wq.querySelector('.ar').textContent=ar.toFixed(1);wq.querySelector('.mu').textContent=mu.toFixed(1);
+    wq.querySelector('.arc').textContent=cat(ar);wq.querySelector('.muc').textContent=cat(mu);
+    wq.querySelector('.meter i.a').style.left=`calc(${ar}% - 2px)`;wq.querySelector('.meter i.m').style.left=`calc(${mu}% - 2px)`;};
+  host.addEventListener('input',out);out();
+}
+
+/* equation of state explorer (UMAFlow fits this function) */
+const eos=document.querySelector('.eosx');
+if(eos){
+  const fig=eos.querySelector('.efig'),svg=fig.querySelector('svg'),b0=eos.querySelector('#b0'),bp=eos.querySelector('#bp');
+  const bm=(v,e0,B,Bp,v0)=>{const eta=Math.pow(v0/v,2/3);return e0+9*v0*B/16*(Math.pow(eta-1,3)*Bp+Math.pow(eta-1,2)*(6-4*eta));};
+  const draw=()=>{
+    const W=fig.clientWidth,H=fig.clientHeight,ml=56,mr=16,mt=16,mb=40,V0=15,B=+b0.value/160.21766208,Bp=+bp.value;
+    eos.querySelector('.b0o').textContent=b0.value+' GPa';eos.querySelector('.bpo').textContent=(+bp.value).toFixed(1);
+    const vs=[],es=[];for(let i=0;i<=80;i++){const v=V0*(0.9+0.2*i/80);vs.push(v);es.push(bm(v,0,B,Bp,V0));}
+    const emax=Math.max(0.05,...es),X=v=>ml+(v-V0*0.9)/(V0*0.2)*(W-ml-mr),Y=e=>mt+(1-e/emax)*(H-mt-mb);
+    const pts=Array.from({length:7},(_,i)=>V0*(0.94+0.02*i));
+    let o=`<path class="axis" d="M${ml} ${H-mb}H${W-mr}M${ml} ${H-mb}V${mt}"/>`;
+    o+=`<path class="curve" d="${vs.map((v,i)=>(i?'L':'M')+f1(X(v))+' '+f1(Y(es[i]))).join('')}"/>`;
+    pts.forEach(v=>{o+=`<circle cx="${f1(X(v))}" cy="${f1(Y(bm(v,0,B,Bp,V0)))}" r="5.5" fill="var(--ink)"/>`;});
+    o+=`<circle cx="${f1(X(V0))}" cy="${f1(Y(0))}" r="9" fill="url(#g-Oc) #D6402F" stroke="var(--rim)"/>`;
+    o+=`<text x="${f1(X(V0))}" y="${f1(Y(0))-16}" text-anchor="middle">V₀</text><text x="${(W+ml)/2}" y="${H-10}" text-anchor="middle">volume per atom (Å³)</text><text x="14" y="${mt+10}" text-anchor="start">E − E₀</text>`;
+    [0.9,0.95,1,1.05,1.1].forEach(f=>{o+=`<text x="${f1(X(V0*f))}" y="${H-mb+18}" text-anchor="middle">${(V0*f).toFixed(1)}</text>`;});
+    svg.innerHTML=o;};
+  b0.addEventListener('input',draw);bp.addEventListener('input',draw);
+  const eosRO=new ResizeObserver(draw);eosRO.observe(fig);
+}
+
+/* code blocks: highlight Python and copy */
+const hl=src=>{const re=/(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|[rbfRBF]{0,2}"(?:\\.|[^"\\\n])*"|[rbfRBF]{0,2}'(?:\\.|[^'\\\n])*')|\b(def|class|return|if|elif|else|for|while|in|import|from|as|with|try|except|raise|not|and|or|is|None|True|False|lambda|pass|break|continue)\b|\b(\d+(?:\.\d+)?(?:e[+-]?\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;let out='',last=0,m;while((m=re.exec(src))){out+=esc(src.slice(last,m.index));const c=m[1]?'cm':m[2]?'st':m[3]?'kw':m[4]?'nu':'fn';out+=`<span class="${c}">${esc(m[0])}</span>`;last=re.lastIndex;}return out+esc(src.slice(last));};
+const paintCode=pre=>{pre.innerHTML=hl(pre.textContent);};
+document.querySelectorAll('.code pre[data-py]').forEach(paintCode);
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.closest('.code').querySelector('pre');navigator.clipboard.writeText(pre.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600);},()=>{b.textContent='Select and copy';});});
+
+/* adsorption lab: reference data, a leave-one-out d-band model in Python, and a UMA script */
+const lab=document.querySelector('.lab');
+if(lab){
+  const ED={Ni:-1.29,Cu:-2.67,Ru:-1.41,Rh:-1.73,Pd:-1.83,Ag:-4.30,Ir:-2.11,Pt:-2.25,Au:-3.56};
+  const NAME={Ni:['28','Nickel'],Cu:['29','Copper'],Ru:['44','Ruthenium'],Rh:['45','Rhodium'],Pd:['46','Palladium'],Ag:['47','Silver'],Ir:['77','Iridium'],Pt:['78','Platinum'],Au:['79','Gold']};
+  const REF={
+    H:{Ni:[-0.63,'fcc'],Cu:[-0.38,'fcc'],Ru:[-0.73,'fcc'],Rh:[-0.61,'fcc'],Pd:[-0.69,'fcc'],Ag:[-0.05,'fcc'],Ir:[-0.55,'top'],Pt:[-0.61,'top'],Au:[-0.12,'fcc']},
+    O:{Ni:[-2.47,'fcc'],Cu:[-1.97,'fcc'],Ru:[-3.03,'hcp'],Rh:[-2.19,'fcc'],Pd:[-1.43,'fcc'],Ag:[-0.78,'fcc'],Ir:[-1.97,'fcc'],Pt:[-1.33,'fcc'],Au:[-0.57,'fcc']},
+    OH:{Ni:[-3.51,'fcc'],Cu:[-3.45,'fcc'],Ru:[-3.63,'hcp'],Rh:[-3.17,'fcc'],Pd:[-2.76,'bridge'],Ag:[-2.94,'fcc'],Ir:[-2.98,'bridge'],Pt:[-2.58,'top'],Au:[-2.49,'fcc']},
+    CO:{Ni:[-2.21,'hcp'],Cu:[-1.26,'fcc'],Ru:[-2.21,'top'],Rh:[-2.29,'hcp'],Pd:[-2.30,'fcc'],Ag:[-0.59,'fcc'],Ir:[-2.27,'top'],Pt:[-2.04,'fcc'],Au:[-0.83,'bridge']}};
+  const EXP={Ni:[-1.35,-1.31],Cu:[-0.49,-0.43],Ru:[-1.66,-1.66],Rh:[-1.71,-1.37],Pd:[-1.54,-1.30],Ag:[-0.28,-0.28],Ir:[-1.81,-1.81],Pt:[-1.50,-1.39],Au:[-0.40,-0.40]};
+  const PW={Ni:-1.95,Cu:-0.75,Ru:-1.89,Rh:-1.89,Pd:-2.14,Ag:-0.16,Ir:-1.98,Pt:-1.70,Au:-0.32};
+  const RP={Ni:-1.44,Cu:-0.42,Ru:-1.69,Rh:-1.55,Pd:-1.68,Ag:0.18,Ir:-1.64,Pt:-1.34,Au:0.12};
+  const GRID=[null,null,'Ni','Cu','Ru','Rh','Pd','Ag',null,'Ir','Pt','Au'];
+  let M='Pt',X='CO',SITE='top';
+  const pt=lab.querySelector('.ptable');
+  pt.innerHTML=GRID.map(m=>m?`<button type="button" class="el" data-m="${m}" aria-pressed="${m===M}" aria-label="${NAME[m][1]}"><small>${NAME[m][0]}</small><b>${m}</b><span>${m==='Ru'?'(0001)':'(111)'}</span></button>`:'<span></span>').join('');
+  const fit=pts=>{const n=pts.length,mx=pts.reduce((s,p)=>s+p[0],0)/n,my=pts.reduce((s,p)=>s+p[1],0)/n;const a=pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/pts.reduce((s,p)=>s+(p[0]-mx)**2,0);return [a,my-a*mx];};
+  const model=(x,m)=>{const train=Object.keys(ED).filter(k=>k!==m).map(k=>[ED[k],REF[x][k][0]]);const [a,b]=fit(train);return {a,b,pred:a*ED[m]+b};};
+  const loo=x=>{const ms=Object.keys(ED);return ms.reduce((s,m)=>s+Math.abs(model(x,m).pred-REF[x][m][0]),0)/ms.length;};
+  /* (111) top view with second-layer atoms under the hcp hollows */
+  const surf=lab.querySelector('.surface svg');
+  const drawSurf=()=>{const a=64,h=a*Math.sqrt(3)/2,x0=60,y0=58,cols=8,rows=5,top=[];
+    let o='';
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const x=x0+i*a+(j%2?a/2:0)+a/2,y=y0+j*h+h/3;o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="20" fill="url(#g-${M==='Ru'?'Ru':'Pt'}) ${M==='Ru'?'#1F9EA0':'#AEB6C1'}" opacity=".45"/>`;}
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=x0+i*a+(j%2?a/2:0),y=y0+j*h;top.push([x,y]);o+=`<circle class="at" cx="${f1(x)}" cy="${f1(y)}" r="30" fill="url(#g-${M==='Ru'?'Ru':'Pt'}) ${M==='Ru'?'#1F9EA0':'#AEB6C1'}"/>`;}
+    const cxT=x0+3*a,cyT=y0+2*h;
+    const site={top:[cxT,cyT],bridge:[cxT+a/2,cyT],hcp:[cxT+a/2,cyT+h/3],fcc:[cxT+a,cyT+2*h/3]}[SITE];
+    const ref=REF[X][M][1];
+    const [sx,sy]=site;
+    const ad=X==='H'?`<circle class="at" cx="${sx}" cy="${sy}" r="13" fill="url(#g-H) #fff"/>`:X==='O'?`<circle class="at" cx="${sx}" cy="${sy}" r="21" fill="url(#g-Oc) #D6402F"/>`:X==='OH'?`<circle class="at" cx="${sx}" cy="${sy}" r="21" fill="url(#g-Oc) #D6402F"/><circle class="at" cx="${sx+5}" cy="${sy-6}" r="11" fill="url(#g-H) #fff"/>`:`<circle cx="${sx}" cy="${sy}" r="24" fill="url(#g-C) #3B3F45" opacity=".9"/><circle class="at" cx="${sx}" cy="${sy}" r="18" fill="url(#g-o) #D6402F"/>`;
+    o+=`<circle cx="${sx}" cy="${sy}" r="34" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="5 5"/>`+ad;
+    o+=`<text x="16" y="372" text-anchor="start">${M}${M==='Ru'?'(0001)':'(111)'} top view: ${X} at the ${SITE} site. Faded atoms are the second layer.</text>`;
+    surf.innerHTML=o;
+    const live=lab.querySelector('.site-note');live.textContent=SITE===ref?`In the reference data the most stable site for ${X} on ${M} is ${ref}: this one.`:`The reference data reports only the most stable site, ${ref}. To compute the ${SITE} site, run the UMA script below.`;};
+  /* scatter: d-band center vs adsorption energy */
+  const sfig=lab.querySelector('.scatter'),ssvg=sfig.querySelector('svg');
+  const drawScatter=()=>{const W=sfig.clientWidth,H=sfig.clientHeight,ml=58,mr=18,mt=18,mb=46;const ms=Object.keys(ED);
+    const ys=ms.map(m=>REF[X][m][0]),mdl=model(X,M);const ymin=Math.min(...ys,mdl.pred)-.25,ymax=Math.max(...ys,mdl.pred)+.25,xmin=-4.6,xmax=-1.0;
+    const sx=v=>ml+(v-xmin)/(xmax-xmin)*(W-ml-mr),sy=v=>mt+(ymax-v)/(ymax-ymin)*(H-mt-mb);
+    let o='';const step=(ymax-ymin)>2?.5:.25;
+    for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step){o+=`<path class="grid" d="M${ml} ${f1(sy(v))}H${W-mr}"/><text x="${ml-8}" y="${f1(sy(v))+4}" text-anchor="end">${v.toFixed(2)}</text>`;}
+    for(let v=-4.5;v<=-1;v+=W<520?1:.5){o+=`<text x="${f1(sx(v))}" y="${H-mb+18}" text-anchor="middle">${v.toFixed(1)}</text>`;}
+    o+=`<text x="${(W+ml)/2}" y="${H-8}" text-anchor="middle">d-band center ε_d (eV)</text><text x="12" y="${mt-4}" text-anchor="start">E_ads (eV)</text>`;
+    o+=`<path class="fit" d="M${f1(sx(xmin))} ${f1(sy(mdl.a*xmin+mdl.b))}L${f1(sx(xmax))} ${f1(sy(mdl.a*xmax+mdl.b))}"/>`;
+    const placed=[];
+    [...ms].sort((p,q)=>ED[p]-ED[q]).forEach(m=>{const x=sx(ED[m]),y=sy(REF[X][m][0]);let ly=y-8;
+      while(placed.some(([px,py])=>Math.abs(px-x)<26&&Math.abs(py-ly)<15))ly+=16;
+      placed.push([x,ly]);
+      o+=`<circle class="pt${m===M?' sel':''}" cx="${f1(x)}" cy="${f1(y)}" r="${m===M?8:6}"/><text class="lab" x="${f1(x+9)}" y="${f1(ly)}">${m}</text>`;});
+    o+=`<circle class="pred" cx="${f1(sx(ED[M]))}" cy="${f1(sy(mdl.pred))}" r="11"/>`;
+    ssvg.innerHTML=o;};
+  const drawCompare=()=>{const box=lab.querySelector('.compare-box');box.hidden=X!=='CO';if(X!=='CO')return;
+    const rows=[['Experiment (TDS, calorimetry)',EXP[M],1],['DFT, RPBE',RP[M]],['DFT, PW91',PW[M]],['DFT, PBE (this table)',REF.CO[M][0]]];
+    const mx=2.5,w=v=>Math.max(0,Math.min(100,-v/mx*100));
+    box.querySelector('.compare').innerHTML=rows.map(([l,v,ex])=>{const lo=ex?Math.min(...v):v,hi=ex?Math.max(...v):v;const txt=ex?(lo===hi?lo.toFixed(2):`${hi.toFixed(2)} to ${lo.toFixed(2)}`):(v>0?`+${v.toFixed(2)}`:v.toFixed(2));
+      let L=100-w(lo),Rr=100-w(hi);if(ex&&Rr-L<0)[L,Rr]=[Rr,L];if(ex&&(100-Rr)-L<3){const c=(L+100-Rr)/2;L=c-1.5;Rr=100-c-1.5;}
+      return `<div class="cmp"><span>${esc(l)}</span><span class="tr">${ex?`<i class="x" style="left:${L}%;right:${Rr}%;"></i>`:`<i style="left:${100-w(v)}%"></i>`}</span><output>${txt}</output></div>`;}).join('');};
+  const pyBox=lab.querySelector('pre[data-model]'),umaBox=lab.querySelector('pre[data-uma]');
+  const umaScript=()=>{const slabFn=M==='Ru'?'hcp0001':'fcc111',site=SITE==='top'?'ontop':SITE;
+    const ads={H:`Atoms("H")`,O:`Atoms("O")`,OH:`Atoms("OH", positions=[(0, 0, 0), (0, 0, 0.97)])`,CO:`Atoms("CO", positions=[(0, 0, 0), (0, 0, 1.15)])`}[X];
+    const refs={H:`0.5 * gas("H2")`,O:`gas("H2O") - gas("H2")`,OH:`gas("H2O") - 0.5 * gas("H2")`,CO:`gas("CO")`}[X];
+    const h={H:1.0,O:1.2,OH:1.4,CO:1.8}[X];
+    return `# Adsorption energy of ${X} on ${M}${M==='Ru'?'(0001)':'(111)'} at the ${SITE} site with FairChem UMA
+# Same calculator setup UMAFlow uses; run on a GPU node.
+from ase import Atoms
+from ase.build import ${slabFn}, add_adsorbate, molecule
+from ase.constraints import FixAtoms
+from ase.optimize import BFGS
+from fairchem.core import FAIRChemCalculator, pretrained_mlip
+
+predictor = pretrained_mlip.get_predict_unit("uma-s-1p2", device="cuda")
+calc = FAIRChemCalculator(predictor, task_name="oc20")
+
+def relax(atoms, fmax=0.05):
+    atoms.calc = calc
+    BFGS(atoms, logfile=None).run(fmax=fmax, steps=300)
+    return atoms.get_potential_energy()
+
+def gas(name):
+    mol = molecule(name, vacuum=8.0)
+    mol.pbc = True
+    return relax(mol)
+
+slab = ${slabFn}("${M}", size=(3, 3, 4), vacuum=10.0)
+slab.set_constraint(FixAtoms(indices=[a.index for a in slab if a.tag > 2]))
+e_slab = relax(slab.copy())
+
+system = slab.copy()${X==='CO'?'\n# CO binds carbon-down: C at the origin, O 1.15 Å above it':''}
+add_adsorbate(system, ${ads}, height=${h}, position="${site}")
+e_system = relax(system)
+
+# Keep every energy in the same model and task (UMAFlow rule).
+e_ref = ${refs}
+print(f"E_ads(${X} on ${M}, ${SITE}) = {e_system - e_slab - e_ref:.2f} eV")
+`;};
+  const pyModel=()=>`# Leave-one-out d-band model for ${X} adsorption (Python standard library only)
+import json
+import statistics as st
+
+data = json.loads(DATA_JSON)   # metal -> [d-band center (eV), E_ads (eV)], set by the page
+target = TARGET                # the metal you picked: "${M}"
+
+def fit(points):
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    mx, my = st.mean(xs), st.mean(ys)
+    slope = sum((x - mx) * (y - my) for x, y in points) / sum((x - mx) ** 2 for x in xs)
+    return slope, my - slope * mx
+
+def predict(metal):
+    train = [v for m, v in data.items() if m != metal]   # hide the metal we predict
+    a, b = fit(train)
+    return a, b, a * data[metal][0] + b
+
+a, b, e_pred = predict(target)
+e_ref = data[target][1]
+print(f"model trained on {len(data) - 1} metals: E_ads = {a:.2f} * eps_d + {b:.2f}")
+print(f"{target}: predicted {e_pred:.2f} eV | DFT reference {e_ref:.2f} eV | error {e_pred - e_ref:+.2f} eV")
+mae = st.mean(abs(predict(m)[2] - v[1]) for m, v in data.items())
+print(f"leave-one-out mean absolute error over all metals: {mae:.2f} eV")
+`;
+  const update=()=>{
+    lab.querySelectorAll('.el').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===M)));
+    lab.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.x===X)));
+    lab.querySelectorAll('[data-site]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.site===SITE)));
+    const mdl=model(X,M),ref=REF[X][M];
+    lab.querySelector('.r-ref').textContent=`${ref[0].toFixed(2)} eV`;lab.querySelector('.r-refsite').textContent=`most stable site: ${ref[1]}`;
+    lab.querySelector('.r-ed').textContent=`${ED[M].toFixed(2)} eV`;
+    lab.querySelector('.r-pred').textContent=`${mdl.pred.toFixed(2)} eV`;lab.querySelector('.r-err').textContent=`error ${(mdl.pred-ref[0]>=0?'+':'')}${(mdl.pred-ref[0]).toFixed(2)} eV`;
+    lab.querySelector('.r-mae').textContent=`${loo(X).toFixed(2)} eV`;
+    pyBox.textContent=pyModel();paintCode(pyBox);umaBox.textContent=umaScript();paintCode(umaBox);
+    drawSurf();drawScatter();drawCompare();};
+  pt.addEventListener('click',e=>{const b=e.target.closest('.el');if(b){M=b.dataset.m;update();}});
+  lab.addEventListener('click',e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-site]');if(x){X=x.dataset.x;update();}if(s){SITE=s.dataset.site;update();}});
+  const scRO=new ResizeObserver(drawScatter);scRO.observe(sfig);
+  /* run the visible Python with Pyodide, loaded only when asked */
+  let pyReady=null;
+  const loadPy=()=>pyReady||(pyReady=new Promise((res,rej)=>{const base='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';const s=document.createElement('script');s.src=base+'pyodide.js';s.onload=()=>window.loadPyodide({indexURL:base}).then(res,rej);s.onerror=()=>rej(new Error('blocked'));document.head.appendChild(s);}));
+  const con=lab.querySelector('.console'),runBtn=lab.querySelector('.run');
+  runBtn.addEventListener('click',async()=>{
+    runBtn.disabled=true;con.textContent='Loading Python (Pyodide) in your browser…';
+    try{const py=await loadPy();let out='';py.setStdout({batched:t=>{out+=t+'\n';}});
+      const data={};Object.keys(ED).forEach(m=>data[m]=[ED[m],REF[X][m][0]]);
+      py.globals.set('DATA_JSON',JSON.stringify(data));py.globals.set('TARGET',M);
+      await py.runPythonAsync(pyBox.textContent);con.textContent='>>> python model.py\n'+out;}
+    catch(err){const m=model(X,M);con.textContent=`Python could not load here (this preview blocks it, or you are offline).\nThe numbers above come from the same model in JavaScript:\npredicted ${m.pred.toFixed(2)} eV vs DFT ${REF[X][M][0].toFixed(2)} eV.`;}
+    runBtn.disabled=false;});
+  update();
+}
+
+/* ALD thickness calculator (about 1.1 Å per cycle, about 3 Å per alumina layer) */
+const ac=document.querySelector('.aldcalc');
+if(ac){const r=ac.querySelector('#cyc'),bar=ac.querySelector('.stackbar i');
+  const up=()=>{const n=+r.value,d=n*0.11;ac.querySelector('.cyco').textContent=n;ac.querySelector('.thk').textContent=(d<10?d.toFixed(1):Math.round(d))+' nm';ac.querySelector('.thk2').textContent=`about ${Math.round(n*1.1/3)} atomic layers`;bar.style.width=(n/500*100)+'%';};
+  r.addEventListener('input',up);up();}
+
+/* back to where you were: browser history keeps the exact scroll position; without history, land on the card */
+document.querySelectorAll('a.backbtn').forEach(a=>a.addEventListener('click',e=>{
+  let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(err){}
+  if(same&&history.length>1){e.preventDefault();history.back();}
+}));
+const fab=document.querySelector('.backfab');
+if(fab){const t=()=>fab.classList.toggle('show',scrollY>320);addEventListener('scroll',t,{passive:true});t();}
+
+/* CV: print and PDF download only where the page is not inside a sandboxed preview */
+let framed=true;try{framed=window.self!==window.top;}catch(e){}
+document.querySelectorAll('.printbtn').forEach(b=>{if(!framed){b.hidden=false;b.addEventListener('click',()=>window.print());}});
+document.querySelectorAll('.pdfnote').forEach(n=>n.hidden=!framed);
+}
+
+</script>
+</body>
+</html>
