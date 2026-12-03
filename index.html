@@ -229,7 +229,7 @@ code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,mono
 
 /* contact and footer */
 .contact{display:grid;gap:24px 56px}
-@media(min-width:900px){.contact{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}}
+@media(min-width:900px){.contact{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 .reach{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .reach li{display:grid;gap:2px}
 .reach b{font-size:15px;color:#c9dcdc}
@@ -577,12 +577,57 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
 .credits li{margin:0 0 10px}
 .credits p{margin:0 0 12px}
 
+/* adsorption lab: element symbols on atoms and a color swatch on each metal button */
+.surface text.sym{font:700 13px Archivo,system-ui,sans-serif;fill:#10232a;fill-opacity:.72;stroke:none;text-anchor:middle;pointer-events:none}
+.surface text.asym{font:800 15px Archivo,system-ui,sans-serif;fill:#fff;stroke:none;text-anchor:middle;pointer-events:none}
+.surface text.asym.sm{font-size:11px}
+.surface text.asym.dk{fill:#10232a}
+.surface .ads{stroke:#10232a;stroke-width:1.2}
+.el b::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.28em;border-radius:50%;background:var(--c,transparent);box-shadow:inset 0 0 0 1px rgba(16,35,42,.4);vertical-align:.14em}
+.code .dl{border-color:#7fd8f2;color:#e3eeee}
+.dlbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin:-6px 0 0}
+.dlbar p{margin:0;font-size:16px;color:var(--muted)}
+.dlbar a{font-weight:700}
+/* contact and feedback forms */
+.msgform{display:grid;gap:6px;margin-top:22px;max-width:600px}
+.msgform label{font-weight:700;font-size:16px;margin-top:8px}
+.msgform label span{font-weight:400;opacity:.85}
+.msgform input,.msgform textarea{box-sizing:border-box;width:100%;font:400 17px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rim);border-radius:12px;padding:11px 14px}
+.msgform textarea{resize:vertical;min-height:112px}
+.msgform input:focus-visible,.msgform textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.msgform [aria-invalid=true]{border:2px solid var(--coral)}
+.msgform button{justify-self:start;margin-top:14px;cursor:pointer}
+.msgform button:disabled{opacity:.6;cursor:progress}
+.msgform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{min-height:1.4em;margin:6px 0 0;font-size:16px}
+.form-status a{font-weight:700}
+.dark .msgform input,.dark .msgform textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);color:#fff}
+.dark .msgform label{color:#e6f0f0}
+
+/* project list: a short table of contents above the project cards */
+.pindex{display:grid;gap:16px 44px;margin:4px 0 30px;padding:22px clamp(16px,3vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:22px}
+@media(min-width:900px){.pindex{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pindex h3{grid-column:1/-1;margin:0;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pi-label{margin:0 0 4px;font-weight:700;font-size:15px;color:var(--muted)}
+.pi-list{list-style:none;margin:0;padding:0}
+.pi-list a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.pi-list li:first-child a{border-top-color:transparent}
+.pi-list a:hover{background:var(--bg)}
+.pi-list a:hover b{text-decoration:underline}
+.pi-list a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pi-n{font:800 15px Archivo,system-ui,sans-serif;color:var(--muted)}
+.pi-t b{display:flex;align-items:center;gap:8px;font:800 19px/1.2 Archivo,system-ui,sans-serif}
+.pi-t small{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
+.pi-go{font-weight:700;font-size:18px;color:var(--coralink)}
+.pindex .pi-down{grid-column:1/-1;justify-self:start;font-weight:700}
+.tolist{margin:16px 0 0;font-weight:700}
+
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#10232a;--muted:#4d5e64;--line:#e2ded6;--panel:#f6f3ee;--panel2:#fbfaf7;--teal:#0f7c80;--coralink:#b8432e;--rim:rgba(16,35,42,.32);--bar:#a9b4b6;--expbg:#fde7e1;--expink:#8a2e1c;--compbg:#dcf1f0;--compink:#0b5c5f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c181c;--ink:#e6eeee;--muted:#a3b5b6;--line:#22383d;--panel:#12242a;--panel2:#0f1f24;--teal:#6fd3cf;--coralink:#ff8f75;--rim:rgba(255,255,255,.5);--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}}:root[data-theme=dark]{--bg:#0c181c;--ink:#e6eeee;--muted:#a3b5b6;--line:#22383d;--panel:#12242a;--panel2:#0f1f24;--teal:#6fd3cf;--coralink:#ff8f75;--rim:rgba(255,255,255,.5);--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}.th{--panel2:#0f1f24;--coralink:#ff8f75;--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}}
 
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="g-O" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9edc6"/><stop offset=".55" stop-color="#9BD06A"/><stop offset="1" stop-color="#638544"/></radialGradient><radialGradient id="g-Al" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d3c4ee"/><stop offset=".55" stop-color="#8A63D2"/><stop offset="1" stop-color="#583f86"/></radialGradient><radialGradient id="g-Ru" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aadadb"/><stop offset=".55" stop-color="#1F9EA0"/><stop offset="1" stop-color="#146566"/></radialGradient><radialGradient id="g-C" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#b5b6b8"/><stop offset=".55" stop-color="#3B3F45"/><stop offset="1" stop-color="#26282c"/></radialGradient><radialGradient id="g-o" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-H" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#c3c8cf"/></radialGradient><radialGradient id="g-Ce" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ce3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fcf4dd"/><stop offset=".55" stop-color="#F7E2A6"/><stop offset="1" stop-color="#9e916a"/></radialGradient><radialGradient id="g-Pt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Oc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Cat" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c0d6dd"/><stop offset=".55" stop-color="#5993A6"/><stop offset="1" stop-color="#395e6a"/></radialGradient><radialGradient id="g-Bio" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1e9d3"/><stop offset=".55" stop-color="#D9C68C"/><stop offset="1" stop-color="#8b7f5a"/></radialGradient><radialGradient id="g-Ni" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aab7e0"/><stop offset=".55" stop-color="#1F42AD"/><stop offset="1" stop-color="#142a6f"/></radialGradient><radialGradient id="g-Co" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1cddd"/><stop offset=".55" stop-color="#D97BA6"/><stop offset="1" stop-color="#8b4f6a"/></radialGradient><radialGradient id="g-Te" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d3b0"/><stop offset=".55" stop-color="#E08A2E"/><stop offset="1" stop-color="#8f581d"/></radialGradient><radialGradient id="g-Sub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Film" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ar" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#cee2ef"/><stop offset=".55" stop-color="#7FB3D5"/><stop offset="1" stop-color="#517388"/></radialGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="g-O" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9edc6"/><stop offset=".55" stop-color="#9BD06A"/><stop offset="1" stop-color="#638544"/></radialGradient><radialGradient id="g-Al" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d3c4ee"/><stop offset=".55" stop-color="#8A63D2"/><stop offset="1" stop-color="#583f86"/></radialGradient><radialGradient id="g-Ru" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aadadb"/><stop offset=".55" stop-color="#1F9EA0"/><stop offset="1" stop-color="#146566"/></radialGradient><radialGradient id="g-C" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#b5b6b8"/><stop offset=".55" stop-color="#3B3F45"/><stop offset="1" stop-color="#26282c"/></radialGradient><radialGradient id="g-o" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-H" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#c3c8cf"/></radialGradient><radialGradient id="g-Ce" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ce3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fcf4dd"/><stop offset=".55" stop-color="#F7E2A6"/><stop offset="1" stop-color="#9e916a"/></radialGradient><radialGradient id="g-Pt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Oc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Cat" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c0d6dd"/><stop offset=".55" stop-color="#5993A6"/><stop offset="1" stop-color="#395e6a"/></radialGradient><radialGradient id="g-Bio" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1e9d3"/><stop offset=".55" stop-color="#D9C68C"/><stop offset="1" stop-color="#8b7f5a"/></radialGradient><radialGradient id="g-Ni" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aab7e0"/><stop offset=".55" stop-color="#1F42AD"/><stop offset="1" stop-color="#142a6f"/></radialGradient><radialGradient id="g-Co" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1cddd"/><stop offset=".55" stop-color="#D97BA6"/><stop offset="1" stop-color="#8b4f6a"/></radialGradient><radialGradient id="g-Te" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d3b0"/><stop offset=".55" stop-color="#E08A2E"/><stop offset="1" stop-color="#8f581d"/></radialGradient><radialGradient id="g-Sub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Film" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ar" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#cee2ef"/><stop offset=".55" stop-color="#7FB3D5"/><stop offset="1" stop-color="#517388"/></radialGradient><radialGradient id="g-mNi" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#cce4d3"/><stop offset=".55" stop-color="#78B98A"/><stop offset="1" stop-color="#4d7658"/></radialGradient><radialGradient id="g-mCu" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1d5c1"/><stop offset=".55" stop-color="#DA915B"/><stop offset="1" stop-color="#8c5d3a"/></radialGradient><radialGradient id="g-mRu" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aadadb"/><stop offset=".55" stop-color="#1F9EA0"/><stop offset="1" stop-color="#146566"/></radialGradient><radialGradient id="g-mRh" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c8dcf0"/><stop offset=".55" stop-color="#6FA3D8"/><stop offset="1" stop-color="#47688a"/></radialGradient><radialGradient id="g-mPd" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9def3"/><stop offset=".55" stop-color="#9AA9E0"/><stop offset="1" stop-color="#636c8f"/></radialGradient><radialGradient id="g-mAg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e8e7e4"/><stop offset=".55" stop-color="#C2C1B8"/><stop offset="1" stop-color="#7c7c76"/></radialGradient><radialGradient id="g-mIr" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ced4eb"/><stop offset=".55" stop-color="#7D8FCB"/><stop offset="1" stop-color="#505c82"/></radialGradient><radialGradient id="g-mPt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-mAu" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f5e6b8"/><stop offset=".55" stop-color="#E5BD45"/><stop offset="1" stop-color="#93792c"/></radialGradient></defs></svg>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-head"><div class="head-in">
 <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="at" cx="13" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="29" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="21" cy="14" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="33" cy="9" r="5" fill="url(#g-o) #D6402F"/></svg><span>Christian Andrade</span></a>
@@ -632,8 +677,30 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
  <div class="wrap">
   <div class="sec-head">
    <h2 id="work-h">Featured projects</h2>
-   <p>Start here. These five show my range: atom-by-atom models, a hydrogen reactor, field water testing, and software that turns months into minutes.</p>
+   <p>Start here. These five show my range: atom-by-atom models, thin films grown in a cleanroom, a hydrogen reactor, and software that turns months into minutes.</p>
   </div>
+  <nav class="pindex" id="project-list" aria-labelledby="pindex-h">
+   <h3 id="pindex-h">All projects at a glance</h3>
+   <div>
+    <p class="pi-label">Featured</p>
+    <ol class="pi-list">
+     <li><a href="fischer-tropsch.html"><span class="pi-n">01</span><span class="pi-t"><b><i class="dot comp" aria-hidden="true"></i>Catalysis for fuels</b><small>Ru clusters that turn syngas into liquid fuels</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+     <li><a href="thin-films.html"><span class="pi-n">02</span><span class="pi-t"><b><i class="dot exp" aria-hidden="true"></i>Semiconductor thin films</b><small>ALD, CVD and sputtering in a cleanroom</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+     <li><a href="cote.html"><span class="pi-n">03</span><span class="pi-t"><b><i class="dot comp" aria-hidden="true"></i>Electrocatalysis</b><small>A catalyst that rebuilds itself, in ACS Catalysis</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+     <li><a href="umaflow.html"><span class="pi-n">04</span><span class="pi-t"><b><i class="dot comp" aria-hidden="true"></i>Machine learning</b><small>Two months of screening in seven minutes</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+     <li><a href="hydrogen.html"><span class="pi-n">05</span><span class="pi-t"><b><i class="dot exp" aria-hidden="true"></i>Hydrogen production</b><small>A reactor that turns banana waste into hydrogen</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+    </ol>
+   </div>
+   <div>
+    <p class="pi-label">More projects</p>
+    <ol class="pi-list">
+     <li><a href="water.html"><span class="pi-n">06</span><span class="pi-t"><b><i class="dot exp" aria-hidden="true"></i>Water quality</b><small>Grading water with a single number</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+     <li><a href="ald.html"><span class="pi-n">07</span><span class="pi-t"><b><i class="dot comp" aria-hidden="true"></i>Atomic layer deposition</b><small>Coatings a few atoms thick on platinum</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+     <li><a href="ceria.html"><span class="pi-n">08</span><span class="pi-t"><b><i class="dot comp" aria-hidden="true"></i>Defect engineering</b><small>How platinum helps ceria release oxygen</small></span><span class="pi-go" aria-hidden="true">→</span></a></li>
+    </ol>
+   </div>
+   <a class="pi-down" href="#featured-cards">Or scroll down to preview every project ↓</a>
+  </nav>
   <ul class="lens" aria-label="Filter projects">
    <li><button type="button" data-k="all" aria-pressed="true">All work <span class="count"></span></button></li>
    <li><button type="button" data-k="exp" aria-pressed="false"><i class="dot exp" aria-hidden="true"></i>Experimental <span class="count"></span></button></li>
@@ -641,7 +708,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
    <li><button type="button" data-k="bridge" aria-pressed="false"><i class="dot bridge" aria-hidden="true"></i>Experiment + theory <span class="count"></span></button></li>
   </ul>
   <p class="lens-live sr" aria-live="polite"></p>
-  <div class="cards featured">
+  <div class="cards featured" id="featured-cards">
    <article id="card-fischer-tropsch" class="card wide" data-kind="comp bridge">
     <span class="num" aria-hidden="true">01</span>
     <div class="th"><svg class="scene thumb" data-scene="ft" data-step="3" data-vb="110 40 440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div>
@@ -654,8 +721,20 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
      <a class="go" href="fischer-tropsch.html">Read the Fischer–Tropsch case study</a>
     </div>
    </article>
-   <article id="card-cote" class="card" data-kind="comp bridge">
+   <article id="card-thin-films" class="card" data-kind="exp bridge">
     <span class="num" aria-hidden="true">02</span>
+    <div class="th warm"><svg class="scene thumb" data-scene="film" data-step="0" data-vb="40 150 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div>
+    <div class="cb">
+     <div class="chips"><span class="chip exp">Experimental</span><span class="chip bridge">Experiment + theory</span></div>
+     <p class="ctx">Thin Film Materials course, Oregon State University</p>
+     <h3>Growing films one layer at a time</h3>
+     <p>Hands-on ALD, CVD, evaporation and sputtering in a cleanroom: the same film-building steps used to make computer chips.</p>
+     <p class="fit"><span>Relevant to</span>Semiconductors · Thin-film processing</p>
+     <a class="go" href="thin-films.html">Read the thin films case study</a>
+    </div>
+   </article>
+   <article id="card-cote" class="card" data-kind="comp bridge">
+    <span class="num" aria-hidden="true">03</span>
     <div class="th"><svg class="scene thumb" data-scene="cote" data-step="4" data-vb="100 110 440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div>
     <div class="cb">
      <div class="chips"><span class="chip comp">Computational</span><span class="chip bridge">Experiment + theory</span></div>
@@ -667,7 +746,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
     </div>
    </article>
    <article id="card-umaflow" class="card" data-kind="comp">
-    <span class="num" aria-hidden="true">03</span>
+    <span class="num" aria-hidden="true">04</span>
     <div class="th"><svg class="scene thumb" data-scene="uf" data-step="3" data-vb="0 30 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div>
     <div class="cb">
      <div class="chips"><span class="chip comp">Computational</span></div>
@@ -679,7 +758,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
     </div>
    </article>
    <article id="card-hydrogen" class="card" data-kind="exp">
-    <span class="num" aria-hidden="true">04</span>
+    <span class="num" aria-hidden="true">05</span>
     <div class="th warm"><svg class="scene thumb" data-scene="h2" data-step="3" data-vb="10 50 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div>
     <div class="cb">
      <div class="chips"><span class="chip exp">Experimental</span></div>
@@ -690,34 +769,23 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
      <a class="go" href="hydrogen.html">Read the hydrogen reactor case study</a>
     </div>
    </article>
-   <article id="card-water" class="card" data-kind="exp">
-    <span class="num" aria-hidden="true">05</span>
-    <div class="th warm"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M-10 150C60 118 110 172 180 140S290 92 410 70" fill="none" stroke="#5da9d6" stroke-width="24" stroke-linecap="round"/><path d="M-10 150C60 118 110 172 180 140S290 92 410 70" fill="none" stroke="#9fd0ec" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/><circle cx="40" cy="140" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="110" cy="150" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="180" cy="140" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="300" cy="98" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="360" cy="82" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="240" cy="118" r="11" fill="#D6402F" stroke="#fff" stroke-width="3"/><rect x="40" y="34" width="320" height="12" rx="6" fill="url(#wq-grad-1)"/><rect x="216" y="26" width="5" height="28" rx="2" fill="#fff"/><defs><linearGradient id="wq-grad-1"><stop offset="0" stop-color="#c0392b"/><stop offset=".3" stop-color="#e67e22"/><stop offset=".5" stop-color="#f1c40f"/><stop offset=".72" stop-color="#7cb342"/><stop offset="1" stop-color="#1f9ea0"/></linearGradient></defs></svg></div>
-    <div class="cb">
-     <div class="chips"><span class="chip exp">Experimental</span></div>
-     <p class="ctx">University of Cuenca and Bayas, Ecuador, 2017 to 2023</p>
-     <h3>A report card for water</h3>
-     <p>Field sampling, water quality indices that find contamination hotspots, and better drinking-water filtration.</p>
-     <p class="fit"><span>Relevant to</span>Water treatment · Analytical chemistry</p>
-     <a class="go" href="water.html">Read the water quality case study</a>
-    </div>
-   </article>
   </div>
+  <p class="tolist"><a href="#project-list">↑ Back to the project list</a></p>
   <div class="more">
    <div class="more-head">
     <h3 id="more-h">More projects</h3>
     <p>Three more stories, each built around one question. Pick the one closest to your work.</p>
    </div>
    <div class="cards more-cards">
-   <article id="card-thin-films" class="card story" data-kind="exp bridge">
-    <div class="th warm"><svg class="scene thumb" data-scene="film" data-step="0" data-vb="40 262 520 173" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg></div>
+   <article id="card-water" class="card story" data-kind="exp">
+    <div class="th warm"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path d="M-10 150C60 118 110 172 180 140S290 92 410 70" fill="none" stroke="#5da9d6" stroke-width="24" stroke-linecap="round"/><path d="M-10 150C60 118 110 172 180 140S290 92 410 70" fill="none" stroke="#9fd0ec" stroke-width="4" stroke-dasharray="14 18" stroke-linecap="round"/><circle cx="40" cy="140" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="110" cy="150" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="180" cy="140" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="300" cy="98" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="360" cy="82" r="8" fill="#fff" stroke="#0b5257" stroke-width="3"/><circle cx="240" cy="118" r="11" fill="#D6402F" stroke="#fff" stroke-width="3"/><rect x="40" y="34" width="320" height="12" rx="6" fill="url(#wq-grad-1)"/><rect x="216" y="26" width="5" height="28" rx="2" fill="#fff"/><defs><linearGradient id="wq-grad-1"><stop offset="0" stop-color="#c0392b"/><stop offset=".3" stop-color="#e67e22"/><stop offset=".5" stop-color="#f1c40f"/><stop offset=".72" stop-color="#7cb342"/><stop offset="1" stop-color="#1f9ea0"/></linearGradient></defs></svg></div>
     <div class="cb">
-     <div class="chips"><span class="chip exp">Experimental</span><span class="chip bridge">Experiment + theory</span></div>
-     <h4 class="q">Why does a silicon wafer shine in rainbow colors?</h4>
-     <p class="t"><b>Growing films one layer at a time</b> · Thin Film Materials course, Oregon State University</p>
-     <p>Hands-on ALD, CVD, evaporation and sputtering: the same film-building steps used to make computer chips.</p>
-     <p class="fit"><span>Relevant to</span>Semiconductors · Thin-film processing</p>
-     <a class="go" href="thin-films.html">Read the thin films case study</a>
+     <div class="chips"><span class="chip exp">Experimental</span></div>
+     <h4 class="q">How do you grade a river with a single number?</h4>
+     <p class="t"><b>A report card for water</b> · University of Cuenca and Bayas, Ecuador, 2017 to 2023</p>
+     <p>Field sampling, water quality indices that find contamination hotspots, and better drinking-water filtration.</p>
+     <p class="fit"><span>Relevant to</span>Water treatment · Analytical chemistry</p>
+     <a class="go" href="water.html">Read the water quality case study</a>
     </div>
    </article>
    <article id="card-ald" class="card story" data-kind="comp bridge">
@@ -744,6 +812,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
    </article>
    </div>
   </div>
+  <p class="tolist"><a href="#project-list">↑ Back to the project list</a></p>
   <div class="halves">
    <h3>My work, in two halves</h3>
    <p>Every project above sits on one side or the other, and most of my favorites sit on both. The filter at the top sorts them.</p>
@@ -991,6 +1060,17 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
   <div>
    <h2 id="contact-h">Let's talk</h2>
    <p class="intro">I'm looking for full-time R&amp;D, process, and applications engineering roles starting June 2027: catalysis and energy materials, semiconductor processes and thin films, water and environmental technology, or computational materials and machine learning.</p>
+   <form class="msgform" data-subject="Message from your portfolio website" novalidate>
+    <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <label for="c-name">Name</label>
+    <input id="c-name" name="name" type="text" autocomplete="name" required>
+    <label for="c-email">Email</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" required>
+    <label for="c-msg">Message</label>
+    <textarea id="c-msg" name="message" rows="4" required></textarea>
+    <button type="submit" class="btn coral">Send message</button>
+    <p class="form-status" role="status"></p>
+   </form>
   </div>
   <ul class="reach">
    <li><b>Email</b><a href="mailto:andradch@oregonstate.edu">andradch@oregonstate.edu</a></li>
@@ -1394,9 +1474,10 @@ if(lab){
   const PW={Ni:-1.95,Cu:-0.75,Ru:-1.89,Rh:-1.89,Pd:-2.14,Ag:-0.16,Ir:-1.98,Pt:-1.70,Au:-0.32};
   const RP={Ni:-1.44,Cu:-0.42,Ru:-1.69,Rh:-1.55,Pd:-1.68,Ag:0.18,Ir:-1.64,Pt:-1.34,Au:0.12};
   const GRID=[null,null,'Ni','Cu','Ru','Rh','Pd','Ag',null,'Ir','Pt','Au'];
+  const LABC={Ni:'#78B98A',Cu:'#DA915B',Ru:'#1F9EA0',Rh:'#6FA3D8',Pd:'#9AA9E0',Ag:'#C2C1B8',Ir:'#7D8FCB',Pt:'#AEB6C1',Au:'#E5BD45'};
   let M='Pt',X='CO',SITE='top';
   const pt=lab.querySelector('.ptable');
-  pt.innerHTML=GRID.map(m=>m?`<button type="button" class="el" data-m="${m}" aria-pressed="${m===M}" aria-label="${NAME[m][0]} ${m} ${m==='Ru'?'(0001)':'(111)'}, ${NAME[m][1]}"><small>${NAME[m][0]}</small> <b>${m}</b> <span>${m==='Ru'?'(0001)':'(111)'}</span></button>`:'<span></span>').join('');
+  pt.innerHTML=GRID.map(m=>m?`<button type="button" class="el" style="--c:${LABC[m]}" data-m="${m}" aria-pressed="${m===M}" aria-label="${NAME[m][0]} ${m} ${m==='Ru'?'(0001)':'(111)'}, ${NAME[m][1]}"><small>${NAME[m][0]}</small> <b>${m}</b> <span>${m==='Ru'?'(0001)':'(111)'}</span></button>`:'<span></span>').join('');
   const fit=pts=>{const n=pts.length,mx=pts.reduce((s,p)=>s+p[0],0)/n,my=pts.reduce((s,p)=>s+p[1],0)/n;const a=pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/pts.reduce((s,p)=>s+(p[0]-mx)**2,0);return [a,my-a*mx];};
   const model=(x,m)=>{const train=Object.keys(ED).filter(k=>k!==m).map(k=>[ED[k],REF[x][k][0]]);const [a,b]=fit(train);return {a,b,pred:a*ED[m]+b};};
   const loo=x=>{const ms=Object.keys(ED);return ms.reduce((s,m)=>s+Math.abs(model(x,m).pred-REF[x][m][0]),0)/ms.length;};
@@ -1404,15 +1485,16 @@ if(lab){
   const surf=lab.querySelector('.surface svg');
   const drawSurf=()=>{const a=64,h=a*Math.sqrt(3)/2,x0=60,y0=58,cols=8,rows=5,top=[];
     let o='';
-    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const x=x0+i*a+(j%2?a/2:0)+a/2,y=y0+j*h+h/3;o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="20" fill="url(#g-${M==='Ru'?'Ru':'Pt'}) ${M==='Ru'?'#1F9EA0':'#AEB6C1'}" opacity=".45"/>`;}
-    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=x0+i*a+(j%2?a/2:0),y=y0+j*h;top.push([x,y]);o+=`<circle class="at" cx="${f1(x)}" cy="${f1(y)}" r="30" fill="url(#g-${M==='Ru'?'Ru':'Pt'}) ${M==='Ru'?'#1F9EA0':'#AEB6C1'}"/>`;}
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const x=x0+i*a+(j%2?a/2:0)+a/2,y=y0+j*h+h/3;o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="20" fill="url(#g-m${M}) ${LABC[M]}" opacity=".45"/>`;}
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=x0+i*a+(j%2?a/2:0),y=y0+j*h;top.push([x,y]);o+=`<circle class="at" cx="${f1(x)}" cy="${f1(y)}" r="30" fill="url(#g-m${M}) ${LABC[M]}"/><text class="sym" x="${f1(x)}" y="${f1(y+5)}">${M}</text>`;}
     const cxT=x0+3*a,cyT=y0+2*h;
     const site={top:[cxT,cyT],bridge:[cxT+a/2,cyT],hcp:[cxT+a/2,cyT+h/3],fcc:[cxT+a,cyT+2*h/3]}[SITE];
     const ref=REF[X][M][1];
     const [sx,sy]=site;
-    const ad=X==='H'?`<circle class="at" cx="${sx}" cy="${sy}" r="13" fill="url(#g-H) #fff"/>`:X==='O'?`<circle class="at" cx="${sx}" cy="${sy}" r="21" fill="url(#g-Oc) #D6402F"/>`:X==='OH'?`<circle class="at" cx="${sx}" cy="${sy}" r="21" fill="url(#g-Oc) #D6402F"/><circle class="at" cx="${sx+5}" cy="${sy-6}" r="11" fill="url(#g-H) #fff"/>`:`<circle cx="${sx}" cy="${sy}" r="24" fill="url(#g-C) #3B3F45" opacity=".9"/><circle class="at" cx="${sx}" cy="${sy}" r="18" fill="url(#g-o) #D6402F"/>`;
+    const A=(e,x,y,r,g,c,dark)=>`<circle class="at ads" cx="${x}" cy="${y}" r="${r}" fill="url(#g-${g}) ${c}"/><text class="asym${dark?' dk':''}${r>14?'':' sm'}" x="${x}" y="${y+(r>14?6:4)}">${e}</text>`;
+    const ad=X==='H'?A('H',sx,sy,14,'H','#fff',1):X==='O'?A('O',sx,sy,21,'Oc','#D6402F'):X==='OH'?A('O',sx-4,sy+5,20,'Oc','#D6402F')+A('H',sx+14,sy-15,12,'H','#fff',1):A('C',sx-10,sy+11,16,'C','#3B3F45')+A('O',sx+10,sy-11,16,'o','#D6402F');
     o+=`<circle cx="${sx}" cy="${sy}" r="34" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="5 5"/>`+ad;
-    o+=`<text x="16" y="372" text-anchor="start">${M}${M==='Ru'?'(0001)':'(111)'} top view: ${X} at the ${SITE} site. Faded atoms are the second layer.</text>`;
+    o+=`<text x="16" y="${X==='CO'?350:372}" text-anchor="start">${M}${M==='Ru'?'(0001)':'(111)'} top view: ${X} at the ${SITE} site. Faded atoms are the second layer.</text>`+(X==='CO'?`<text x="16" y="372" text-anchor="start">CO stands upright; it is drawn tilted so both C and O show.</text>`:'');
     surf.innerHTML=o;
     const live=lab.querySelector('.site-note');live.textContent=SITE===ref?`In the reference data the most stable site for ${X} on ${M} is ${ref}: this one.`:`The reference data reports only the most stable site, ${ref}. To compute the ${SITE} site, run the UMA script below.`;};
   /* scatter: d-band center vs adsorption energy */
@@ -1516,6 +1598,24 @@ print(f"leave-one-out mean absolute error over all metals: {mae:.2f} eV")
   pt.addEventListener('click',e=>{const b=e.target.closest('.el');if(b){M=b.dataset.m;update();}});
   lab.addEventListener('click',e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-site]');if(x){X=x.dataset.x;update();}if(s){SITE=s.dataset.site;update();}});
   const scRO=new ResizeObserver(drawScatter);scRO.observe(sfig);
+  /* downloads: each script as a runnable .py file; a free counter (Abacus) keeps the running total */
+  const CNT='https://abacus.jasoncameron.dev/OP/christiandradeh-portfolio/python-downloads';
+  const cntEl=lab.querySelector('.dlcount');
+  const showCount=v=>{if(cntEl&&typeof v==='number'&&v>0){cntEl.textContent=`Scripts downloaded from this page so far: ${v.toLocaleString('en-US')}.`;cntEl.hidden=false;}};
+  const counter=async op=>{try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000);
+    const r=await fetch(CNT.replace('OP',op),{signal:ctl.signal,cache:'no-store'});clearTimeout(t);if(r.ok)showCount((await r.json()).value);}catch(err){}};
+  counter('get');
+  const standalone=()=>{const data={};Object.keys(ED).forEach(m=>data[m]=[ED[m],REF[X][m][0]]);
+    return pyModel()
+      .replace('data = json.loads(DATA_JSON)   # metal -> [d-band center (eV), E_ads (eV)], set by the page',`data = json.loads('${JSON.stringify(data)}')   # metal -> [d-band center (eV), E_ads (eV)] for ${X}`)
+      .replace('target = TARGET                # the metal you picked',`target = "${M}"                # the metal you picked`);};
+  lab.addEventListener('click',e=>{const b=e.target.closest('.dl');if(!b)return;
+    const uma=b.dataset.dl==='uma',text=uma?umaScript():standalone();
+    const name=uma?`uma_ads_${X}_${M}${M==='Ru'?'0001':'111'}_${SITE}.py`:`dband_model_${X}_${M}.py`;
+    const url=URL.createObjectURL(new Blob([text],{type:'text/x-python'}));
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    b.textContent='Downloaded';setTimeout(()=>{b.textContent='Download .py';},1600);
+    counter('hit');});
   /* run the visible Python with Pyodide, loaded only when asked */
   let pyReady=null;
   const loadPy=()=>pyReady||(pyReady=new Promise((res,rej)=>{const base='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';const s=document.createElement('script');s.src=base+'pyodide.js';s.onload=()=>window.loadPyodide({indexURL:base}).then(res,rej);s.onerror=()=>rej(new Error('blocked'));document.head.appendChild(s);}));
@@ -1530,6 +1630,33 @@ print(f"leave-one-out mean absolute error over all metals: {mae:.2f} eV")
     runBtn.disabled=false;});
   update();
 }
+
+/* contact and feedback forms: sent to my email through FormSubmit; if that fails, offer the visitor's email app */
+const MAILTO='andradch@oregonstate.edu',FIELD={name:'Name',email:'Email',message:'Message',time_saved:'Time saved'};
+document.querySelectorAll('form.msgform').forEach(f=>{
+  const st=f.querySelector('.form-status'),btn=f.querySelector('button[type=submit]');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const fd=new FormData(f);
+    if(String(fd.get('_honey')||'').trim()){st.textContent='Thank you!';f.reset();return;}
+    f.querySelectorAll('input,textarea').forEach(i=>i.removeAttribute('aria-invalid'));
+    const bad=[...f.querySelectorAll('input:not([name=_honey]),textarea')].filter(i=>(i.required&&!i.value.trim())||!i.checkValidity());
+    if(bad.length){bad.forEach(i=>i.setAttribute('aria-invalid','true'));st.textContent=bad.length>1?'Please check the highlighted fields.':'Please check the highlighted field.';bad[0].focus();return;}
+    const data={_subject:f.dataset.subject,_template:'table',_captcha:'false'};
+    fd.forEach((v,k)=>{if(k!=='_honey'&&String(v).trim())data[k]=String(v).trim();});
+    btn.disabled=true;st.textContent='Sending…';
+    let sent=false;
+    try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+      const r=await fetch('https://formsubmit.co/ajax/'+MAILTO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal});
+      clearTimeout(t);const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true';}catch(err){}
+    btn.disabled=false;
+    if(sent){st.textContent='Thank you! Your message is on its way to my inbox.';f.reset();return;}
+    const body=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,v])=>`${FIELD[k]||k}: ${v}`).join('\n\n');
+    st.textContent='The form could not send your message right now. ';
+    const a=document.createElement('a');a.href=`mailto:${MAILTO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    a.textContent='Send it from your email app instead';st.append(a,` (${MAILTO}).`);
+  });
+});
 
 /* ALD thickness calculator (about 1.1 Å per cycle, about 3 Å per alumina layer) */
 const ac=document.querySelector('.aldcalc');
