@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Gas, Different Metals | Christian Andrade</title>
+<meta name="description" content="Why copper makes methanol, nickel methane, cobalt and ruthenium liquid fuel, and iron carbide and coke: the d band, carbon and oxygen binding, and the methanation volcano, with published data.">
+<meta name="theme-color" content="#0e3a42">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE   professional and warm: a scientist's portfolio that explains itself, plain words first, detail second
+   IDEA    a lab notebook spread: the bench (warm, experimental) facing the supercomputer (cool, computational)
+   PICTURE CPK ball models in SVG: ruthenium clusters on MgO drifting in a night-lab hero; one moving model per project
+   COLOUR  split-complementary: petrol teal #0E3A42 (30%), coral #F26B4F accent (10%), white and stone neutrals (60%)
+   TYPE    Archivo 800 display, Atkinson Hyperlegible text, JetBrains Mono for code only
+   LAYOUT  hero: model full-bleed with the title in its quiet corner; phone: title, model, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c181c);--ink:light-dark(#10232a,#e6eeee);--muted:light-dark(#4d5e64,#a3b5b6);--line:light-dark(#e2ded6,#22383d);--panel:light-dark(#f6f3ee,#12242a);--panel2:light-dark(#fbfaf7,#0f1f24);--teal:light-dark(#0f7c80,#6fd3cf);--coral:#f26b4f;--coralink:light-dark(#b8432e,#ff8f75);--petrol:#0e3a42;--petrol2:#0a2c33;--petrol3:#155059;--rim:light-dark(rgba(16,35,42,.32),rgba(255,255,255,.5));--bar:light-dark(#a9b4b6,#55686c);--expbg:light-dark(#fde7e1,#47231a);--expink:light-dark(#8a2e1c,#ffb4a3);--compbg:light-dark(#dcf1f0,#113f3e);--compink:light-dark(#0b5c5f,#8fe3df)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .45em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.22}
+h4{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+main:focus{outline:none}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.dark{background:var(--petrol);color:#fff}
+.dark a{color:#9fe6e2}
+.dark :focus-visible{outline-color:#fff}
+.dark .muted,.dark p.sub{color:#c9dcdc}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,6vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.flush{padding-top:0}
+.tint{background:var(--panel)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{top:12px}
+.muted{color:var(--muted)}
+.intro{font-size:19px;max-width:60ch}
+.at{stroke:var(--rim);stroke-width:1}
+
+/* header */
+.site-head{background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:30}
+@media(min-width:900px){.site-head{position:sticky;top:0}}
+.head-in{max-width:1240px;margin:auto;padding:6px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:52px;color:var(--ink);text-decoration:none;font:800 19px/1 Archivo,system-ui,sans-serif;letter-spacing:-.01em}
+.brand svg{width:36px;height:36px;flex:none}
+.nav{display:flex;gap:2px;list-style:none;margin:0;padding:3px 3px 6px;overflow-x:auto;scrollbar-width:none}
+.nav li{flex:none}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+.nav a:hover{background:var(--panel)}
+.nav a[aria-current]{background:var(--petrol);color:#fff}
+.nav a.cta{background:var(--coral);color:#10232a}
+@media(max-width:800px){.head-in nav{width:100%}.nav{margin-inline:-12px;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.nav li:last-child{padding-right:28px}}
+
+/* buttons and chips */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid currentColor;font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;text-decoration:none;white-space:nowrap;background:transparent;color:inherit;cursor:pointer}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#10232a}
+.btn.coral:hover{background:#ff8466;border-color:#ff8466}
+.dark .btn:not(.coral){color:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;line-height:1.2;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.chip.exp{background:var(--expbg);color:var(--expink)}
+.chip.comp{background:var(--compbg);color:var(--compink)}
+.chip.bridge{background:linear-gradient(90deg,var(--expbg),var(--compbg));color:var(--ink)}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.dark .chip{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 14px}
+.tags li{font-size:14px;line-height:1.3;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.dark .tags li{background:transparent;border-color:rgba(255,255,255,.3);color:#e6f2f2}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 78% 72%,#1a525b 0%,#0e3a42 50%,#071f24 100%);color:#fff}
+.hero-in{position:relative;max-width:1240px;margin:auto;padding:clamp(40px,6vw,84px) max(5vw,16px) clamp(32px,4vw,52px)}
+.hero-text{max-width:600px}
+.hero h1{margin-bottom:.3em}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:34em;color:#d6e8e7}
+.avail{display:inline-flex;align-items:center;gap:10px;font-weight:700;margin:0;color:#fff}
+.avail::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:var(--coral);box-shadow:0 0 0 4px rgba(242,107,79,.25)}
+.hero-fig{margin:22px calc(-1*max(5vw,16px)) 0;height:clamp(280px,48vw,460px)}
+.hero-fig svg{display:block;width:100%;height:100%}
+.hero svg .at{stroke:rgba(255,255,255,.35)}
+.hero svg text{font:700 18px "Atkinson Hyperlegible",system-ui,sans-serif;fill:#e9f6f5;paint-order:stroke;stroke:#0e3a42;stroke-width:5px;stroke-linejoin:round}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+.bob{animation:bob 4.8s ease-in-out infinite alternate}
+.bob.d1{animation-delay:-1.2s}.bob.d2{animation-delay:-2.4s}.bob.d3{animation-delay:-3.6s}
+@media(max-width:599px){.hero svg text{display:none}}
+@media(min-width:1100px){.hero{min-height:clamp(640px,84svh,820px)}.hero-in{position:static}.hero-text,.btns.hb{position:relative;z-index:1}.hero-fig{position:absolute;inset:0;margin:0;height:auto}}
+
+/* section heads */
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:28px}
+.sec-head h2{margin:0}
+.sec-head p{margin:0;max-width:52ch;color:var(--muted)}
+.dark .sec-head p{color:#c9dcdc}
+
+/* about */
+.about{display:grid;gap:32px 56px}
+@media(min-width:900px){.about{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.bio p{font-size:18px}
+.glance{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.glance dl{margin:0;display:grid;gap:14px}
+.glance dt{font-weight:700;font-size:15px;color:var(--muted)}
+.glance dd{margin:2px 0 0}
+
+/* two sides */
+.sides{display:grid;gap:18px;margin-bottom:30px}
+@media(min-width:860px){.sides{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.side{border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 18px;align-items:start}
+.side.exp{background:var(--expbg)}
+.side.comp{background:var(--compbg)}
+.side svg{grid-row:span 3;width:76px;height:76px}
+.side h3{margin:0;color:var(--ink)}
+.side p{margin:0;font-size:16px}
+.side ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.lens button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.lens button:hover{border-color:var(--teal)}
+.lens button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.lens .count{font-size:13px;opacity:.75}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.dot.exp{background:var(--coral)}
+.dot.comp{background:#1f9ea0}
+.dot.bridge{background:linear-gradient(90deg,var(--coral) 50%,#1f9ea0 50%)}
+.cards{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.card:has(.go:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+.card[hidden]{display:none}
+.th{display:block;aspect-ratio:2/1;background:radial-gradient(120% 100% at 70% 80%,#1a525b,#0e3a42 60%,#0a2c33);color-scheme:dark;--panel:#0e3a42;--ink:#e9f6f5;--muted:#b9d3d2;--teal:#6fd3cf;--rim:rgba(255,255,255,.4);--bg:#123f47;--line:rgba(255,255,255,.25)}
+.th.warm{background:radial-gradient(120% 100% at 70% 80%,#5a2f24,#3a1f19 60%,#2a1612);--panel:#3a1f19;--bg:#4a2a22}
+.th svg{display:block;width:100%;height:100%}
+.th text,.th .ln{display:none}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.cb .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ctx{font-size:15px;color:var(--muted);margin:0 0 6px}
+.cb p{font-size:16px}
+.go{margin-top:auto;font-weight:700}
+.go::after{content:"";position:absolute;inset:0;border-radius:20px}
+.go:focus-visible{outline:none}
+
+/* bridge loop */
+.loop{display:grid;gap:28px 48px;align-items:center}
+@media(min-width:960px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.loop-fig{position:relative;max-width:520px;margin:auto;width:100%}
+.loop-fig svg{display:block;width:100%;height:auto}
+.loop-fig text{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:#fff}
+.stage{cursor:pointer}
+.stage circle.pad{fill:var(--petrol3);stroke:rgba(255,255,255,.35);stroke-width:2;transition:fill .2s}
+.stage.on circle.pad{fill:var(--coral);stroke:#fff}
+.stage.on text{fill:#10232a}
+.stage:focus-visible{outline:none}
+.stage:focus-visible circle.pad{stroke:#fff;stroke-width:4}
+.loop-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px}
+.loop-panel h3{color:#fff;margin-bottom:8px}
+.loop-panel ul{margin:0;padding-left:1.1em}
+.loop-panel li{margin-bottom:8px;color:#dbeceb}
+.loop-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.loop-tabs button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.loop-tabs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#10232a}
+
+/* ventures and community */
+.pipeline{list-style:none;margin:8px 0 26px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));counter-reset:p}
+.pipeline li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px;font-size:15px;line-height:1.35}
+.pipeline li b{display:block;font:700 16px/1.2 Archivo,system-ui,sans-serif;margin-bottom:4px}
+.pipeline li::after{content:"";position:absolute;right:-9px;top:50%;width:14px;height:14px;border-top:3px solid var(--coral);border-right:3px solid var(--coral);transform:translateY(-50%) rotate(45deg);z-index:1}
+.pipeline li:last-child::after{display:none}
+@media(max-width:620px){.pipeline li::after{display:none}}
+.venture{display:grid;gap:22px 48px}
+@media(min-width:900px){.venture{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
+.bigstat{font:800 clamp(52px,7vw,84px)/1 Archivo,system-ui,sans-serif;color:var(--coralink);letter-spacing:-.03em;margin:0}
+.comm{display:grid;gap:22px}
+@media(min-width:900px){.comm{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.feature{background:var(--panel2);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.feature .pic{background:linear-gradient(180deg,#e7f3f6,#d3e9ee);padding:14px}
+:root[data-theme=dark] .feature .pic{background:linear-gradient(180deg,#14303a,#0f262e)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feature .pic{background:linear-gradient(180deg,#14303a,#0f262e)}}
+.feature .pic svg{display:block;width:100%;height:auto}
+.feature .pic text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.feature .body{padding:20px 22px 22px}
+.stack{display:grid;gap:18px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--panel2)}
+.mini p{font-size:16px;margin-bottom:.6em}
+
+/* lab teaser */
+.teaser{display:grid;gap:22px 48px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+@media(min-width:900px){.teaser{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.teaser svg{display:block;width:100%;height:auto;max-height:320px}
+.labpic text{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+
+/* numbers */
+.stats{display:grid;gap:30px 22px;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}}
+.stat b{display:block;font:800 clamp(36px,4vw,50px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;color:#ff9b82;white-space:nowrap}
+.stat span{display:block;margin-top:8px;font-size:17px;line-height:1.4;color:#fff}
+.stat small{display:block;margin-top:6px;font-size:14px;color:#c9dcdc}
+
+/* artifacts */
+.arts{list-style:none;margin:0;padding:0}
+.art{display:grid;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.art:last-child{border-bottom:1px solid var(--line)}
+@media(min-width:880px){.art{grid-template-columns:8em minmax(0,1.15fr) minmax(0,1fr)}}
+.kind{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin:2px 0 0}
+.kind::before{content:"";width:14px;height:14px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff 0,var(--k) 58%)}
+.art h3{font-size:19px;margin:0 0 6px}
+.meta{font-size:15px;color:var(--muted);margin:0}
+.shows{margin:0 0 6px;font-size:16px}
+.award{display:block;font-weight:700;color:var(--coralink);font-size:15px;margin-top:6px}
+
+/* journey */
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.path li{position:relative;display:grid;gap:2px 24px;padding:0 0 22px 44px}
+@media(min-width:760px){.path li{grid-template-columns:8em minmax(0,1fr)}}
+.path li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--d,#0f7c80);background:radial-gradient(circle at 35% 30%,#fff 0,var(--d,#0f7c80) 58%,color-mix(in srgb,var(--d,#0f7c80),#000 30%) 100%)}
+.yr{font-weight:700;white-space:nowrap}
+.path p{margin:0}
+
+/* contact and footer */
+.contact{display:grid;gap:24px 56px}
+@media(min-width:900px){.contact{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.reach{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.reach li{display:grid;gap:2px}
+.reach b{font-size:15px;color:#c9dcdc}
+.reach a{font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.site-foot{border-top:1px solid var(--line)}
+.foot-in{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 44px;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.foot-in p{margin:0;max-width:96ch}
+
+/* case studies */
+.cs-head{background:radial-gradient(120% 120% at 85% 80%,#17606a,#0e3a42 55%,#0a2c33)}
+.cs-head.warm{background:radial-gradient(120% 120% at 85% 80%,#6b3427,#3f221b 55%,#2a1612)}
+.crumb{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-bottom:8px}
+.cs-grid{display:grid;gap:24px 48px}
+.cs-pic{display:none}
+@media(min-width:960px){.cs-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}.cs-pic{display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden}}
+.cs-head h1{font-size:clamp(36px,5vw,60px);max-width:15em}
+.ctxline{font-weight:700;margin:0 0 8px;color:#fff}
+.people{margin:0 0 12px;color:#c9dcdc;font-size:16px}
+.sum{font-size:clamp(18px,1.5vw,20px);max-width:42em;color:#e3f0ef}
+.cs-head .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ex-grid{display:grid;gap:28px 44px}
+@media(min-width:960px){.ex-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.ex-fig{position:sticky;top:96px}}
+.ex-fig{margin:0}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{width:15px;height:15px;border-radius:50%;flex:none;border:1px solid var(--rim)}
+.note{font-size:15px;color:var(--muted);margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{all:unset;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px 14px;width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.step:hover{border-color:var(--teal)}
+.step:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.step[aria-pressed=true]{border-color:var(--teal);background:var(--panel)}
+.step .n{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:radial-gradient(circle at 35% 30%,#8ad8d4 0,#1f9ea0 55%,#0b5257 100%)}
+.warmsteps .step .n{background:radial-gradient(circle at 35% 30%,#ffc0b0 0,#f26b4f 55%,#9c3624 100%)}
+.step strong{font:700 18px/1.25 Archivo,system-ui,sans-serif;padding-top:7px}
+.step .t{font-size:16px;line-height:1.5;color:var(--muted)}
+.step[aria-pressed=true] .t{color:var(--ink)}
+.ex-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ex-nav button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.ex-nav button:disabled{opacity:.4;cursor:default}
+.science{display:grid;gap:28px 44px}
+@media(min-width:960px){.science{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+.eqs{display:grid;gap:14px}
+.eq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;overflow-x:auto}
+.eq b{display:block;font-size:15px;margin-bottom:6px}
+.eq math{font-size:1.18em}
+.eq p{font-size:15px;color:var(--muted);margin:8px 0 0}
+.energy{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 16px 12px}
+.energy h3{margin:4px 6px 4px}
+.energy .note{margin:0 6px 8px}
+.efig{position:relative;height:300px}
+.efig svg{position:absolute;inset:0;width:100%;height:100%}
+.efig text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.efig .curve{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linecap:round}
+.efig .level{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.efig .axis{stroke:var(--muted);stroke-width:1.5}
+.efig .ghost{fill:none;stroke:var(--bar);stroke-width:2.5;stroke-dasharray:6 6}
+.efig .marker{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.estates{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 6px 0;padding:0}
+.estates button{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.estates button[aria-pressed=true]{border-color:var(--teal);background:var(--compbg);color:var(--compink)}
+.edesc{margin:10px 6px 4px;font-size:15px;min-height:3em}
+.toggle{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:2px 6px 6px}
+.toggle button{min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--petrol);color:#fff}
+.eng ul{margin:0;padding-left:1.1em}
+.eng li{margin-bottom:.55em}
+.eng h3{margin-top:4px}
+.cols3{display:grid;gap:30px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.skills-h{margin-top:36px}
+.pager{border-top:1px solid var(--line)}
+.pager .pos{font-weight:700;color:var(--muted);margin:0 0 12px}
+.pager-row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pager a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.pager a:hover{border-color:var(--teal)}
+.pager span{display:block;font-size:15px;color:var(--muted)}
+.pager strong{font:700 19px/1.25 Archivo,system-ui,sans-serif}
+.pager .next{text-align:right}
+
+/* ball-model scenes */
+.scene text{font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.scene text.in{font-size:13px;fill:#10232a;stroke:none}
+.scene text.big{font:800 26px Archivo,system-ui,sans-serif;fill:var(--teal)}
+.scene text.cur{fill:var(--teal)}
+.scene text.chip{font:800 14px Archivo,system-ui,sans-serif;fill:#fff;stroke:none}
+.scene .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.scene .ar{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.scene .arw{fill:none;stroke:var(--coral);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.scene .dash{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}
+.scene .vac{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4}
+.scene .ring{fill:none;stroke:var(--teal);stroke-width:2.6}
+.scene .box{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.scene .box.on{stroke:var(--teal);stroke-width:4}
+.scene .route{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.scene .pin{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round}
+.scene .tick{fill:none;stroke:var(--teal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.scene .lens{fill:none;stroke:var(--ink);stroke-width:3.5}
+.scene .handle{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.scene .db{fill:var(--bg);stroke:var(--teal);stroke-width:3}
+.scene .tube{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.scene .heat{fill:#e2622b}
+.scene .pipe{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.scene .peak{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+.scene .stem{fill:#8cb369;stroke:#3d5c2a;stroke-width:2}
+.scene .leaf{fill:#5f9446;stroke:#3d5c2a;stroke-width:2}
+.scene .cut{fill:#efe8c8;stroke:#3d5c2a;stroke-width:2}
+.scene .ring2{fill:none;stroke:#9a8f5a;stroke-width:1.5}
+.scene .bolt{fill:#f5cd3b;stroke:#6b5a1e;stroke-width:1.5}
+.scene .hot{fill:#e2622b;opacity:.85}
+.scene .plate{fill:var(--muted);opacity:.55}
+.scene .items>*{transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s ease}
+.scene.still .items>*{transition:none}
+
+/* code */
+.code{background:#0b252b;color:#e3eeee;border-radius:18px;overflow:hidden;border:1px solid #1d4048;margin:0 0 18px}
+.code header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:#0e3038;border-bottom:1px solid #1d4048;font-size:14px}
+.code header b{font-weight:700;color:#cfe5e4}
+.code header span{display:flex;gap:8px;flex-wrap:wrap}
+.code .run{background:var(--coral);border-color:var(--coral);color:#10232a}
+.code button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3d6a72;background:transparent;color:#e3eeee;font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55;tab-size:4}
+.code .kw{color:#ff9b82}.code .st{color:#b9e88f}.code .cm{color:#86a9ad;font-style:italic}.code .nu{color:#f5cd3b}.code .fn{color:#7fd8f2}
+.console{background:#06191d;color:#c8f0d8;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;padding:12px 16px;border-radius:14px;min-height:5em;white-space:pre-wrap;overflow-x:auto;margin:10px 0 0}
+
+/* charts and tools */
+.race{margin:0;padding:24px clamp(18px,3vw,32px);border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.race h2{font-size:clamp(24px,2.6vw,32px)}
+.race p{margin:0;color:var(--muted);font-size:15px}
+.rows{display:grid;gap:16px;margin-top:22px}
+.rr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;align-items:center;gap:6px 16px}
+.rl{font-size:16px;font-weight:700}
+.rt{position:relative;height:30px;background:linear-gradient(var(--line),var(--line)) 34.9% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 61.9% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 78.5% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 90.9% 0/1px 100% no-repeat}
+.rb{height:100%;border-radius:0 6px 6px 0;background:var(--bar)}
+.rb.after{background:var(--teal)}
+.rv{font-weight:700;white-space:nowrap;font-size:17px}
+.ticks{position:relative;height:22px;font-size:14px;color:var(--muted)}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.tickrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;gap:6px 16px;margin-top:6px}
+.tickrow::after{content:"~2 months";visibility:hidden;font-weight:700}
+@media(max-width:640px){.rr,.tickrow{grid-template-columns:minmax(0,1fr) max-content}.rl{grid-column:1/-1}.tickrow>span:first-child{display:none}}
+.calc{display:grid;gap:22px 40px}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.sliders{display:grid;gap:12px}
+.sl{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.sl label{font-weight:700}
+.sl output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.result .big2{font:800 48px/1 Archivo,system-ui,sans-serif;margin:4px 0}
+.result .cat{font-weight:700;font-size:17px}
+.meter{height:12px;border-radius:999px;background:linear-gradient(90deg,#c0392b,#e67e22 30%,#f1c40f 50%,#7cb342 72%,#1f9ea0);position:relative;margin:12px 0 4px}
+.meter i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transition:left .3s}
+.wqi{display:grid;gap:18px;align-items:center;margin-top:8px}
+@media(min-width:900px){.wqi{grid-template-columns:minmax(0,1fr) 40px auto 40px minmax(0,1.15fr)}}
+.params{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.params li{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.flow{width:40px;height:40px;color:var(--muted);margin:auto;display:block}
+@media(max-width:899px){.flow{transform:rotate(90deg)}}
+.score{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;font-weight:700;line-height:1.25;color:#fff;margin:auto;background:radial-gradient(circle at 35% 30%,#8fd0d5 0,#1f9ea0 45%,#0b5257 100%)}
+.river{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.river svg{display:block;width:100%;height:auto}
+.river text,.plant text{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+
+/* adsorption lab */
+.lab-grid{display:grid;gap:22px 32px}
+@media(min-width:1000px){.lab-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}}
+.ptable{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px}
+.el{all:unset;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr auto;min-height:74px;padding:6px 8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+.el small{font-size:12px;color:var(--muted)}
+.el b{font:800 24px/1 Archivo,system-ui,sans-serif;align-self:center}
+.el span{font-size:12px;color:var(--muted)}
+.el:hover{border-color:var(--teal)}
+.el:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.el[aria-pressed=true]{border-color:var(--teal);background:var(--compbg)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.picker button{min-height:44px;min-width:56px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.picker button[aria-pressed=true]{border-color:var(--coral);background:var(--expbg);color:var(--expink)}
+.lab h3{margin:18px 0 6px;font-size:18px}
+.surface{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.surface svg{display:block;width:100%;height:auto}
+.surface text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.readout{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));margin:14px 0}
+.readout div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.readout small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.readout b{display:block;font:800 26px/1.15 Archivo,system-ui,sans-serif;white-space:nowrap}
+.readout span{display:block;font-size:13px;color:var(--muted)}
+.scatter{position:relative;height:300px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.scatter svg{position:absolute;inset:0;width:100%;height:100%}
+.scatter text{font:13px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--muted)}
+.scatter text.lab{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.scatter .grid{stroke:var(--line);stroke-width:1}
+.scatter .fit{stroke:var(--teal);stroke-width:2.5;stroke-dasharray:7 5}
+.scatter .pt{fill:var(--bar);stroke:var(--panel);stroke-width:2}
+.scatter .pt.sel{fill:var(--coral)}
+.scatter .pred{fill:none;stroke:var(--coral);stroke-width:2.5}
+.compare{display:grid;gap:8px;margin:10px 0 0}
+.cmp{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content;gap:8px;align-items:center;font-size:14px}
+.cmp .tr{height:16px;background:var(--line);border-radius:999px;position:relative}
+.cmp .tr i{position:absolute;top:0;bottom:0;right:0;border-radius:999px;background:var(--teal)}
+.cmp .tr i.x{background:var(--coral)}
+.cmp output{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:520px){.cmp{grid-template-columns:minmax(0,1fr) max-content}.cmp>span:first-child{grid-column:1/-1}}
+
+/* cv */
+.resume{max-width:900px;margin:auto}
+.rtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:16px}
+.resume h1{font-size:clamp(36px,5vw,52px);margin-bottom:.2em}
+.rhl{font-weight:700;margin:0 0 4px}
+.rcontact{margin:0;overflow-wrap:anywhere}
+.rsec{margin-top:34px}
+.rsec>h2{font-size:22px;letter-spacing:.01em;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.role{margin-bottom:18px}
+.role-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px}
+.role-h h3{font-size:18px;margin:0}
+.when{font-size:15px;color:var(--muted);white-space:nowrap}
+.org{font-style:italic;color:var(--muted);margin:0 0 4px}
+.role ul,.rlist{margin:6px 0 0;padding-left:1.15em}
+.role li,.rlist li{margin-bottom:6px}
+.skills{display:grid;gap:10px;margin:0}
+.skills div{display:grid;gap:0 16px}
+@media(min-width:760px){.skills div{grid-template-columns:12.5em minmax(0,1fr)}}
+.skills dt{font-weight:700}
+.skills dd{margin:0}
+.cvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin:6px 0 10px}
+.cmpt{border-collapse:collapse;width:100%;min-width:720px;font-size:16px}
+.cmpt th,.cmpt td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmpt thead th{background:var(--panel);font-size:15px}
+.cmpt tbody tr:last-child>*{border-bottom:0}
+.stackbar{height:18px;margin:10px 6px 6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.stackbar i{display:block;height:100%;border-radius:6px;background:repeating-linear-gradient(90deg,#8a63d2 0 6px,#d6402f 6px 12px);transition:width .3s}
+.meter i.m{background:var(--bg);border:2px solid var(--ink);width:8px}
+.aldcalc .result{background:transparent;border:0;padding:0}
+@media(prefers-reduced-motion:reduce){.stackbar i{transition:none}}
+
+/* photos and press */
+.photo{margin:0}
+.photo img{display:block;width:100%;height:auto;border-radius:18px;object-fit:cover}
+.photo figcaption,.cs-pic.photo figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+.dark .cs-pic.photo figcaption{color:#c9dcdc}
+.photo.tall img{aspect-ratio:3/4;object-position:center 35%}
+.cs-pic.photo{display:block;aspect-ratio:auto;overflow:visible;border-radius:0;margin:0}
+.cs-pic.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 32%;border-radius:20px}
+@media(max-width:959px){.cs-pic.photo{max-width:560px}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.me img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--teal)}
+.me b{display:block;font:800 19px/1.2 Archivo,system-ui,sans-serif}
+.me span{display:block;font-size:15px;color:var(--muted)}
+.ven-media{display:grid;gap:22px;margin-top:30px}
+@media(min-width:900px){.ven-media{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start}}
+.press{background:#fbf8f1;color:#1d1d1b;border:1px solid #d9d2c3;border-radius:6px;padding:20px 22px;font-family:Georgia,"Times New Roman",serif}
+.press .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:2px solid #1d1d1b;padding-bottom:6px;margin-bottom:12px;font:14px/1.3 Georgia,serif;color:#333}
+.press .mast-name{font:800 18px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;color:#111}
+.press .mast-sec{color:#2b7a3d;font:800 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.press h3{font:700 clamp(26px,3vw,36px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0 0 8px;color:#111}
+.press .deck{font-size:17px;margin:0 0 14px;color:#333}
+.press .deck b{color:#2b7a3d;font-style:italic}
+.press-grid{display:grid;gap:16px}
+@media(min-width:640px){.press-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.press figure{margin:0}
+.press img{display:block;width:100%;height:auto}
+.press figcaption{font-size:13px;color:#555;margin-top:6px;font-style:italic}
+.press p{font-size:16px;line-height:1.55;color:#222}
+.press .callout{border:2px solid #2b7a3d;border-radius:10px;padding:10px 12px;text-align:center;font-size:14px;color:#333}
+.press .callout b{display:block;font:800 30px/1.1 Archivo,system-ui,sans-serif;color:#2b7a3d}
+.press .note{color:#555;margin:6px 0 0}
+.press a{color:#1b5e7a}
+.labshot{display:grid;gap:22px 40px;align-items:center}
+@media(min-width:900px){.labshot{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.labshot .photo{max-width:420px}
+.guide{padding-left:1.3em;display:grid;gap:16px;margin:0;max-width:880px}
+.guide li{padding-left:4px}
+.guide pre{background:#0b252b;color:#e3eeee;border-radius:12px;padding:10px 14px;overflow-x:auto;font-size:13.5px;margin:8px 0 0;line-height:1.5}
+.guide code,.note code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:5px}
+.guide pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.repo{margin:0 0 18px}
+.evidence{display:grid;gap:22px;margin-top:36px}
+@media(min-width:760px){.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dark .photo figcaption{color:#c9dcdc}
+.gallery{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.eqs .photo img{border-radius:16px}
+/* site map skeleton */
+.sitemap .frame{border:2px solid var(--line);border-radius:22px;padding:14px;background:var(--bg);display:grid;gap:10px}
+.sk,.sk-head{display:block;border-radius:14px;background:var(--panel);border:2px solid transparent;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.sk:hover,.sk-head:hover{border-color:var(--teal)}
+.sk b,.sk-head b{display:block;font:700 16px/1.25 Archivo,system-ui,sans-serif}
+.sk i{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:7px;width:58%}
+.sk i+i{width:36%}
+.sk-hero{background:var(--petrol);color:#fff}
+.sk-hero i{background:rgba(255,255,255,.28)}
+.sk[aria-current],.sk-card[aria-current]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}
+.here{display:inline-block;align-self:flex-start;margin-top:8px;font:700 12px/1 "Atkinson Hyperlegible",system-ui,sans-serif;font-style:normal;background:var(--coral);color:#10232a;border-radius:999px;padding:4px 9px}
+.sk-work{border-radius:14px;background:var(--panel);padding:4px}
+.sk-work .sk-head{background:transparent}
+.sk-groups{display:grid;gap:12px;padding:0 10px 10px}
+@media(min-width:760px){.sk-groups{grid-template-columns:minmax(0,5fr) minmax(0,3fr)}}
+.sk-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--muted);margin:2px 0 8px}
+.sk-cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,124px),1fr))}
+.sk-card{display:flex;flex-direction:column;gap:7px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 9px 10px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;font-weight:700}
+.sk-card:hover{border-color:var(--teal)}
+.sk-card .thumb{display:block;height:28px;border-radius:7px;background:linear-gradient(120deg,#1a525b,#0e3a42)}
+.sk-card.exp .thumb{background:linear-gradient(120deg,#6b3427,#3a1f19)}
+.sk-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+/* floating back button */
+.backfab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:35;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--petrol);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.backfab.show,.backfab:focus-visible{opacity:1;transform:none;pointer-events:auto}
+.backfab:hover{background:#155059}
+@media(max-width:599px){.backfab .long{display:none}}
+.backfab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media print{.site-head,.site-foot,.no-print,.skip,.backfab{display:none!important}body{font-size:10.5pt;color:#000;background:#fff}.band{padding:0}a{color:#000;text-decoration:none}.rsec{margin-top:14px}.role{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){.scene .items>*,.efig .marker,.card,.meter i,.backfab{transition:none}.bob{animation:none}}
+/* featured projects and more projects (home page) */
+.cards.featured{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cards.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:1/-1;flex-direction:row}.card.wide .th{position:relative;flex:0 0 50%;aspect-ratio:auto;min-height:270px}.card.wide .th svg{position:absolute;inset:0}.card.wide .cb{padding:26px 28px}.card.wide h3{font-size:clamp(24px,2.3vw,30px)}}
+@media(min-width:1100px){.cards.featured{grid-template-columns:repeat(3,minmax(0,1fr))}.card.wide{grid-column:span 2}}
+.card .num{position:absolute;top:12px;left:12px;z-index:1;font:800 14px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;padding:7px 10px;border-radius:999px;background:rgba(10,44,51,.86);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.cb .fit{margin:0 0 14px;font-size:14px;line-height:1.35;color:var(--muted)}
+.cb .fit span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.75;margin-bottom:2px}
+.more{margin-top:clamp(40px,5vw,60px)}
+.more-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 40px;margin-bottom:18px}
+.more-head h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.more-head p{margin:0;max-width:52ch;color:var(--muted)}
+.cards.more-cards{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cards.more-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.story .th{position:relative;aspect-ratio:3/1;min-height:0}.story .th svg{position:absolute;inset:0}
+.story .q{font-size:clamp(19px,1.6vw,22px);line-height:1.22;margin:0 0 8px}
+.cb .t{font-size:15px;color:var(--muted);margin:0 0 8px}
+.cb .t b{color:var(--ink)}
+.halves{margin-top:clamp(40px,5vw,60px)}
+.halves>h3{margin:0 0 6px;font-size:clamp(22px,2.2vw,28px);font-weight:800}
+.halves>p{margin:0 0 18px;color:var(--muted);max-width:60ch}
+.side h4{margin:0;color:var(--ink);font-size:21px;line-height:1.22}
+/* credits page */
+.credits-grid{display:grid;gap:30px 56px}
+@media(min-width:900px){.credits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.credits h2{font-size:clamp(22px,2.2vw,28px);margin-top:0}
+.credits h2:not(:first-child){margin-top:30px}
+.credits ul{margin:0;padding-left:1.15em}
+.credits li{margin:0 0 10px}
+.credits p{margin:0 0 12px}
+
+/* adsorption lab: element symbols on atoms and a color swatch on each metal button */
+.surface text.sym{font:700 13px Archivo,system-ui,sans-serif;fill:#10232a;fill-opacity:.72;stroke:none;text-anchor:middle;pointer-events:none}
+.surface text.asym{font:800 15px Archivo,system-ui,sans-serif;fill:#fff;stroke:none;text-anchor:middle;pointer-events:none}
+.surface text.asym.sm{font-size:11px}
+.surface text.asym.dk{fill:#10232a}
+.surface .ads{stroke:#10232a;stroke-width:1.2}
+.el b::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.28em;border-radius:50%;background:var(--c,transparent);box-shadow:inset 0 0 0 1px rgba(16,35,42,.4);vertical-align:.14em}
+.code .dl{border-color:#7fd8f2;color:#e3eeee}
+.dlbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin:-6px 0 0}
+.dlbar p{margin:0;font-size:16px;color:var(--muted)}
+.dlbar a{font-weight:700}
+/* contact and feedback forms */
+.msgform{display:grid;gap:6px;margin-top:22px;max-width:600px}
+.msgform label{font-weight:700;font-size:16px;margin-top:8px}
+.msgform label span{font-weight:400;opacity:.85}
+.msgform input,.msgform textarea{box-sizing:border-box;width:100%;font:400 17px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rim);border-radius:12px;padding:11px 14px}
+.msgform textarea{resize:vertical;min-height:112px}
+.msgform input:focus-visible,.msgform textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.msgform [aria-invalid=true]{border:2px solid var(--coral)}
+.msgform button{justify-self:start;margin-top:14px;cursor:pointer}
+.msgform button:disabled{opacity:.6;cursor:progress}
+.msgform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{min-height:1.4em;margin:6px 0 0;font-size:16px}
+.form-status a{font-weight:700}
+.dark .msgform input,.dark .msgform textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);color:#fff}
+.dark .msgform label{color:#e6f0f0}
+
+/* project list: a short table of contents above the project cards */
+.pindex{display:grid;gap:16px 44px;margin:4px 0 30px;padding:22px clamp(16px,3vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:22px}
+@media(min-width:900px){.pindex{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pindex h3{grid-column:1/-1;margin:0;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pi-label{margin:0 0 4px;font-weight:700;font-size:15px;color:var(--muted)}
+.pi-list{list-style:none;margin:0;padding:0}
+.pi-list a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.pi-list li:first-child a{border-top-color:transparent}
+.pi-list a:hover{background:var(--bg)}
+.pi-list a:hover b{text-decoration:underline}
+.pi-list a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pi-n{font:800 15px Archivo,system-ui,sans-serif;color:var(--muted)}
+.pi-t b{display:flex;align-items:center;gap:8px;font:800 19px/1.2 Archivo,system-ui,sans-serif}
+.pi-t small{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
+.pi-go{font-weight:700;font-size:18px;color:var(--coralink)}
+.pindex .pi-down{grid-column:1/-1;justify-self:start;font-weight:700}
+.tolist{margin:16px 0 0;font-weight:700}
+
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#10232a;--muted:#4d5e64;--line:#e2ded6;--panel:#f6f3ee;--panel2:#fbfaf7;--teal:#0f7c80;--coralink:#b8432e;--rim:rgba(16,35,42,.32);--bar:#a9b4b6;--expbg:#fde7e1;--expink:#8a2e1c;--compbg:#dcf1f0;--compink:#0b5c5f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c181c;--ink:#e6eeee;--muted:#a3b5b6;--line:#22383d;--panel:#12242a;--panel2:#0f1f24;--teal:#6fd3cf;--coralink:#ff8f75;--rim:rgba(255,255,255,.5);--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}}:root[data-theme=dark]{--bg:#0c181c;--ink:#e6eeee;--muted:#a3b5b6;--line:#22383d;--panel:#12242a;--panel2:#0f1f24;--teal:#6fd3cf;--coralink:#ff8f75;--rim:rgba(255,255,255,.5);--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}.th{--panel2:#0f1f24;--coralink:#ff8f75;--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}}
+
+</style>
+<style>
+/* same gas, different metals */
+.th .syn-hero text{display:inline}
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888)}
+.syn-grid{display:grid;gap:28px 40px}
+@media (min-width:900px){.syn-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+.syn-scene{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.syn-scene svg{display:block;width:100%;height:auto}
+.syn-why{font-size:18px;margin:14px 0 0}
+#race{max-width:760px;margin-inline:auto}
+.race-box{max-width:780px;margin-inline:auto}
+.syn-chart{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px}
+.syn-chart svg{display:block;width:100%;height:auto}
+.syn-chart .ax{stroke:var(--bar);stroke-width:1.5}
+.syn-chart .gl{stroke:var(--line);stroke-width:1}
+.syn-chart text,.syn-scene text{font:700 14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}
+.syn-chart text.mut,.syn-scene text.mut{font-weight:400;fill:var(--muted)}
+.syn-chart text.ef{fill:var(--coralink)}
+.syn-chart text.tl{fill:var(--teal)}
+.syn-chart .ink{stroke:var(--ink)}
+.syn-chart .inkf{fill:var(--ink)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.3;padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .15s;z-index:2}
+.tip.on{opacity:1}
+.pt{cursor:pointer}
+.pt:focus{outline:none}
+.pt:focus-visible .mk,.pt:hover .mk{stroke:var(--ink);stroke-width:3}
+.syn-legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin:10px 4px 0}
+.syn-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.dband-wrap{display:grid;gap:28px}
+@media (min-width:900px){.dband-wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.slider{width:100%;accent-color:var(--teal);margin:8px 0 6px}
+.meter{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.meter b{display:block;height:100%;width:50%;background:var(--teal);transition:width .3s}
+.el[disabled]{cursor:not-allowed;opacity:.45}
+.tree{display:grid;gap:14px}
+.tree .node{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.tree .q{background:var(--petrol);color:#fff;font:700 19px "Atkinson Hyperlegible",system-ui,sans-serif;border-color:var(--petrol)}
+.tree .no{background:var(--expbg)}
+.tree .yes{background:var(--compbg)}
+.tree .kids{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr))}
+.race-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.race-ctl .btn{min-height:44px;font-size:16px}
+.steps{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));margin:12px 0 0;font-size:15px}
+.steps p{margin:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.steps p.on{border-color:var(--teal);color:var(--ink);background:var(--compbg)}
+.atom-g{transition:transform .8s cubic-bezier(.4,.1,.2,1),opacity .6s}
+.scene-in{animation:synfade .45s ease-out both}
+@keyframes synfade{from{opacity:0}to{opacity:1}}
+.regimes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));margin-top:18px}
+.regimes div{border-radius:14px;padding:12px 14px;font-size:15px}
+.fine{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr))}
+.fine article{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fine h3{margin:0 0 6px}
+.fine p{margin:0 0 6px}
+.ox{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.ox figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.ox svg{display:block;width:100%;height:auto;margin-bottom:10px}
+.ox figcaption{font-size:16px}
+.checks{counter-reset:k;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.checks li{counter-increment:k;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 58px;position:relative}
+.checks li::before{content:counter(k);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:15px}
+@media (prefers-reduced-motion:reduce){.atom-g,.meter b,.tip{transition:none}.scene-in{animation:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="g-O" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9edc6"/><stop offset=".55" stop-color="#9BD06A"/><stop offset="1" stop-color="#638544"/></radialGradient><radialGradient id="g-Al" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d3c4ee"/><stop offset=".55" stop-color="#8A63D2"/><stop offset="1" stop-color="#583f86"/></radialGradient><radialGradient id="g-Ru" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aadadb"/><stop offset=".55" stop-color="#1F9EA0"/><stop offset="1" stop-color="#146566"/></radialGradient><radialGradient id="g-C" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#b5b6b8"/><stop offset=".55" stop-color="#3B3F45"/><stop offset="1" stop-color="#26282c"/></radialGradient><radialGradient id="g-o" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-H" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#c3c8cf"/></radialGradient><radialGradient id="g-Ce" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ce3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fcf4dd"/><stop offset=".55" stop-color="#F7E2A6"/><stop offset="1" stop-color="#9e916a"/></radialGradient><radialGradient id="g-Pt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Oc" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#efb6b0"/><stop offset=".55" stop-color="#D6402F"/><stop offset="1" stop-color="#89291e"/></radialGradient><radialGradient id="g-Cat" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c0d6dd"/><stop offset=".55" stop-color="#5993A6"/><stop offset="1" stop-color="#395e6a"/></radialGradient><radialGradient id="g-Bio" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1e9d3"/><stop offset=".55" stop-color="#D9C68C"/><stop offset="1" stop-color="#8b7f5a"/></radialGradient><radialGradient id="g-Ni" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aab7e0"/><stop offset=".55" stop-color="#1F42AD"/><stop offset="1" stop-color="#142a6f"/></radialGradient><radialGradient id="g-Co" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1cddd"/><stop offset=".55" stop-color="#D97BA6"/><stop offset="1" stop-color="#8b4f6a"/></radialGradient><radialGradient id="g-Te" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d3b0"/><stop offset=".55" stop-color="#E08A2E"/><stop offset="1" stop-color="#8f581d"/></radialGradient><radialGradient id="g-Sub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-Film" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7e4ba"/><stop offset=".55" stop-color="#E9B949"/><stop offset="1" stop-color="#95762f"/></radialGradient><radialGradient id="g-Ar" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#cee2ef"/><stop offset=".55" stop-color="#7FB3D5"/><stop offset="1" stop-color="#517388"/></radialGradient><radialGradient id="g-mNi" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#cce4d3"/><stop offset=".55" stop-color="#78B98A"/><stop offset="1" stop-color="#4d7658"/></radialGradient><radialGradient id="g-mCu" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f1d5c1"/><stop offset=".55" stop-color="#DA915B"/><stop offset="1" stop-color="#8c5d3a"/></radialGradient><radialGradient id="g-mRu" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#aadadb"/><stop offset=".55" stop-color="#1F9EA0"/><stop offset="1" stop-color="#146566"/></radialGradient><radialGradient id="g-mRh" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c8dcf0"/><stop offset=".55" stop-color="#6FA3D8"/><stop offset="1" stop-color="#47688a"/></radialGradient><radialGradient id="g-mPd" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9def3"/><stop offset=".55" stop-color="#9AA9E0"/><stop offset="1" stop-color="#636c8f"/></radialGradient><radialGradient id="g-mAg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e8e7e4"/><stop offset=".55" stop-color="#C2C1B8"/><stop offset="1" stop-color="#7c7c76"/></radialGradient><radialGradient id="g-mIr" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ced4eb"/><stop offset=".55" stop-color="#7D8FCB"/><stop offset="1" stop-color="#505c82"/></radialGradient><radialGradient id="g-mPt" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0e3e7"/><stop offset=".55" stop-color="#AEB6C1"/><stop offset="1" stop-color="#6f747c"/></radialGradient><radialGradient id="g-mAu" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f5e6b8"/><stop offset=".55" stop-color="#E5BD45"/><stop offset="1" stop-color="#93792c"/></radialGradient></defs></svg>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-head"><div class="head-in">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="at" cx="13" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="29" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="21" cy="14" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="33" cy="9" r="5" fill="url(#g-o) #D6402F"/></svg><span>Christian Andrade</span></a>
+<nav aria-label="Main"><ul class="nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#work">Projects</a></li><li><a href="index.html#ventures">Entrepreneurship</a></li><li><a href="index.html#community">Community</a></li><li><a href="adsorption-lab.html">Adsorption lab</a></li><li><a href="cv.html">CV</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="g-mFe" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e3b9a2"/><stop offset=".55" stop-color="#A0522D"/><stop offset="1" stop-color="#6b3620"/></radialGradient><radialGradient id="g-mCo" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d2e1"/><stop offset=".55" stop-color="#D97BA6"/><stop offset="1" stop-color="#8f4f6c"/></radialGradient></defs></svg>
+<section class="band dark cs-head" aria-labelledby="cs-h">
+ <div class="wrap cs-grid">
+  <div>
+   <a class="crumb backbtn" href="adsorption-lab.html">Back to the adsorption lab</a>
+   <div class="chips"><span class="chip comp">Computational</span><span class="chip bridge">Theory vs experiment</span></div>
+   <h1 id="cs-h">Same gas, different metals</h1>
+   <p class="sum">Feed carbon monoxide and hydrogen to copper and you get methanol. Nickel gives methane, cobalt and ruthenium give liquid fuel, and iron turns into a carbide and grows coke. This page explains why, with published numbers you can click through: how full the metal’s d band is, how hard carbon and oxygen stick, and whether the metal can afford to break CO.</p>
+  </div>
+  <div class="cs-pic th" aria-hidden="true"><svg class="labpic syn-hero" viewBox="0 0 470 300" role="img" aria-label="Four metal surfaces, copper, nickel, cobalt and iron, each with the product it makes from carbon monoxide and hydrogen: methanol, methane, hydrocarbon chains and iron carbide."><circle cx="40.0" cy="240.0" r="18" fill="url(#g-mCu) #DA915B" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="76.0" cy="240.0" r="18" fill="url(#g-mCu) #DA915B" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="112.0" cy="240.0" r="18" fill="url(#g-mCu) #DA915B" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><text x="76" y="276" text-anchor="middle">Cu</text><text x="76" y="112" text-anchor="middle">CH₃OH</text><line x1="76" y1="180" x2="76" y2="124" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="5 6"/><circle cx="76.0" cy="214.0" r="10" fill="url(#g-C) #3B3F45" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="76.0" cy="194.0" r="10" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="152.0" cy="240.0" r="18" fill="url(#g-mNi) #78B98A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="188.0" cy="240.0" r="18" fill="url(#g-mNi) #78B98A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="224.0" cy="240.0" r="18" fill="url(#g-mNi) #78B98A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><text x="188" y="276" text-anchor="middle">Ni</text><text x="188" y="112" text-anchor="middle">CH₄</text><line x1="188" y1="180" x2="188" y2="124" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="5 6"/><circle cx="188.0" cy="214.0" r="10" fill="url(#g-C) #3B3F45" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="188.0" cy="194.0" r="10" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="264.0" cy="240.0" r="18" fill="url(#g-mCo) #D97BA6" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="300.0" cy="240.0" r="18" fill="url(#g-mCo) #D97BA6" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="336.0" cy="240.0" r="18" fill="url(#g-mCo) #D97BA6" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><text x="300" y="276" text-anchor="middle">Co</text><text x="300" y="112" text-anchor="middle">chains</text><line x1="300" y1="180" x2="300" y2="124" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="5 6"/><circle cx="300.0" cy="214.0" r="10" fill="url(#g-C) #3B3F45" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="300.0" cy="194.0" r="10" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="376.0" cy="240.0" r="18" fill="url(#g-mFe) #A0522D" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="412.0" cy="240.0" r="18" fill="url(#g-mFe) #A0522D" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="448.0" cy="240.0" r="18" fill="url(#g-mFe) #A0522D" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><text x="412" y="276" text-anchor="middle">Fe</text><text x="412" y="112" text-anchor="middle">carbide</text><line x1="412" y1="180" x2="412" y2="124" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="5 6"/><circle cx="412.0" cy="214.0" r="10" fill="url(#g-C) #3B3F45" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="412.0" cy="194.0" r="10" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/></svg></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="pick-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="pick-h">Pick a metal</h2><p>Each tile is a close-packed surface. The numbers come from published DFT; the drawing shows what the metal does with CO and H₂.</p></div>
+  <div class="syn-grid">
+   <div>
+    <div class="ptable" id="syn-pt" role="group" aria-label="Metal"></div>
+    <div class="readout" aria-live="polite">
+     <div><small>Makes from syngas</small><b class="r-makes" style="white-space:normal;font-size:21px"></b><span class="r-makes-src"></span></div>
+     <div><small>Breaks C–O?</small><b class="r-cut" style="white-space:normal;font-size:21px"></b><span>under reaction conditions</span></div>
+     <div><small>d-band center</small><b class="r-ed"></b><span>clean metal, vs E<sub>F</sub></span></div>
+     <div><small>O adsorption</small><b class="r-o"></b><span>more negative = harder</span></div>
+     <div><small>CO adsorption</small><b class="r-co"></b><span>most stable site</span></div>
+    </div>
+   </div>
+   <div>
+    <div class="syn-scene"><svg id="syn-scene" viewBox="0 0 560 300" role="img" aria-label="What the chosen metal does with CO and hydrogen."></svg></div>
+    <p class="syn-why" aria-live="polite"></p>
+    <p class="note syn-src"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" aria-labelledby="k1-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="k1-h">Knob 1: how full is the d band?</h2><p>A cartoon of the Hammer–Nørskov argument, not a calculation. Slide the d band or pick a real metal.</p></div>
+  <div class="dband-wrap">
+   <div class="syn-chart"><svg id="syn-dband" viewBox="0 0 560 380" role="img" aria-label="Energy-level cartoon: the adsorbate state mixes with the d band into a bonding state below and an antibonding state above; the antibonding state fills when it falls below the Fermi level."></svg></div>
+   <div>
+    <label for="syn-ed"><b>d-band center ε<sub>d</sub>:</b> <output id="syn-ed-out">−1.29 eV</output></label>
+    <input id="syn-ed" class="slider" type="range" min="-4.5" max="-0.5" step="0.01" value="-1.29">
+    <div class="picker" id="syn-ed-pick" role="group" aria-label="Real metals"></div>
+    <p><b>Antibonding state empty:</b> <span id="syn-empty">–</span></p>
+    <div class="meter" aria-hidden="true"><b id="syn-meter"></b></div>
+    <p class="note">When the d band sits near E<sub>F</sub>, the antibonding state the adsorbate forms with it lands above E<sub>F</sub> and stays empty, so the bond is strong. Deep d bands fill it. Moving left in a row, from Cu to Fe, the d band rises.</p>
+    <h3 style="margin-top:22px">Knob 2: how big are the d orbitals?</h3>
+    <p>Going down a group, 4d and 5d orbitals are larger, overlap more and repel more. Gold adds a full, deep d band to that, which makes it the noblest metal; that is why wedding rings are gold, not copper. In the data below, O binds weaker down every group: Ni −2.47 → Pd −1.43 → Pt −1.33 eV, and Cu −1.97 → Ag −0.78 → Au −0.57 eV.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="data-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="data-h">The real numbers</h2><p>Hover or tab onto a point. Same method for every metal, so only the differences matter.</p></div>
+  <div class="syn-grid">
+   <div>
+    <h3>Oxygen binds harder as the d band rises</h3>
+    <p class="note" style="margin:0 0 6px">O adsorption energy (eV, PBE-D2) against d-band center; lower means binds harder.</p>
+    <div class="syn-chart" id="syn-scatter"><svg viewBox="0 0 560 380" role="img" aria-label="Scatter of O adsorption energy against d-band center for eleven metals. Within each row O binds harder as the d-band center rises; going down a group O binds weaker."><line x1="135.4" y1="24" x2="135.4" y2="320" class="gl"/><text x="135.4" y="342" text-anchor="middle" class="mut">−4</text><line x1="254.4" y1="24" x2="254.4" y2="320" class="gl"/><text x="254.4" y="342" text-anchor="middle" class="mut">−3</text><line x1="373.4" y1="24" x2="373.4" y2="320" class="gl"/><text x="373.4" y="342" text-anchor="middle" class="mut">−2</text><line x1="492.4" y1="24" x2="492.4" y2="320" class="gl"/><text x="492.4" y="342" text-anchor="middle" class="mut">−1</text><line x1="64" y1="40.9" x2="540" y2="40.9" class="gl"/><text x="56" y="45.9" text-anchor="end" class="mut">−0.5</text><line x1="64" y1="125.5" x2="540" y2="125.5" class="gl"/><text x="56" y="130.5" text-anchor="end" class="mut">−1.5</text><line x1="64" y1="210.1" x2="540" y2="210.1" class="gl"/><text x="56" y="215.1" text-anchor="end" class="mut">−2.5</text><line x1="64" y1="294.6" x2="540" y2="294.6" class="gl"/><text x="56" y="299.6" text-anchor="end" class="mut">−3.5</text><line x1="64" y1="320" x2="540" y2="320" class="ax"/><line x1="64" y1="24" x2="64" y2="320" class="ax"/><text x="302" y="368" text-anchor="middle" class="mut">d-band center ε<tspan baseline-shift="sub" font-size="75%">d</tspan> (eV vs E<tspan baseline-shift="sub" font-size="75%">F</tspan>) → closer to E<tspan baseline-shift="sub" font-size="75%">F</tspan></text><g class="pt" tabindex="0" data-tip="Fe(110): d-band center −0.92 eV, O −3.50 eV"><circle cx="501.9" cy="294.6" r="16" fill="transparent"/><circle class="mk" cx="501.9" cy="294.6" r="8" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"/><text x="487.9" y="299.6" text-anchor="end">Fe</text></g><g class="pt" tabindex="0" data-tip="Co(0001): d-band center −1.17 eV, O −2.72 eV"><circle cx="472.2" cy="228.7" r="16" fill="transparent"/><circle class="mk" cx="472.2" cy="228.7" r="8" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"/><text x="485.2" y="233.7" text-anchor="start">Co</text></g><g class="pt" tabindex="0" data-tip="Ni(111): d-band center −1.29 eV, O −2.47 eV"><circle cx="457.9" cy="207.5" r="16" fill="transparent"/><circle class="mk" cx="457.9" cy="207.5" r="8" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"/><text x="469.9" y="199.5" text-anchor="start">Ni</text></g><g class="pt" tabindex="0" data-tip="Cu(111): d-band center −2.67 eV, O −1.97 eV"><circle cx="293.7" cy="165.2" r="16" fill="transparent"/><circle class="mk" cx="293.7" cy="165.2" r="8" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"/><text x="279.7" y="170.2" text-anchor="end">Cu</text></g><g class="pt" tabindex="0" data-tip="Ru(0001): d-band center −1.41 eV, O −3.03 eV"><circle cx="443.6" cy="254.9" r="16" fill="transparent"/><rect class="mk" x="436.1" y="247.4" width="15" height="15" rx="2.5" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/><text x="429.6" y="259.9" text-anchor="end">Ru</text></g><g class="pt" tabindex="0" data-tip="Rh(111): d-band center −1.73 eV, O −2.19 eV"><circle cx="405.5" cy="183.8" r="16" fill="transparent"/><rect class="mk" x="398.0" y="176.3" width="15" height="15" rx="2.5" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/><text x="418.5" y="188.8" text-anchor="start">Rh</text></g><g class="pt" tabindex="0" data-tip="Pd(111): d-band center −1.83 eV, O −1.43 eV"><circle cx="393.6" cy="119.6" r="16" fill="transparent"/><rect class="mk" x="386.1" y="112.1" width="15" height="15" rx="2.5" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/><text x="406.6" y="124.6" text-anchor="start">Pd</text></g><g class="pt" tabindex="0" data-tip="Ag(111): d-band center −4.30 eV, O −0.78 eV"><circle cx="99.7" cy="64.6" r="16" fill="transparent"/><rect class="mk" x="92.2" y="57.1" width="15" height="15" rx="2.5" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/><text x="112.7" y="69.6" text-anchor="start">Ag</text></g><g class="pt" tabindex="0" data-tip="Ir(111): d-band center −2.11 eV, O −1.97 eV"><circle cx="360.3" cy="165.2" r="16" fill="transparent"/><path class="mk" d="M360.3 155.2 L370.3 165.2 L360.3 175.2 L350.3 165.2 Z" fill="var(--s3)" stroke="var(--panel)" stroke-width="2"/><text x="360.3" y="191.2" text-anchor="middle">Ir</text></g><g class="pt" tabindex="0" data-tip="Pt(111): d-band center −2.25 eV, O −1.33 eV"><circle cx="343.7" cy="111.1" r="16" fill="transparent"/><path class="mk" d="M343.7 101.1 L353.7 111.1 L343.7 121.1 L333.7 111.1 Z" fill="var(--s3)" stroke="var(--panel)" stroke-width="2"/><text x="329.7" y="116.1" text-anchor="end">Pt</text></g><g class="pt" tabindex="0" data-tip="Au(111): d-band center −3.56 eV, O −0.57 eV"><circle cx="187.8" cy="46.8" r="16" fill="transparent"/><path class="mk" d="M187.8 36.8 L197.8 46.8 L187.8 56.8 L177.8 46.8 Z" fill="var(--s3)" stroke="var(--panel)" stroke-width="2"/><text x="200.8" y="51.8" text-anchor="start">Au</text></g></svg><div class="tip" role="status"></div></div>
+    <div class="syn-legend"><span><i style="background:var(--s1)"></i>3d (Fe, Co, Ni, Cu)</span><span><i style="background:var(--s2);border-radius:3px"></i>4d (Ru, Rh, Pd, Ag)</span><span><i style="background:var(--s3);transform:rotate(45deg);border-radius:2px"></i>5d (Ir, Pt, Au)</span></div>
+    <p class="note">Within a row the trend is clean. Across rows it is a trend, not a law: Cu binds O harder than Pt although its d band is deeper. That is knob 2.</p>
+   </div>
+   <div>
+    <h3>CO sticks to all of them; O decides</h3>
+    <div class="syn-chart" id="syn-strips"><svg viewBox="0 0 560 300" role="img" aria-label="Dot strips: CO adsorption on the eight group 8 to 10 metals spans 0.28 eV, O adsorption spans 2.17 eV; platinum and ruthenium hold CO almost equally but differ by 1.70 eV for O."><line x1="89.0" y1="40" x2="89.0" y2="252" class="gl"/><text x="89.0" y="274" text-anchor="middle" class="mut">−3.5</text><line x1="252.3" y1="40" x2="252.3" y2="252" class="gl"/><text x="252.3" y="274" text-anchor="middle" class="mut">−2.5</text><line x1="415.7" y1="40" x2="415.7" y2="252" class="gl"/><text x="415.7" y="274" text-anchor="middle" class="mut">−1.5</text><line x1="40" y1="252" x2="530" y2="252" class="ax"/><text x="40" y="294" class="mut">adsorption energy (eV), left = binds harder</text><line x1="40" y1="96" x2="530" y2="96" class="gl"/><text x="40" y="70">CO on the surface</text><line x1="40" y1="206" x2="530" y2="206" class="gl"/><text x="40" y="180">O on the surface</text><rect x="273.0" y="81" width="69.7" height="30" rx="15" fill="var(--compbg)"/><text x="352.7" y="101" class="tl">spread 0.28 eV</text><rect x="77.0" y="191" width="378.4" height="30" rx="15" fill="var(--expbg)"/><g class="pt" tabindex="0" data-tip="Fe: CO −2.13 eV"><circle cx="312.8" cy="96" r="12" fill="transparent"/><circle class="mk" cx="312.8" cy="96" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></g><g class="pt" tabindex="0" data-tip="Fe: O −3.50 eV"><circle cx="89.0" cy="206" r="12" fill="transparent"/><circle class="mk" cx="89.0" cy="206" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><text x="89.0" y="236" text-anchor="middle">Fe</text></g><g class="pt" tabindex="0" data-tip="Co: CO −2.02 eV"><circle cx="330.7" cy="96" r="12" fill="transparent"/><circle class="mk" cx="330.7" cy="96" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></g><g class="pt" tabindex="0" data-tip="Co: O −2.72 eV"><circle cx="216.4" cy="206" r="12" fill="transparent"/><circle class="mk" cx="216.4" cy="206" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><text x="216.4" y="236" text-anchor="middle">Co</text></g><g class="pt" tabindex="0" data-tip="Ni: CO −2.21 eV"><circle cx="299.7" cy="96" r="12" fill="transparent"/><circle class="mk" cx="299.7" cy="96" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></g><g class="pt" tabindex="0" data-tip="Ni: O −2.47 eV"><circle cx="257.2" cy="206" r="12" fill="transparent"/><circle class="mk" cx="257.2" cy="206" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><text x="257.2" y="236" text-anchor="middle">Ni</text></g><g class="pt" tabindex="0" data-tip="Ru: CO −2.21 eV"><circle cx="299.7" cy="96" r="12" fill="transparent"/><circle class="mk" cx="299.7" cy="96" r="8" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/><text x="291.7" y="128" text-anchor="end">Ru</text></g><g class="pt" tabindex="0" data-tip="Ru: O −3.03 eV"><circle cx="165.8" cy="206" r="12" fill="transparent"/><circle class="mk" cx="165.8" cy="206" r="8" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/><text x="165.8" y="236" text-anchor="middle">Ru</text></g><g class="pt" tabindex="0" data-tip="Rh: CO −2.29 eV"><circle cx="286.6" cy="96" r="12" fill="transparent"/><circle class="mk" cx="286.6" cy="96" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></g><g class="pt" tabindex="0" data-tip="Rh: O −2.19 eV"><circle cx="303.0" cy="206" r="12" fill="transparent"/><circle class="mk" cx="303.0" cy="206" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><text x="303.0" y="236" text-anchor="middle">Rh</text></g><g class="pt" tabindex="0" data-tip="Pd: CO −2.30 eV"><circle cx="285.0" cy="96" r="12" fill="transparent"/><circle class="mk" cx="285.0" cy="96" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></g><g class="pt" tabindex="0" data-tip="Pd: O −1.43 eV"><circle cx="427.1" cy="206" r="12" fill="transparent"/><circle class="mk" cx="427.1" cy="206" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><text x="418.1" y="236" text-anchor="middle">Pd</text></g><g class="pt" tabindex="0" data-tip="Ir: CO −2.27 eV"><circle cx="289.9" cy="96" r="12" fill="transparent"/><circle class="mk" cx="289.9" cy="96" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/></g><g class="pt" tabindex="0" data-tip="Ir: O −1.97 eV"><circle cx="338.9" cy="206" r="12" fill="transparent"/><circle class="mk" cx="338.9" cy="206" r="6" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><text x="338.9" y="236" text-anchor="middle">Ir</text></g><g class="pt" tabindex="0" data-tip="Pt: CO −2.04 eV"><circle cx="327.5" cy="96" r="12" fill="transparent"/><circle class="mk" cx="327.5" cy="96" r="8" fill="var(--coral)" stroke="var(--panel)" stroke-width="2"/><text x="335.5" y="128" text-anchor="start">Pt</text></g><g class="pt" tabindex="0" data-tip="Pt: O −1.33 eV"><circle cx="443.4" cy="206" r="12" fill="transparent"/><circle class="mk" cx="443.4" cy="206" r="8" fill="var(--coral)" stroke="var(--panel)" stroke-width="2"/><text x="452.4" y="236" text-anchor="middle">Pt</text></g><line x1="165.8" y1="176" x2="443.4" y2="176" class="ink" stroke-width="2"/><text x="304.6" y="168" text-anchor="middle">Ru to Pt: 1.70 eV</text></svg><div class="tip" role="status"></div></div>
+    <p class="note">On the eight group 8–10 metals, CO binding spans 0.28 eV while O binding spans 2.17 eV. Pt holds CO only 0.17 eV less than Ru, but O 1.70 eV less.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" aria-labelledby="tree-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="tree-h">Two questions sort the metals</h2><p>Cutting C–O ends in C* + O*, and the transition state already looks like the separated atoms. So the barrier follows how hard C and O bind: the Brønsted–Evans–Polanyi relation.</p></div>
+  <div class="tree">
+   <div class="node q">1. Can the surface pay to break C–O?</div>
+   <div class="kids">
+    <div class="node no"><b>No: it keeps C–O.</b><br>Cu, and Pd at pressure, add hydrogen to the intact CO: methanol. Pt and Ir hold CO and are mostly blocked. Ag and Au barely bind.</div>
+    <div class="node yes"><b>Yes: on to question 2.</b><br>At room temperature CO already splits on metals up to Fe; from Co rightward it stays molecular (the Brodén line). At reaction temperature Co, Ni and Ru split it too.</div>
+   </div>
+   <div class="node q">2. What happens to the carbon next?</div>
+   <div class="kids">
+    <div class="node" style="background:var(--compbg)"><b>Hydrogenated first → CH₄</b><br>Nickel.</div>
+    <div class="node" style="background:var(--compbg)"><b>Couples into chains → fuel</b><br>Cobalt, ruthenium.</div>
+    <div class="node" style="background:var(--expbg)"><b>Piles up, dissolves → carbide, coke</b><br>Iron.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="race-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="race-h">Why nickel makes methane and iron makes coke</h2><p>Nickel and iron sit on opposite legs of the methanation volcano. On nickel, breaking C–O through C–OH is the slow step; on iron that step is fast, and the surface is poisoned by carbon and oxygen.</p></div>
+  <div class="race-ctl">
+   <div class="picker" id="race-pick" role="group" aria-label="Metal" style="margin:0"><button type="button" data-r="Ni" aria-pressed="true">Nickel</button><button type="button" data-r="Fe" aria-pressed="false">Iron</button></div>
+   <button type="button" class="btn" id="race-step">Next step</button>
+   <button type="button" class="btn" id="race-play">Play</button>
+   <button type="button" class="btn" id="race-reset">Reset</button>
+  </div>
+  <div class="syn-scene race-box"><svg id="race" viewBox="0 0 560 300" role="img" aria-label="Step-by-step cartoon of CO and hydrogen on nickel or iron."></svg></div>
+  <div class="steps" id="race-steps" aria-live="polite"><p></p><p></p><p></p></div>
+  <div class="regimes">
+   <div style="background:var(--compbg);color:var(--compink)"><b>Weak binders:</b> covered with CO; splitting CO limits the rate.</div>
+   <div style="background:var(--panel);border:1px solid var(--line)"><b>Best FT catalyst:</b> between the two regimes.</div>
+   <div style="background:var(--expbg);color:var(--expink)"><b>Strong binders:</b> covered with C or O; removing them limits the rate.</div>
+  </div>
+  <p class="note">Cartoon, not a simulation. The three regimes come from a full microkinetic model by Filot, van Santen and Hensen (2014).</p>
+ </div>
+</section>
+
+<section class="band tint" aria-labelledby="fine-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="fine-h">Binding sets the tendency; the gas sets the outcome</h2><p>“Ni makes methane, Fe cokes” holds in hydrogen-rich syngas, not everywhere.</p></div>
+  <div class="fine">
+   <article><h3>Nickel cokes too</h3><p>In steam reforming at high temperature with little steam, nickel grows graphite. It nucleates at step sites, the same sites that are most active.</p><p class="note">Bengaard et al., J. Catal. 2002</p></article>
+   <article><h3>Iron follows the carbon potential</h3><p>In Fischer–Tropsch synthesis iron works as a carbide, not a metal. Which carbide forms follows gas composition and temperature, and carbon deposits lower activity.</p><p class="note">de Smit et al., JACS 2010; Cheng et al., J. Phys. Chem. C 2010</p></article>
+   <article><h3>Mix the two legs</h3><p>A nickel–iron alloy lands between them on the descriptor axis, near the top of the volcano, and beats pure nickel for methanation.</p><p class="note">Andersson et al., J. Catal. 2006; Kustov et al., Appl. Catal. A 2007</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="ox-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="ox-h">The same question in oxides: where do the electrons go?</h2><p>Remove an oxygen from an oxide and it leaves two electrons behind. Whether the cations can take them decides whether the oxide is reducible.</p></div>
+  <div class="ox">
+   <figure><svg viewBox="0 0 520 300" role="img" aria-label="MgO lattice with one oxygen missing; the two electrons stay in the empty site and every magnesium stays 2+."><circle cx="50.0" cy="45.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="45.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190.0" cy="45.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="260.0" cy="45.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="45.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="45.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="45.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="50.0" cy="115.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="115.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190" cy="115" r="24" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="260.0" cy="115.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="115.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="115.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="115.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="50.0" cy="185.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="185.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190.0" cy="185.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="260.0" cy="185.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="185.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="185.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="185.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="50.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="255.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="260.0" cy="255.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="255.0" r="28" fill="url(#g-Mg) #9BD06A" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><text x="190" y="120" text-anchor="middle" style="fill:var(--coralink)">2 e⁻</text></svg><figcaption><b>MgO, irreducible.</b> The two electrons stay in the hole (an F center) or move into a supported metal. Magnesium stays 2+: reducing MgO with H₂ to Mg and water vapor costs +3.7 eV per MgO (from standard enthalpies of formation).</figcaption></figure>
+   <figure><svg viewBox="0 0 520 300" role="img" aria-label="CeO2 lattice with one oxygen missing; two cerium ions further away, not the ones touching the vacancy, become Ce3+."><circle cx="50.0" cy="45.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="45.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190.0" cy="45.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="260.0" cy="45.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="45.0" r="28" fill="url(#g-Ce3) #F7E2A6" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="45.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="45.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="50.0" cy="115.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="115.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190" cy="115" r="24" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="260.0" cy="115.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="115.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="115.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="115.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="50.0" cy="185.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="185.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190.0" cy="185.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="260.0" cy="185.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="185.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="185.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="185.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="50.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="120.0" cy="255.0" r="28" fill="url(#g-Ce3) #F7E2A6" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="190.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="260.0" cy="255.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="330.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="400.0" cy="255.0" r="28" fill="url(#g-Ce) #E9B949" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><circle cx="470.0" cy="255.0" r="20" fill="url(#g-O) #D6402F" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/><text x="190" y="120" text-anchor="middle" style="fill:var(--coralink)">V<tspan baseline-shift="sub" font-size="75%">O</tspan></text><text x="120" y="260" text-anchor="middle" style="fill:#10232a">3+</text><text x="330" y="50" text-anchor="middle" style="fill:#10232a">3+</text></svg><figcaption><b>CeO₂, reducible.</b> The electrons fill empty Ce 4f levels, so two Ce⁴⁺ become Ce³⁺. On CeO₂(111) the next-nearest cerium ions are preferred, not the ones touching the vacancy.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" aria-labelledby="chk-h">
+ <div class="wrap syn-grid">
+  <div>
+   <h2 id="chk-h">Five checks before trusting an energy</h2>
+   <p>A calculation rolls into the nearest valley, like a bike started on a slope. The nearest valley is not always the deepest.</p>
+   <div class="syn-chart"><svg viewBox="0 0 560 300" role="img" aria-label="Energy landscape: a ball started on a slope stops in the shallow valley nearby, while a deeper valley lies further away."><path d="M20 70 C 80 70, 100 200, 150 200 C 200 200, 220 120, 280 120 C 350 120, 370 268, 440 268 C 490 268, 515 190, 545 160" fill="none" class="ink" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="58" r="11" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/><path d="M54 66 C 86 80, 104 140, 132 178" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7 6"/><circle cx="150" cy="186" r="13" fill="var(--coral)"/><circle cx="440" cy="254" r="13" fill="var(--teal)"/><text x="58" y="40" class="mut">start: Ce³⁺ next to the vacancy</text><text x="150" y="232" text-anchor="middle" style="fill:var(--coralink)">where the calculation stops</text><text x="440" y="292" text-anchor="middle" class="tl">the deeper valley</text></svg></div>
+  </div>
+  <ol class="checks">
+   <li><b>Thermodynamics first.</b> Compare total energies of states with the same atoms; compute a barrier only if ΔE is small.</li>
+   <li><b>Scan, don’t guess.</b> Vacancy, Ce³⁺ and dopant sites: the closest site is only a starting point.</li>
+   <li><b>Balance the charge.</b> Al³⁺ on a Mg²⁺ site donates one electron: two Al plus one Mg vacancy is neutral, while an O vacancy adds two electrons.</li>
+   <li><b>Control the orbitals.</b> The same geometry with a different d or f occupancy has a different energy. Start from one wavefunction, then rerun without it and get the same number.</li>
+   <li><b>Literature, then experiment.</b> Build the model from what is known, then compare with the data; never tune it to fit.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="src-h">
+ <div class="wrap">
+  <h2 id="src-h">Sources for the data</h2>
+  <ul>
+   <li>O and CO adsorption energies and sites (PBE-D2, close-packed surfaces): J. Ko et al., <i>Phys. Chem. Chem. Phys.</i> 17, 3123 (2015), Supporting Information Table S2, <a href="https://doi.org/10.1039/C4CP04770B">doi:10.1039/C4CP04770B</a>. The paper does not state the gas-phase reference, so only differences between metals are used here.</li>
+   <li>d-band centers: A. Ruban et al., <i>J. Mol. Catal. A</i> 115, 421 (1997); B. Hammer and J. K. Nørskov, <i>Adv. Catal.</i> 45, 71 (2000); as tabulated by I. Takigawa et al., <i>RSC Adv.</i> 6, 52587 (2016), <a href="https://doi.org/10.1039/c6ra04345c">doi:10.1039/c6ra04345c</a>.</li>
+   <li>Why gold is noble: B. Hammer and J. K. Nørskov, <i>Nature</i> 376, 238 (1995), <a href="https://doi.org/10.1038/376238a0">doi:10.1038/376238a0</a>.</li>
+   <li>Scaling and BEP relations: F. Abild-Pedersen et al., <i>Phys. Rev. Lett.</i> 99, 016105 (2007), <a href="https://doi.org/10.1103/PhysRevLett.99.016105">doi:10.1103/PhysRevLett.99.016105</a>; J. K. Nørskov et al., <i>J. Catal.</i> 209, 275 (2002), <a href="https://doi.org/10.1006/jcat.2002.3615">doi:10.1006/jcat.2002.3615</a>; Z.-P. Liu and P. Hu, <i>J. Chem. Phys.</i> 114, 8244 (2001), <a href="https://doi.org/10.1063/1.1372512">doi:10.1063/1.1372512</a>.</li>
+   <li>Where CO dissociates at room temperature: G. Brodén et al., <i>Surf. Sci.</i> 59, 593 (1976).</li>
+   <li>Activity and product weight per surface site: M. A. Vannice, <i>J. Catal.</i> 37, 449 (1975), <a href="https://doi.org/10.1016/0021-9517(75)90181-5">doi:10.1016/0021-9517(75)90181-5</a>. Methanol on Pd: M. L. Poutsma et al., <i>J. Catal.</i> 52, 157 (1978). C₂ oxygenates on Rh: M. M. Bhasin et al., <i>J. Catal.</i> 54, 120 (1978). Industrial methanol on Cu/ZnO/Al₂O₃: M. Behrens et al., <i>Science</i> 336, 893 (2012), <a href="https://doi.org/10.1126/science.1219831">doi:10.1126/science.1219831</a>.</li>
+   <li>Methanation volcano and Ni–Fe alloys: M. P. Andersson et al., <i>J. Catal.</i> 239, 501 (2006), <a href="https://doi.org/10.1016/j.jcat.2006.02.016">doi:10.1016/j.jcat.2006.02.016</a>; A. L. Kustov et al., <i>Appl. Catal. A</i> 320, 98 (2007). Ni versus Fe mechanism: J. K. Nørskov et al., <i>PNAS</i> 108, 937 (2011), <a href="https://doi.org/10.1073/pnas.1006652108">doi:10.1073/pnas.1006652108</a>; M. P. Andersson et al., <i>J. Catal.</i> 255, 6 (2008), <a href="https://doi.org/10.1016/j.jcat.2007.12.016">doi:10.1016/j.jcat.2007.12.016</a>.</li>
+   <li>Three FT regimes: I. A. W. Filot, R. A. van Santen and E. J. M. Hensen, <i>Angew. Chem. Int. Ed.</i> 53, 12746 (2014).</li>
+   <li>Iron carbides: E. de Smit et al., <i>JACS</i> 132, 14928 (2010), <a href="https://doi.org/10.1021/ja105853q">doi:10.1021/ja105853q</a>; J. Cheng et al., <i>J. Phys. Chem. C</i> 114, 1085 (2010), <a href="https://doi.org/10.1021/jp908482q">doi:10.1021/jp908482q</a>. Graphite on Ni: H. S. Bengaard et al., <i>J. Catal.</i> 209, 365 (2002).</li>
+   <li>Oxides: G. Pacchioni and H.-J. Freund, <i>Chem. Rev.</i> 113, 4035 (2013); M. V. Ganduglia-Pirovano, J. L. F. Da Silva and J. Sauer, <i>Phys. Rev. Lett.</i> 102, 026101 (2009), <a href="https://doi.org/10.1103/PhysRevLett.102.026101">doi:10.1103/PhysRevLett.102.026101</a>; enthalpies of formation of MgO(cr) and H₂O(g): NIST-JANAF tables.</li>
+   <li>Metastable orbital occupations: J. P. Allen and G. W. Watson, <i>Phys. Chem. Chem. Phys.</i> 16, 21016 (2014), <a href="https://doi.org/10.1039/C4CP01083C">doi:10.1039/C4CP01083C</a>; B. Meredig et al., <i>Phys. Rev. B</i> 82, 195128 (2010), <a href="https://doi.org/10.1103/PhysRevB.82.195128">doi:10.1103/PhysRevB.82.195128</a>.</li>
+  </ul>
+  <p class="note">The level diagram, the race and the oxide lattices are illustrations, not calculations. Values are rounded and used for teaching.</p>
+ </div>
+</section>
+<nav class="band tint sitemap no-print" aria-labelledby="map-h"><div class="wrap">
+ <div class="sec-head"><h2 id="map-h">Where you are</h2><p>The whole portfolio, laid out like the home page. Your page is highlighted; choose any block to go there.</p></div>
+ <div class="frame">
+  <a class="sk sk-hero" href="index.html#top"><b>Home</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
+  <a class="sk" href="index.html#about"><b>About</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
+  <div class="sk-work">
+   <a class="sk-head" href="index.html#work"><b>Projects</b></a>
+   <div class="sk-groups">
+    <div><p class="sk-label">Featured projects</p><div class="sk-cards"><a class="sk-card comp" href="fischer-tropsch.html"><span class="thumb" aria-hidden="true"></span>Liquid fuels with tiny metal clusters</a><a class="sk-card exp" href="thin-films.html"><span class="thumb" aria-hidden="true"></span>Growing films one layer at a time</a><a class="sk-card comp" href="cote.html"><span class="thumb" aria-hidden="true"></span>Electrocatalysis: a catalyst that rebuilds itself</a><a class="sk-card comp" href="umaflow.html"><span class="thumb" aria-hidden="true"></span>UMAFlow: two months to seven minutes</a><a class="sk-card exp" href="hydrogen.html"><span class="thumb" aria-hidden="true"></span>Hydrogen from banana waste</a></div></div>
+    <div><p class="sk-label">More projects</p><div class="sk-cards"><a class="sk-card exp" href="water.html"><span class="thumb" aria-hidden="true"></span>A report card for water</a><a class="sk-card comp" href="ald.html"><span class="thumb" aria-hidden="true"></span>Painting platinum with atoms</a><a class="sk-card comp" href="ceria.html"><span class="thumb" aria-hidden="true"></span>Platinum-doped ceria and hydrogen</a></div></div>
+   </div>
+  </div>
+  <div class="sk-row"><a class="sk" href="index.html#bridge"><b>Experiment meets theory</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="adsorption-lab.html"><b>Adsorption lab</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="syngas-trends.html" aria-current="page"><b>Same gas, different metals</b><i aria-hidden="true"></i><i aria-hidden="true"></i><em class="here">You are here</em></a></div>
+  <div class="sk-row"><a class="sk" href="index.html#ventures"><b>Entrepreneurship</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#community"><b>Community</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#artifacts"><b>Artifacts</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
+  <div class="sk-row"><a class="sk" href="index.html#journey"><b>My path</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="cv.html"><b>CV</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#contact"><b>Contact</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="credits.html"><b>Credits and sources</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
+ </div>
+</div></nav>
+<a class="backfab backbtn" href="adsorption-lab.html">← Back<span class="long">&nbsp;to the adsorption lab</span></a>
+</main>
+
+<footer class="site-foot"><div class="foot-in">
+<p>© 2026 Christian Andrade, Corvallis, Oregon. <a href="mailto:andradch@oregonstate.edu">andradch@oregonstate.edu</a> · <a href="credits.html">Credits and sources</a></p>
+<p>Accessibility: semantic headings, a text description for every diagram, keyboard-friendly controls, colors checked for contrast and for color-blind readers, and less motion when your device asks for it. Body text is set in Atkinson Hyperlegible, a typeface designed for readability. Atom drawings are simplified illustrations, not to scale.</p>
+</div></footer>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const R={O:10,Mg:15,Al:15,Ru:14,C:11,o:11,H:7,Ce:18,Ce3:18,Pt:14,Oc:12,Cat:9,Bio:8,Co:12,Te:17,Ni:4,Sub:14,Film:12,Ar:9};
+const FB={O:'#D6402F',Mg:'#9BD06A',Al:'#8A63D2',Ru:'#1F9EA0',C:'#3B3F45',o:'#D6402F',H:'#FFFFFF',Ce:'#E9B949',Ce3:'#F7E2A6',Pt:'#AEB6C1',Oc:'#D6402F',Cat:'#5993A6',Bio:'#D9C68C',Co:'#D97BA6',Te:'#E08A2E',Ni:'#1F42AD',Sub:'#AEB6C1',Film:'#E9B949',Ar:'#7FB3D5'};
+const A=(k,e,x,y,o=1,r=0)=>({k,t:'a',e,x,y,o,r});
+const T=(k,s,x,y,o=1,a='middle',c='')=>({k,t:'t',s,x,y,o,a,c});
+const P=(k,d,o=1,c='ln')=>({k,t:'p',d,o,c});
+const V=(k,x,y,o=1,r=12,c='vac')=>({k,t:'v',x,y,o,r,c});
+const B=(k,x,y,w,h,o=1,c='box')=>({k,t:'b',x,y,w,h,o,c});
+const on=b=>b?1:0;
+const f1=v=>Math.round(v*10)/10;
+const arrow=(x1,y1,x2,y2,cx,cy,both)=>{
+  cx=cx??(x1+x2)/2;cy=cy??(y1+y2)/2;
+  const hd=(px,py,qx,qy)=>{const a=Math.atan2(py-qy,px-qx);return `M${f1(px-9*Math.cos(a-.5))} ${f1(py-9*Math.sin(a-.5))}L${px} ${py}L${f1(px-9*Math.cos(a+.5))} ${f1(py-9*Math.sin(a+.5))}`;};
+  return `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`+hd(x2,y2,cx,cy)+(both?hd(x1,y1,cx,cy):'');
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={};
+
+/* Fischer–Tropsch: Ru cluster on (Al-doped) MgO turns CO + H2 into a carbon chain */
+S.ft=(s,n)=>{
+  const L=[];
+  for(let r=2;r>=0;r--)for(let i=0;i<20;i++){const k=`m${r}_${i}`;let e=(i+r)%2?'Mg':'O';if(k==='m0_13'&&s>=4)e='Al';L.push(A(k,e,15+30*i,352+30*r));}
+  [[258,326],[286,326],[314,326],[342,326],[272,302],[300,302],[328,302],[286,278],[314,278],[300,254]].forEach(([x,y],i)=>L.push(A('ru'+i,'Ru',x,y)));
+  const cC=s===0?[120,120]:s===1?[300,230]:[246,300];
+  const cO=s===0?[142,108]:s===1?[300,208]:s===2?[352,300]:[470,236];
+  const hw=s<2?[[420,170],[434,170]]:s===2?[[368,288],[368,312]]:[[486,224],[486,248]];
+  L.push(A('cc','C',...cC),A('co','o',...cO,on(s<4)),A('w1','H',...hw[0],on(s<4)),A('w2','H',...hw[1],on(s<4)));
+  L.push(A('xc','C',452,96),A('xo','o',474,104),A('xh1','H',150,200),A('xh2','H',164,200),A('xh3','H',520,232),A('xh4','H',534,232));
+  const g=on(s>=3);
+  [[228,290],[222,270],[204,260],[198,240]].forEach(([x,y],i)=>L.push(A('k'+i,'C',s>=3?x:246,s>=3?y:300,g)));
+  [[223,308],[209,292],[241,268],[227,252],[199,278],[185,262],[193,222],[211,226],[180,236]].forEach(([x,y],i)=>L.push(A('kh'+i,'H',s>=3?x:246,s>=3?y:300,g)));
+  L.push(
+    T('lru','Ru cluster',368,266,on(s<2),'start'),
+    T('lmg','MgO support',110,324,1,'start'),
+    T('lco','CO',s===0?131:318,s===0?86:212,on(s<2),s===0?'middle':'start'),
+    T('lh2','H₂',157,180),
+    T('lc','carbon stays',224,280,on(s===2),'end'),
+    T('lw',s===2?'water forms':'water',s===2?384:478,s===2?300:206,on(s===2||s===3),s===2?'start':'middle'),
+    T('lch','fuel chain (C₅₊)',224,200,on(s>=3),'start'),
+    T('lal','Al dopant',430,284,on(s>=4)),
+    T('le','e⁻',372,300,on(s>=4)),
+    P('pal','M428 293L409 340',on(s>=4)),
+    P('pe',arrow(398,344,356,316,388,318,true),on(s>=4),'ar'));
+  return {vb:n?'100 66 400 360':'0 66 600 360',items:L};
+};
+
+/* Ceria (CeO2): Pt dopant, oxygen vacancy, hydrogen, check against experiment */
+S.ce=(s,n)=>{
+  const L=[];
+  [[410,'Ce',60],[378,'Oc',40],[346,'Ce',60],[314,'Oc',40],[282,'Ce',60],[250,'Oc',40]].forEach(([y,e,x0],r)=>{
+    for(let i=0;i<(e==='Ce'?13:14);i++){let el=e,X=x0+40*i,Y=y,o=1;
+      if(r===4&&i===3&&s>=1)el='Pt';
+      if(r===4&&(i===5||i===6)&&s>=2)el='Ce3';
+      if(r===5&&i===6&&s>=2){X=360;Y=140;o=on(s===2);}
+      L.push(A(`c${r}_${i}`,el,X,Y,o));}});
+  L.push(
+    V('vac',280,250,on(s>=2)),
+    T('t5','3+',260,282,on(s>=2),'middle','in'),T('t6','3+',300,282,on(s>=2),'middle','in'),
+    P('pout','M280 236Q298 176 346 146',on(s===2),'dash'),
+    A('h1','H',s===3?320:470,s===3?230:150,on(s===3),9),A('h2','H',s===3?360:488,s===3?230:150,on(s===3),9),
+    A('h3','H',470,150,on(s===3),9),A('h4','H',488,150,on(s===3),9),
+    T('lce','cerium',140,198,on(s===0)),P('pce','M140 206L140 262',on(s===0)),
+    T('lox','oxygen',400,198,on(s===0)),P('pox','M400 206L400 236',on(s===0)),
+    T('lpt','platinum',180,176,on(s>=1&&s<4)),P('ppt','M180 184L180 262',on(s>=1&&s<4)),
+    T('lvac','vacancy',306,206,on(s===2),'start'),P('pvac','M304 212L290 238',on(s===2)),
+    T('lout','O leaves',380,140,on(s===2),'start'),
+    T('lh','H atoms on O',340,196,on(s===3)),T('lgas','H₂',479,126,on(s===3)),
+    V('r1',180,282,on(s===4),24,'ring'),V('r2',140,282,on(s===4),22,'ring'),V('r3',220,282,on(s===4),22,'ring'),
+    T('l98','98% agreement',300,150,on(s===4),'middle','big'),T('l98b','model vs. measured structure',300,180,on(s===4)));
+  return {vb:n?'100 108 400 320':'0 108 600 320',items:L};
+};
+
+/* ALD: alumina painted onto a stepped Pt surface, propane to propylene */
+S.ald=(s,n)=>{
+  const L=[];
+  for(let i=0;i<20;i++)L.push(A('ps'+i,'Pt',34+28*i,388));
+  for(let i=0;i<21;i++)L.push(A('pl'+i,'Pt',20+28*i,360));
+  for(let k=0;k<9;k++)L.push(A('pu'+k,'Pt',342+28*k,332));
+  [['Oc',316,338],['Al',334,312],['Oc',356,306],['Al',378,310],['Oc',398,306],['Oc',128,338],['Al',146,338],['Oc',164,338]]
+    .forEach(([e,x,y],i)=>L.push(A('i'+i,e,x,s>=1?y:y-150,on(s>=1))));
+  const up=s>=3?-110:0,pv=on(s===2||s===3);
+  [[452,292],[476,278],[500,292]].forEach(([x,y],i)=>L.push(A('pc'+i,'C',x,(s>=2?y:y-160)+up,pv)));
+  [[432,292],[446,274],[442,309],[464,262],[488,262],[520,292],[506,274],[510,309]].forEach(([x,y],i)=>{
+    let X=x,Y=(s>=2?y:y-160)+up,o=pv;
+    if(i===1&&s>=3){X=392;Y=206;o=on(s===3);}
+    if(i===4&&s>=3){X=406;Y=206;o=on(s===3);}
+    L.push(A('ph'+i,'H',X,Y,o));});
+  L.push(
+    T('lter','terrace',170,312,on(s===0)),
+    T('ledge','step edge',342,280,on(s===0)),P('pedge','M342 288L342 316',on(s===0)),
+    P('pa1',arrow(230,152,230,232),on(s===1),'ar'),P('pa2',arrow(470,152,470,232),on(s===1),'ar'),
+    T('lp1','Al pulse',230,134,on(s===1)),T('lp2','water pulse',470,134,on(s===1)),
+    T('lcoat','alumina coating',356,262,on(s>=1)),P('pcoat','M356 270L356 292',on(s>=1)),
+    T('lprop',s>=3?'propylene C₃H₆':'propane C₃H₈',460,s>=3?128:226,pv),
+    T('lhh','H₂',399,186,on(s===3)),
+    ...[426,454,482,510,538].map((x,i)=>V('or'+i,x,332,on(s===4),17,'ring')),
+    T('lopen','open sites',470,290,on(s===4)));
+  return {vb:n?'92 112 436 300':'0 112 600 300',items:L};
+};
+
+/* Cobalt telluride under oxygen evolution: vacancy, restructuring, O2 */
+S.cote=(s,n)=>{
+  const L=[];
+  [[400,'Co',20],[370,'Te',40],[340,'Co',20],[310,'Te',40],[280,'Co',20],[250,'Te',40]].forEach(([y,e,x0],r)=>{
+    for(let i=0;i<(e==='Te'?14:15);i++){const x=x0+40*i;let X=x,Y=y,o=1;
+      if(r===5&&i===7&&s>=2){X=318;Y=120;o=on(s===2);}
+      if(r===5&&(i===6||i===8)&&s>=3){X=i===6?x-6:x+6;}
+      L.push(A(`q${r}_${i}`,e,X,Y,o));}});
+  const w=[[180,150],[240,120],[420,140]];
+  w.forEach(([x,y],i)=>{const near=s>=1&&s<3;const X=near?x+(i===1?60:0):x,Y=near?y+40:y;
+    L.push(A('wo'+i,'o',X,Y,on(s>=1&&s<4)),A('wh'+i+'a','H',X-12,Y+9,on(s>=1&&s<4)),A('wh'+i+'b','H',X+12,Y+9,on(s>=1&&s<4)));});
+  L.push(A('ox1','Oc',300,s>=3?262:220,on(s>=3&&s<4)),A('ox2','Oc',340,s>=3?262:220,on(s>=3)),A('oh2','H',340,s>=3?240:200,on(s===3)),
+    A('ox3','Oc',s>=4?330:300,s>=4?150:262,on(s>=4)),A('ox4','Oc',s>=4?352:300,s>=4?146:262,on(s>=4)));
+  L.push(
+    V('qv',320,250,on(s>=2)),
+    T('lco2','cobalt',100,214,on(s===0)),P('pco2','M100 222L100 266',on(s===0)),
+    T('lte','tellurium',200,214,on(s===0)),P('pte','M200 222L200 234',on(s===0)),
+    T('lvolt','+ voltage',520,214,on(s>=1&&s<4)),P('bolt','M530 160L512 190L526 190L510 222L540 182L524 182L538 160Z',on(s>=1&&s<4),'bolt'),
+    T('lwat','water',180,118,on(s===1)),
+    T('ltv','Te vacancy',362,212,on(s===2),'start'),P('ptv','M360 218L330 242',on(s===2)),
+    T('lrest','restructured surface (schematic)',320,206,on(s===3)),
+    T('lo2','O₂',380,140,on(s>=4),'start'));
+  return {vb:n?'100 96 400 330':'0 96 600 330',items:L};
+};
+
+/* Thin films: ALD, CVD, evaporation (PVD), sputtering */
+S.film=(s,n)=>{
+  const L=[];
+  for(let i=0;i<20;i++)L.push(A('sb'+i,'Sub',20+30*i,384));
+  for(let i=0;i<19;i++)L.push(A('sc'+i,'Sub',35+30*i,410));
+  // ALD: one ordered layer
+  for(let i=0;i<10;i++){const x=50+60*i;L.push(A('al'+i,'Al',x,s===0?360:-40,on(s===0)),A('ao'+i,'Oc',x+30,s===0?360:-40,on(s===0)));}
+  // ALD gas molecules (precursor + water)
+  [[120,200],[300,170],[470,210]].forEach(([x,y],i)=>{L.push(A('pa'+i,'Al',x,y,on(s===0),9),A('pm'+i+'a','C',x-14,y-8,on(s===0),7),A('pm'+i+'b','C',x+14,y-8,on(s===0),7),A('pm'+i+'c','C',x,y+15,on(s===0),7));});
+  // CVD: uneven growth + gas
+  const cvd=[[40,358,1],[70,358,1],[100,358,1],[130,358,1],[160,358,1],[190,358,1],[220,358,1],[250,358,1],[280,358,1],[310,358,1],[340,358,1],[370,358,1],[400,358,1],[430,358,1],[460,358,1],[490,358,1],[520,358,1],[550,358,1],[85,334,0],[175,334,0],[265,334,0],[355,334,0],[445,334,0],[505,334,0]];
+  cvd.forEach(([x,y],i)=>L.push(A('cv'+i,'Film',x,s===1?y:y-220,on(s===1))));
+  [[150,190],[330,160],[480,200],[240,240]].forEach(([x,y],i)=>L.push(A('cg'+i,'Film',x,y,on(s===1),9),A('cg'+i+'h','C',x+14,y-8,on(s===1),7)));
+  L.push(B('heat',10,424,580,12,on(s===1),'hot'));
+  // PVD evaporation: source at top, straight paths
+  for(let i=0;i<14;i++)L.push(A('pv'+i,'Film',60+38*i,s===2?358:150,on(s===2)));
+  [[150,210],[260,250],[380,200],[470,260]].forEach(([x,y],i)=>L.push(A('pf'+i,'Film',x,y,on(s===2),10)));
+  L.push(B('crucible',220,104,160,26,on(s===2),'plate'));
+  // Sputtering: target plate, Ar ions, ejected atoms
+  for(let i=0;i<14;i++)L.push(A('sp'+i,'Film',60+38*i,s===3?358:120,on(s===3)));
+  L.push(B('target',120,100,360,22,on(s===3),'plate'));
+  [[200,170],[330,190],[420,160]].forEach(([x,y],i)=>L.push(A('ar'+i,'Ar',x,y,on(s===3)),P('pa'+i+'r',arrow(x+30,y+44,x+6,y+12),on(s===3),'arw')));
+  [[250,230],[370,250]].forEach(([x,y],i)=>L.push(A('ej'+i,'Film',x,y,on(s===3),10)));
+  L.push(
+    T('lsub','substrate',300,440-30,1),
+    T('l0','pulse 1: aluminum precursor, pulse 2: water',300,130,on(s===0)),T('l0b','one layer per cycle',300,330,on(s===0)),
+    T('l1','precursor gas reacts on a hot surface',300,130,on(s===1)),T('l1b','heater',540,420,on(s===1)),
+    T('l2','hot source',300,92,on(s===2)),T('l2b','atoms fly in straight lines',300,300,on(s===2)),
+    T('l3','target',300,88,on(s===3)),T('l3b','argon ions knock atoms loose',300,300,on(s===3)));
+  return {vb:n?'60 70 480 380':'0 70 600 380',items:L};
+};
+
+/* UMAFlow pipeline */
+const ICON=[
+  ()=>`<path d="M-24 -32H12L26 -18V32H-24Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M12 -32V-18H26" fill="none" stroke="var(--ink)" stroke-width="3"/>`+[[-10,4],[6,4],[-2,-10],[-10,18],[6,18]].map(([x,y])=>`<circle class="at" cx="${x}" cy="${y}" r="6" fill="url(#g-Ru) #1F9EA0"/>`).join(''),
+  ()=>`<path class="pin" d="M-32 30H34M-30 34V-34"/><path d="M-24 -24C-14 30 14 30 26 -14" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round"/>`+[[-20,-6],[-11,12],[0,18],[11,13],[20,0]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink)"/>`).join(''),
+  ()=>[0,1,2].map(r=>[0,1,2,3].map(i=>`<circle class="at" cx="${-27+18*i+(r%2?9:0)}" cy="${22-15*r}" r="9" fill="url(#g-Pt) #AEB6C1"${r===0?' opacity=".55"':''}/>`).join('')).join('')+`<path d="M-34 30H34" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 4"/>`,
+  ()=>`<rect x="-30" y="-22" width="60" height="44" rx="7" fill="#2b3036"/>`+[-18,-6,6,18].map(x=>`<path class="pin" d="M${x} -22v-8M${x} 22v8"/>`).join('')+[-10,10].map(y=>`<path class="pin" d="M-30 ${y}h-8M30 ${y}h8"/>`).join('')+`<text class="chip" x="0" y="0" text-anchor="middle" dominant-baseline="central">UMA</text>`,
+  ()=>`<path class="db" d="M-26 -20v40a26 8 0 0 0 52 0v-40"/><ellipse class="db" cx="0" cy="-20" rx="26" ry="8"/><path class="db" d="M-26 0a26 8 0 0 0 52 0"/>`];
+S.uf=(s,n)=>{
+  const st=n?[0,1,2,3,4].map(i=>[60,62+104*i]):[[95,105],[300,105],[505,105],[400,295],[195,295]];
+  const hw=n?44:55,sc=n?.8:1,nm=['Crystal file','Fit the crystal','Cut the surface','Screen sites','Rank and report'];
+  const L=st.map(([x,y],i)=>B('pn'+i,x-hw,y-hw,hw*2,hw*2,1,i===s?'box on':'box'));
+  const [tx,ty]=st[s],tk=n?[300,ty]:[tx,ty-hw-20];
+  L.push(A('tc','C',tk[0]-11,tk[1]),A('to','o',tk[0]+11,tk[1]));
+  st.forEach(([x,y],i)=>L.push(T('nm'+i,nm[i],n?x+hw+18:x,n?y:y+hw+24,1,n?'start':'middle',i===s?'cur':'')));
+  return {vb:n?'0 0 360 540':'0 12 600 380',
+    bg:`<path class="route" d="${n?'M60 62V478':'M95 105H505Q575 105 575 200Q575 295 400 295H195'}"/>`,
+    fg:st.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${sc})">${ICON[i]()}</g>`).join(''),items:L};
+};
+
+/* Banana biomass and steam to hydrogen over Ni/Al2O3 in a fixed-bed reactor */
+S.h2=(s,n)=>{
+  const r=n?{x:150,y:40}:{x:220,y:46},g=n?{x:196,y:378}:{x:410,y:266},b=n?{x:14,y:36}:{x:36,y:44};
+  const cx=r.x+35,by=r.y+276,L=[];
+  L.push(B('hl',r.x-16,r.y+56,16,180,s>=1?1:.22,'heat'),B('hr',r.x+70,r.y+56,16,180,s>=1?1:.22,'heat'));
+  [[-17,30],[1,24],[17,34],[-9,50],[11,52]].forEach(([dx,dy],i)=>L.push(A('bm'+i,'Bio',s>=1?cx+dx:b.x+54+dx*1.6,s>=1?r.y+dy+8:b.y+42+(i%2?-8:8))));
+  [[n?118:150,n?16:18],[n?136:168,n?22:24]].forEach(([x,y],i)=>L.push(A('st'+i,'o',s>=1?cx-14+28*i:x,s>=1?r.y+86:y,on(s>=1),7),A('st'+i+'a','H',(s>=1?cx-14+28*i:x)-9,(s>=1?r.y+86:y)+7,on(s>=1),5),A('st'+i+'b','H',(s>=1?cx-14+28*i:x)+9,(s>=1?r.y+86:y)+7,on(s>=1),5)));
+  for(let i=0;i<12;i++){const x=cx-18+18*(i%3),y=r.y+176+18*((i/3)|0);L.push(A('cat'+i,'Cat',x,y));if(i%2===0)L.push(A('ni'+i,'Ni',x+3,y-3,s>=2?1:.6));}
+  [['C',-14,112],['o',-2,106],['H',10,128],['H',20,128],['C',-16,150],['o',-4,144]].forEach(([e,dx,dy],i)=>L.push(A('ga'+i,e,cx+dx,r.y+dy,on(s>=1),e==='H'?5:7)));
+  [[-12,254],[-2,254],[8,266],[18,266]].forEach(([dx,dy],i)=>L.push(A('gb'+i,'H',cx+dx,r.y+dy,on(s>=2),5)));
+  (n?[[cx,by+40],[cx,by+80],[cx,by+120]]:[[cx+50,by+28],[cx+90,by+28],[cx+130,by+28]]).forEach(([x,y],i)=>L.push(A('p'+i+'a','H',x-5,y,on(s>=3),5),A('p'+i+'b','H',x+5,y,on(s>=3),5)));
+  L.push(
+    V('ring',cx,r.y+203,on(s===2),48,'ring'),
+    T('lban','banana stem',b.x+56,b.y+92),
+    T('lsteam','steam',n?110:150,n?40:10,on(s===0),'start'),
+    T('lheat','368 °C',r.x+96,r.y+70,on(s>=1),'start'),
+    T('lcat','Ni/Al₂O₃ bed',r.x-28,r.y+203,on(s>=2),'end'),
+    T('lgc','gas chromatograph',g.x+80,g.y-16),
+    T('lpk','H₂',g.x+48,g.y+22,on(s>=3)));
+  const bg=`<rect class="stem" x="${b.x+8}" y="${b.y+22}" width="92" height="40" rx="20"/><path class="leaf" d="M${b.x+30} ${b.y+24}Q${b.x+24} ${b.y-6} ${b.x+52} ${b.y-14}Q${b.x+50} ${b.y+10} ${b.x+30} ${b.y+24}Z"/><ellipse class="cut" cx="${b.x+100}" cy="${b.y+42}" rx="11" ry="20"/><ellipse class="ring2" cx="${b.x+100}" cy="${b.y+42}" rx="6" ry="11"/>`+
+    `<path class="ar" d="${arrow(b.x+116,b.y+30,cx,r.y-10,cx-34,b.y)}"/>`+
+    `<rect class="tube" x="${r.x}" y="${r.y}" width="70" height="276" rx="16"/>`+
+    `<path class="pipe" d="M${cx} ${by}V${g.y+(n?78:84)}H${g.x}"/>`+
+    `<rect class="tube" x="${g.x}" y="${g.y}" width="160" height="100" rx="12"/><path class="ln" d="M${g.x+14} ${g.y+84}H${g.x+146}"/>`+
+    `<path class="peak" d="M${g.x+14} ${g.y+84}H${g.x+36}Q${g.x+48} ${g.y-10} ${g.x+60} ${g.y+84}H${g.x+88}Q${g.x+96} ${g.y+50} ${g.x+104} ${g.y+84}H${g.x+120}Q${g.x+127} ${g.y+60} ${g.x+134} ${g.y+84}H${g.x+146}"/>`;
+  return {vb:n?'0 0 380 490':'0 0 600 380',bg,items:L};
+};
+
+/* keyed renderer: items keep their identity between steps, so atoms glide */
+const mk=it=>{const n=document.createElementNS(NS,{a:'circle',v:'circle',t:'text',p:'path',b:'rect'}[it.t]);n.dataset.k=it.k;if(it.t==='t')n.setAttribute('dominant-baseline','central');return n;};
+const upd=(n,it)=>{
+  if(it.t==='a'){n.setAttribute('r',it.r||R[it.e]);n.setAttribute('fill',`url(#g-${it.e}) ${FB[it.e]}`);n.setAttribute('class','at');}
+  else if(it.t==='v'){n.setAttribute('r',it.r);n.setAttribute('class',it.c);}
+  else if(it.t==='t'){if(n.textContent!==it.s)n.textContent=it.s;n.setAttribute('text-anchor',it.a);n.setAttribute('class',it.c);}
+  else if(it.t==='p'){n.setAttribute('d',it.d);n.setAttribute('class',it.c);}
+  else{n.setAttribute('width',it.w);n.setAttribute('height',it.h);n.setAttribute('rx',it.c==='box'||it.c==='box on'?12:6);n.setAttribute('class',it.c);}
+  if(it.t!=='p')n.style.transform=`translate(${it.x}px,${it.y}px)`;
+  n.style.opacity=it.o;
+};
+const layer=(svg,c,html)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class',c);if(html)g.innerHTML=html;svg.appendChild(g);return g;};
+const render=(svg,sc,s,narrow,anim)=>{
+  const d=sc(s,narrow);
+  if(svg.dataset.lay!==String(narrow)){
+    svg.textContent='';svg.dataset.lay=String(narrow);anim=false;
+    layer(svg,'bg',d.bg);layer(svg,'items');layer(svg,'fg',d.fg);}
+  svg.setAttribute('viewBox',d.vb);
+  if(!anim)svg.classList.add('still');
+  const g=svg.querySelector('.items');
+  for(const it of d.items){let el=g.querySelector(`[data-k="${it.k}"]`);if(!el){el=mk(it);g.appendChild(el);}upd(el,it);}
+  if(!anim){svg.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('still')));}
+};
+
+/* step-by-step explainers */
+for(const ex of document.querySelectorAll('.explain[data-scene]')){
+  const sc=S[ex.dataset.scene],svg=ex.querySelector('svg.scene'),box=svg.parentElement;
+  const btns=[...ex.querySelectorAll('.step')],live=ex.querySelector('.live'),prev=ex.querySelector('.prev'),next=ex.querySelector('.next');
+  let s=0,narrow=null;
+  const label=i=>`Step ${i+1} of ${btns.length}: ${btns[i].querySelector('strong').textContent}`;
+  const go=(i,anim=true,say=false)=>{
+    s=Math.max(0,Math.min(btns.length-1,i));
+    btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===s)));
+    render(svg,sc,s,narrow,anim);
+    svg.setAttribute('aria-label',`${label(s)}. ${btns[s].querySelector('.t').textContent}`);
+    prev.disabled=s===0;next.disabled=s===btns.length-1;
+    if(say&&live)live.textContent=label(s);
+  };
+  btns.forEach((b,j)=>b.addEventListener('click',()=>go(j,true,true)));
+  prev.addEventListener('click',()=>go(s-1,true,true));
+  next.addEventListener('click',()=>go(s+1,true,true));
+  const exRO=new ResizeObserver(()=>{const nw=box.clientWidth<520;if(nw!==narrow){narrow=nw;go(s,false);}});
+  exRO.observe(box);
+}
+
+/* card and header thumbnails reuse the scenes */
+for(const svg of document.querySelectorAll('svg.thumb')){
+  const sc=S[svg.dataset.scene];
+  if(!sc)continue;
+  render(svg,sc,+svg.dataset.step||0,false,false);
+  svg.setAttribute('viewBox',svg.dataset.vb);
+}
+
+/* hero framing follows the width of the band */
+const hs=document.querySelector('.hero-fig svg');
+if(hs){
+  const wide=matchMedia('(min-width:1100px)');
+  const heroRO=new ResizeObserver(()=>{
+    const w=hs.parentElement.clientWidth;
+    hs.setAttribute('viewBox',wide.matches?'0 0 1200 700':w>=600?'400 120 800 580':'520 150 680 550');
+    hs.setAttribute('preserveAspectRatio',wide.matches?'xMaxYMax slice':'xMidYMax slice');
+  });
+  heroRO.observe(hs.parentElement);
+}
+
+/* experimental / computational lens on the project grid */
+const lens=document.querySelector('.lens');
+if(lens){
+  const cards=[...document.querySelectorAll('.cards .card')],btns=[...lens.querySelectorAll('button')],live=document.querySelector('.lens-live');
+  btns.forEach(b=>{const k=b.dataset.k,n=k==='all'?cards.length:cards.filter(c=>c.dataset.kind.includes(k)).length;b.querySelector('.count').textContent=n;});
+  const pick=k=>{btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));let n=0;cards.forEach(c=>{const show=k==='all'||c.dataset.kind.includes(k);c.hidden=!show;n+=show;});if(live)live.textContent=`${n} projects shown`;};
+  btns.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+}
+
+/* experiment-theory loop */
+const loop=document.querySelector('.loop');
+if(loop){
+  const stages=[...loop.querySelectorAll('.stage')],tabs=[...loop.querySelectorAll('.loop-tabs button')],panels=[...loop.querySelectorAll('.loop-panel [data-p]')];
+  const pick=i=>{stages.forEach((g,j)=>g.classList.toggle('on',j===i));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));panels.forEach((p,j)=>p.hidden=j!==i);};
+  stages.forEach((g,i)=>{g.addEventListener('click',()=>pick(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i);}});});
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  pick(0);
+}
+
+/* energy diagrams */
+const PROFILES={
+  ft:{title:'CO activation on a Ru cluster (schematic)',states:[['CO(g)',.72,'Gas-phase CO above the cluster.'],['CO*',.36,'CO binds to Ru; the drop is the adsorption energy.'],['TS',.86,'Transition state: the barrier to break the C–O bond.',1],['C* + O*',.44,'Carbon and oxygen bound separately, ready to make water and chains.']],marks:[[0,1,'ΔE_ads'],[1,2,'E_a']]},
+  ce:{title:'Hydrogen on platinum-doped ceria (schematic)',states:[['H₂(g)',.68,'Hydrogen gas near the surface.'],['H₂*',.6,'Weakly held molecule.'],['TS',.9,'Barrier to split the H–H bond.',1],['2 OH*',.32,'Two hydrogen atoms on surface oxygen (hydroxyls).'],['H₂O(g) + V_O',.5,'Water leaves and an oxygen vacancy remains; recombination back to H₂ competes.']],marks:[[1,2,'E_a']]},
+  ald:{title:'Propane dehydrogenation on platinum (schematic)',states:[['C₃H₈(g)',.6,'Propane in the gas phase.'],['C₃H₈*',.52,'Propane held on an open Pt site.'],['TS1',.86,'First C–H bond breaks.',1],['C₃H₇* + H*',.46,'Propyl and a hydrogen atom on the surface.'],['TS2',.8,'Second C–H bond breaks.',1],['C₃H₆* + 2H*',.5,'Propylene still on the surface.'],['C₃H₆(g) + H₂(g)',.72,'Propylene and hydrogen leave.']],marks:[[1,2,'E_a1'],[3,4,'E_a2']]},
+  h2:{real:true,axis:'ΔH (kJ/mol)',states:[['C + 2H₂O',0,'Starting point: carbon from the biomass plus steam (idealized: biomass treated as pure carbon).'],['CO + H₂ + H₂O',131,'Steam gasification, C + H₂O → CO + H₂, takes in heat: about +131 kJ per mole of carbon. That is why the reactor is heated.'],['CO₂ + 2H₂',90,'The water-gas shift, CO + H₂O → CO₂ + H₂, gives back about 41 kJ/mol and makes one more H₂. Net: about +90 kJ/mol.']]},
+  oer:{title:'Oxygen evolution on an ideal catalyst',oer:true,states:[['*',0,'Clean site plus two water molecules.'],['OH*',1.23,'First proton and electron removed.'],['O*',2.46,'Second step.'],['OOH*',3.69,'Third step.'],['O₂(g)',4.92,'Oxygen leaves; four electrons in total.']]}
+};
+for(const box of document.querySelectorAll('.energy[data-profile]')){
+  const pr=PROFILES[box.dataset.profile],fig=box.querySelector('.efig'),svg=fig.querySelector('svg'),list=box.querySelector('.estates'),desc=box.querySelector('.edesc'),tog=box.querySelector('.toggle');
+  let sel=0,U=0;
+  list.innerHTML=pr.states.map((s,i)=>`<li><button type="button" aria-pressed="${i===0}">${i+1}. ${esc(s[0])}</button></li>`).join('');
+  const btns=[...list.querySelectorAll('button')];
+  const draw=()=>{
+    const W=fig.clientWidth,H=fig.clientHeight,ml=34,mr=14,mt=(pr.oer||pr.real)?54:36,mb=44,n=pr.states.length,slot=(W-ml-mr)/n,lw=Math.min(slot*.55,90);
+    let ys;
+    if(pr.oer){const vals=pr.states.map((s,i)=>s[1]-U*i);const top=4.92,bot=-0.2;ys=vals.map(v=>mt+(top-v)/(top-bot)*(H-mt-mb));}
+    else if(pr.real){const v=pr.states.map(s=>s[1]),lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.22||1;ys=v.map(x=>mt+(hi+pad-x)/(hi-lo+2*pad)*(H-mt-mb));}
+    else ys=pr.states.map(s=>mt+(1-s[1])*(H-mt-mb));
+    const xs=pr.states.map((s,i)=>ml+slot*(i+.5)),short=pr.states.some(s=>s[0].length*7.4>slot-6);
+    let out=`<path class="axis" d="M${ml-14} ${H-mb+8}V30"/><path class="axis" d="M${ml-20} 38L${ml-14} 28L${ml-8} 38"/><text x="${ml-20}" y="14" text-anchor="start">${pr.oer?'ΔG (eV)':pr.real?pr.axis:'Energy'}</text>`;
+    let path='';
+    pr.states.forEach((s,i)=>{const x=xs[i],y=ys[i];
+      if(i>0){const px=xs[i-1]+lw/2,py=ys[i-1],qx=x-lw/2;path+=`M${f1(px)} ${f1(py)}C${f1((px+qx)/2)} ${f1(py)} ${f1((px+qx)/2)} ${f1(y)} ${f1(qx)} ${f1(y)}`;}
+      if(s[3])out+=`<path class="curve" d="M${f1(x-lw/2)} ${f1(y+18)}Q${f1(x)} ${f1(y-18)} ${f1(x+lw/2)} ${f1(y+18)}"/>`;
+      else out+=`<path class="level" d="M${f1(x-lw/2)} ${f1(y)}H${f1(x+lw/2)}"/>`;
+      out+=`<text x="${f1(x)}" y="${H-mb+26}" text-anchor="middle">${short?i+1:esc(s[0])}</text>`;
+      if(pr.oer)out+=`<text x="${f1(x)}" y="${f1(y-34)}" text-anchor="middle">${(s[1]-U*i).toFixed(2)}</text>`;
+      if(pr.real)out+=`<text x="${f1(x)}" y="${f1(y-34)}" text-anchor="middle">${s[1]>0?'+':''}${s[1]}</text>`;});
+    out=`<path class="ghost" d="${path}"/>`+out;
+    (pr.marks||[]).forEach(([a,b,l])=>{const x=xs[b]-lw/2-8,y1=ys[a],y2=ys[b];out+=`<path class="axis" d="M${f1(x)} ${f1(y1)}V${f1(y2+(y2<y1?10:-10))}"/><text x="${f1(x-4)}" y="${f1((y1+y2)/2)}" text-anchor="end">${esc(l)}</text>`;});
+    const my=pr.states[sel][3]?ys[sel]-16:ys[sel]-14;
+    out+=`<g class="marker" style="transform:translate(${f1(xs[sel])}px,${f1(my)}px)"><circle r="10" fill="url(#g-Oc) #D6402F" stroke="var(--rim)"/></g>`;
+    svg.innerHTML=out;
+  };
+  const pick=i=>{sel=i;btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));desc.textContent=pr.states[i][2];draw();};
+  btns.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  if(tog)tog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{U=+b.dataset.u;tog.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw();}));
+  const eRO=new ResizeObserver(draw);eRO.observe(fig);
+  pick(0);
+}
+
+/* water quality index calculator (NSF weights) */
+const wq=document.querySelector('.calc[data-wqi]');
+if(wq){
+  const P=[['Dissolved oxygen',.17],['Fecal coliforms',.16],['pH',.11],['BOD₅',.11],['Temperature change',.10],['Total phosphate',.10],['Nitrates',.10],['Turbidity',.08],['Total solids',.07]];
+  const host=wq.querySelector('.sliders'),init=[82,48,90,70,85,66,72,60,75];
+  host.innerHTML=P.map(([n,w],i)=>`<div class="sl"><label for="q${i}">${esc(n)} <span class="muted">(w ${w.toFixed(2)})</span></label><input type="range" id="q${i}" min="0" max="100" step="1" value="${init[i]}"><output for="q${i}">${init[i]}</output></div>`).join('');
+  const cat=v=>v>=91?'Excellent':v>=71?'Good':v>=51?'Medium':v>=26?'Bad':'Very bad';
+  const out=()=>{const q=P.map((p,i)=>+host.querySelector('#q'+i).value);host.querySelectorAll('output').forEach((o,i)=>o.textContent=q[i]);
+    const ar=q.reduce((s,v,i)=>s+v*P[i][1],0),mu=q.reduce((s,v,i)=>s*Math.pow(Math.max(v,1),P[i][1]),1);
+    wq.querySelector('.ar').textContent=ar.toFixed(1);wq.querySelector('.mu').textContent=mu.toFixed(1);
+    wq.querySelector('.arc').textContent=cat(ar);wq.querySelector('.muc').textContent=cat(mu);
+    wq.querySelector('.meter i.a').style.left=`calc(${ar}% - 2px)`;wq.querySelector('.meter i.m').style.left=`calc(${mu}% - 2px)`;};
+  host.addEventListener('input',out);out();
+}
+
+/* equation of state explorer (UMAFlow fits this function) */
+const eos=document.querySelector('.eosx');
+if(eos){
+  const fig=eos.querySelector('.efig'),svg=fig.querySelector('svg'),b0=eos.querySelector('#b0'),bp=eos.querySelector('#bp');
+  const bm=(v,e0,B,Bp,v0)=>{const eta=Math.pow(v0/v,2/3);return e0+9*v0*B/16*(Math.pow(eta-1,3)*Bp+Math.pow(eta-1,2)*(6-4*eta));};
+  const draw=()=>{
+    const W=fig.clientWidth,H=fig.clientHeight,ml=56,mr=16,mt=16,mb=40,V0=15,B=+b0.value/160.21766208,Bp=+bp.value;
+    eos.querySelector('.b0o').textContent=b0.value+' GPa';eos.querySelector('.bpo').textContent=(+bp.value).toFixed(1);
+    const vs=[],es=[];for(let i=0;i<=80;i++){const v=V0*(0.9+0.2*i/80);vs.push(v);es.push(bm(v,0,B,Bp,V0));}
+    const emax=Math.max(0.05,...es),X=v=>ml+(v-V0*0.9)/(V0*0.2)*(W-ml-mr),Y=e=>mt+(1-e/emax)*(H-mt-mb);
+    const pts=Array.from({length:7},(_,i)=>V0*(0.94+0.02*i));
+    let o=`<path class="axis" d="M${ml} ${H-mb}H${W-mr}M${ml} ${H-mb}V${mt}"/>`;
+    o+=`<path class="curve" d="${vs.map((v,i)=>(i?'L':'M')+f1(X(v))+' '+f1(Y(es[i]))).join('')}"/>`;
+    pts.forEach(v=>{o+=`<circle cx="${f1(X(v))}" cy="${f1(Y(bm(v,0,B,Bp,V0)))}" r="5.5" fill="var(--ink)"/>`;});
+    o+=`<circle cx="${f1(X(V0))}" cy="${f1(Y(0))}" r="9" fill="url(#g-Oc) #D6402F" stroke="var(--rim)"/>`;
+    o+=`<text x="${f1(X(V0))}" y="${f1(Y(0))-16}" text-anchor="middle">V₀</text><text x="${(W+ml)/2}" y="${H-10}" text-anchor="middle">volume per atom (Å³)</text><text x="14" y="${mt+10}" text-anchor="start">E − E₀</text>`;
+    [0.9,0.95,1,1.05,1.1].forEach(f=>{o+=`<text x="${f1(X(V0*f))}" y="${H-mb+18}" text-anchor="middle">${(V0*f).toFixed(1)}</text>`;});
+    svg.innerHTML=o;};
+  b0.addEventListener('input',draw);bp.addEventListener('input',draw);
+  const eosRO=new ResizeObserver(draw);eosRO.observe(fig);
+}
+
+/* code blocks: highlight Python and copy */
+const hl=src=>{const re=/(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|[rbfRBF]{0,2}"(?:\\.|[^"\\\n])*"|[rbfRBF]{0,2}'(?:\\.|[^'\\\n])*')|\b(def|class|return|if|elif|else|for|while|in|import|from|as|with|try|except|raise|not|and|or|is|None|True|False|lambda|pass|break|continue)\b|\b(\d+(?:\.\d+)?(?:e[+-]?\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;let out='',last=0,m;while((m=re.exec(src))){out+=esc(src.slice(last,m.index));const c=m[1]?'cm':m[2]?'st':m[3]?'kw':m[4]?'nu':'fn';out+=`<span class="${c}">${esc(m[0])}</span>`;last=re.lastIndex;}return out+esc(src.slice(last));};
+const paintCode=pre=>{pre.innerHTML=hl(pre.textContent);};
+document.querySelectorAll('.code pre[data-py]').forEach(paintCode);
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.closest('.code').querySelector('pre');navigator.clipboard.writeText(pre.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600);},()=>{b.textContent='Select and copy';});});
+
+/* adsorption lab: reference data, a leave-one-out d-band model in Python, and a UMA script */
+const lab=document.querySelector('.lab');
+if(lab){
+  const ED={Ni:-1.29,Cu:-2.67,Ru:-1.41,Rh:-1.73,Pd:-1.83,Ag:-4.30,Ir:-2.11,Pt:-2.25,Au:-3.56};
+  const NAME={Ni:['28','Nickel'],Cu:['29','Copper'],Ru:['44','Ruthenium'],Rh:['45','Rhodium'],Pd:['46','Palladium'],Ag:['47','Silver'],Ir:['77','Iridium'],Pt:['78','Platinum'],Au:['79','Gold']};
+  const REF={
+    H:{Ni:[-0.63,'fcc'],Cu:[-0.38,'fcc'],Ru:[-0.73,'fcc'],Rh:[-0.61,'fcc'],Pd:[-0.69,'fcc'],Ag:[-0.05,'fcc'],Ir:[-0.55,'top'],Pt:[-0.61,'top'],Au:[-0.12,'fcc']},
+    O:{Ni:[-2.47,'fcc'],Cu:[-1.97,'fcc'],Ru:[-3.03,'hcp'],Rh:[-2.19,'fcc'],Pd:[-1.43,'fcc'],Ag:[-0.78,'fcc'],Ir:[-1.97,'fcc'],Pt:[-1.33,'fcc'],Au:[-0.57,'fcc']},
+    OH:{Ni:[-3.51,'fcc'],Cu:[-3.45,'fcc'],Ru:[-3.63,'hcp'],Rh:[-3.17,'fcc'],Pd:[-2.76,'bridge'],Ag:[-2.94,'fcc'],Ir:[-2.98,'bridge'],Pt:[-2.58,'top'],Au:[-2.49,'fcc']},
+    CO:{Ni:[-2.21,'hcp'],Cu:[-1.26,'fcc'],Ru:[-2.21,'top'],Rh:[-2.29,'hcp'],Pd:[-2.30,'fcc'],Ag:[-0.59,'fcc'],Ir:[-2.27,'top'],Pt:[-2.04,'fcc'],Au:[-0.83,'bridge']}};
+  const EXP={Ni:[-1.35,-1.31],Cu:[-0.49,-0.43],Ru:[-1.66,-1.66],Rh:[-1.71,-1.37],Pd:[-1.54,-1.30],Ag:[-0.28,-0.28],Ir:[-1.81,-1.81],Pt:[-1.50,-1.39],Au:[-0.40,-0.40]};
+  const PW={Ni:-1.95,Cu:-0.75,Ru:-1.89,Rh:-1.89,Pd:-2.14,Ag:-0.16,Ir:-1.98,Pt:-1.70,Au:-0.32};
+  const RP={Ni:-1.44,Cu:-0.42,Ru:-1.69,Rh:-1.55,Pd:-1.68,Ag:0.18,Ir:-1.64,Pt:-1.34,Au:0.12};
+  const GRID=[null,null,'Ni','Cu','Ru','Rh','Pd','Ag',null,'Ir','Pt','Au'];
+  const LABC={Ni:'#78B98A',Cu:'#DA915B',Ru:'#1F9EA0',Rh:'#6FA3D8',Pd:'#9AA9E0',Ag:'#C2C1B8',Ir:'#7D8FCB',Pt:'#AEB6C1',Au:'#E5BD45'};
+  let M='Pt',X='CO',SITE='top';
+  const pt=lab.querySelector('.ptable');
+  pt.innerHTML=GRID.map(m=>m?`<button type="button" class="el" style="--c:${LABC[m]}" data-m="${m}" aria-pressed="${m===M}" aria-label="${NAME[m][0]} ${m} ${m==='Ru'?'(0001)':'(111)'}, ${NAME[m][1]}"><small>${NAME[m][0]}</small> <b>${m}</b> <span>${m==='Ru'?'(0001)':'(111)'}</span></button>`:'<span></span>').join('');
+  const fit=pts=>{const n=pts.length,mx=pts.reduce((s,p)=>s+p[0],0)/n,my=pts.reduce((s,p)=>s+p[1],0)/n;const a=pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/pts.reduce((s,p)=>s+(p[0]-mx)**2,0);return [a,my-a*mx];};
+  const model=(x,m)=>{const train=Object.keys(ED).filter(k=>k!==m).map(k=>[ED[k],REF[x][k][0]]);const [a,b]=fit(train);return {a,b,pred:a*ED[m]+b};};
+  const loo=x=>{const ms=Object.keys(ED);return ms.reduce((s,m)=>s+Math.abs(model(x,m).pred-REF[x][m][0]),0)/ms.length;};
+  /* (111) top view with second-layer atoms under the hcp hollows */
+  const surf=lab.querySelector('.surface svg');
+  const drawSurf=()=>{const a=64,h=a*Math.sqrt(3)/2,x0=60,y0=58,cols=8,rows=5,top=[];
+    let o='';
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const x=x0+i*a+(j%2?a/2:0)+a/2,y=y0+j*h+h/3;o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="20" fill="url(#g-m${M}) ${LABC[M]}" opacity=".45"/>`;}
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=x0+i*a+(j%2?a/2:0),y=y0+j*h;top.push([x,y]);o+=`<circle class="at" cx="${f1(x)}" cy="${f1(y)}" r="30" fill="url(#g-m${M}) ${LABC[M]}"/><text class="sym" x="${f1(x)}" y="${f1(y+5)}">${M}</text>`;}
+    const cxT=x0+3*a,cyT=y0+2*h;
+    const site={top:[cxT,cyT],bridge:[cxT+a/2,cyT],hcp:[cxT+a/2,cyT+h/3],fcc:[cxT+a,cyT+2*h/3]}[SITE];
+    const ref=REF[X][M][1];
+    const [sx,sy]=site;
+    const A=(e,x,y,r,g,c,dark)=>`<circle class="at ads" cx="${x}" cy="${y}" r="${r}" fill="url(#g-${g}) ${c}"/><text class="asym${dark?' dk':''}${r>14?'':' sm'}" x="${x}" y="${y+(r>14?6:4)}">${e}</text>`;
+    const ad=X==='H'?A('H',sx,sy,14,'H','#fff',1):X==='O'?A('O',sx,sy,21,'Oc','#D6402F'):X==='OH'?A('O',sx-4,sy+5,20,'Oc','#D6402F')+A('H',sx+14,sy-15,12,'H','#fff',1):A('C',sx-10,sy+11,16,'C','#3B3F45')+A('O',sx+10,sy-11,16,'o','#D6402F');
+    o+=`<circle cx="${sx}" cy="${sy}" r="34" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="5 5"/>`+ad;
+    o+=`<text x="16" y="${X==='CO'?350:372}" text-anchor="start">${M}${M==='Ru'?'(0001)':'(111)'} top view: ${X} at the ${SITE} site. Faded atoms are the second layer.</text>`+(X==='CO'?`<text x="16" y="372" text-anchor="start">CO stands upright; it is drawn tilted so both C and O show.</text>`:'');
+    surf.innerHTML=o;
+    const live=lab.querySelector('.site-note');live.textContent=SITE===ref?`In the reference data the most stable site for ${X} on ${M} is ${ref}: this one.`:`The reference data reports only the most stable site, ${ref}. To compute the ${SITE} site, run the UMA script below.`;};
+  /* scatter: d-band center vs adsorption energy */
+  const sfig=lab.querySelector('.scatter'),ssvg=sfig.querySelector('svg');
+  const drawScatter=()=>{const W=sfig.clientWidth,H=sfig.clientHeight,ml=58,mr=18,mt=18,mb=46;const ms=Object.keys(ED);
+    const ys=ms.map(m=>REF[X][m][0]),mdl=model(X,M);const ymin=Math.min(...ys,mdl.pred)-.25,ymax=Math.max(...ys,mdl.pred)+.25,xmin=-4.6,xmax=-1.0;
+    const sx=v=>ml+(v-xmin)/(xmax-xmin)*(W-ml-mr),sy=v=>mt+(ymax-v)/(ymax-ymin)*(H-mt-mb);
+    let o='';const step=(ymax-ymin)>2?.5:.25;
+    for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step){o+=`<path class="grid" d="M${ml} ${f1(sy(v))}H${W-mr}"/><text x="${ml-8}" y="${f1(sy(v))+4}" text-anchor="end">${v.toFixed(2)}</text>`;}
+    for(let v=-4.5;v<=-1;v+=W<520?1:.5){o+=`<text x="${f1(sx(v))}" y="${H-mb+18}" text-anchor="middle">${v.toFixed(1)}</text>`;}
+    o+=`<text x="${(W+ml)/2}" y="${H-8}" text-anchor="middle">d-band center ε_d (eV)</text><text x="12" y="${mt-4}" text-anchor="start">E_ads (eV)</text>`;
+    o+=`<path class="fit" d="M${f1(sx(xmin))} ${f1(sy(mdl.a*xmin+mdl.b))}L${f1(sx(xmax))} ${f1(sy(mdl.a*xmax+mdl.b))}"/>`;
+    const placed=[];
+    [...ms].sort((p,q)=>ED[p]-ED[q]).forEach(m=>{const x=sx(ED[m]),y=sy(REF[X][m][0]);let ly=y-8;
+      while(placed.some(([px,py])=>Math.abs(px-x)<26&&Math.abs(py-ly)<15))ly+=16;
+      placed.push([x,ly]);
+      o+=`<circle class="pt${m===M?' sel':''}" cx="${f1(x)}" cy="${f1(y)}" r="${m===M?8:6}"/><text class="lab" x="${f1(x+9)}" y="${f1(ly)}">${m}</text>`;});
+    o+=`<circle class="pred" cx="${f1(sx(ED[M]))}" cy="${f1(sy(mdl.pred))}" r="11"/>`;
+    ssvg.innerHTML=o;};
+  const drawCompare=()=>{const box=lab.querySelector('.compare-box');box.hidden=X!=='CO';if(X!=='CO')return;
+    const rows=[['Experiment (TDS, calorimetry)',EXP[M],1],['DFT, RPBE',RP[M]],['DFT, PW91',PW[M]],['DFT, PBE (this table)',REF.CO[M][0]]];
+    const mx=2.5,w=v=>Math.max(0,Math.min(100,-v/mx*100));
+    box.querySelector('.compare').innerHTML=rows.map(([l,v,ex])=>{const lo=ex?Math.min(...v):v,hi=ex?Math.max(...v):v;const txt=ex?(lo===hi?lo.toFixed(2):`${hi.toFixed(2)} to ${lo.toFixed(2)}`):(v>0?`+${v.toFixed(2)}`:v.toFixed(2));
+      let L=100-w(lo),Rr=100-w(hi);if(ex&&Rr-L<0)[L,Rr]=[Rr,L];if(ex&&(100-Rr)-L<3){const c=(L+100-Rr)/2;L=c-1.5;Rr=100-c-1.5;}
+      return `<div class="cmp"><span>${esc(l)}</span><span class="tr">${ex?`<i class="x" style="left:${L}%;right:${Rr}%;"></i>`:`<i style="left:${100-w(v)}%"></i>`}</span><output>${txt}</output></div>`;}).join('');};
+  const pyBox=lab.querySelector('pre[data-model]'),umaBox=lab.querySelector('pre[data-uma]');
+  const umaScript=()=>{const slabFn=M==='Ru'?'hcp0001':'fcc111',site=SITE==='top'?'ontop':SITE;
+    const ads={H:`Atoms("H")`,O:`Atoms("O")`,OH:`Atoms("OH", positions=[(0, 0, 0), (0, 0, 0.97)])`,CO:`Atoms("CO", positions=[(0, 0, 0), (0, 0, 1.15)])`}[X];
+    const refs={H:`0.5 * gas("H2")`,O:`gas("H2O") - gas("H2")`,OH:`gas("H2O") - 0.5 * gas("H2")`,CO:`gas("CO")`}[X];
+    const h={H:1.0,O:1.2,OH:1.4,CO:1.8}[X];
+    return `# Adsorption energy of ${X} on ${M}${M==='Ru'?'(0001)':'(111)'} at the ${SITE} site with FairChem UMA
+# Same calculator setup UMAFlow uses; run on a GPU node.
+from ase import Atoms
+from ase.build import ${slabFn}, add_adsorbate, molecule
+from ase.constraints import FixAtoms
+from ase.optimize import BFGS
+from fairchem.core import FAIRChemCalculator, pretrained_mlip
+
+predictor = pretrained_mlip.get_predict_unit("uma-s-1p2", device="cuda")
+calc = FAIRChemCalculator(predictor, task_name="oc20")
+
+def relax(atoms, fmax=0.05):
+    atoms.calc = calc
+    BFGS(atoms, logfile=None).run(fmax=fmax, steps=300)
+    return atoms.get_potential_energy()
+
+def gas(name):
+    mol = molecule(name, vacuum=8.0)
+    mol.pbc = True
+    return relax(mol)
+
+slab = ${slabFn}("${M}", size=(3, 3, 4), vacuum=10.0)
+slab.set_constraint(FixAtoms(indices=[a.index for a in slab if a.tag > 2]))
+e_slab = relax(slab.copy())
+
+system = slab.copy()${X==='CO'?'\n# CO binds carbon-down: C at the origin, O 1.15 Å above it':''}
+add_adsorbate(system, ${ads}, height=${h}, position="${site}")
+e_system = relax(system)
+
+# Keep every energy in the same model and task (UMAFlow rule).
+e_ref = ${refs}
+print(f"E_ads(${X} on ${M}, ${SITE}) = {e_system - e_slab - e_ref:.2f} eV")
+`;};
+  const pyModel=()=>`# Leave-one-out d-band model for ${X} adsorption (Python standard library only)
+import json
+import statistics as st
+
+data = json.loads(DATA_JSON)   # metal -> [d-band center (eV), E_ads (eV)], set by the page
+target = TARGET                # the metal you picked: "${M}"
+
+def fit(points):
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    mx, my = st.mean(xs), st.mean(ys)
+    slope = sum((x - mx) * (y - my) for x, y in points) / sum((x - mx) ** 2 for x in xs)
+    return slope, my - slope * mx
+
+def predict(metal):
+    train = [v for m, v in data.items() if m != metal]   # hide the metal we predict
+    a, b = fit(train)
+    return a, b, a * data[metal][0] + b
+
+a, b, e_pred = predict(target)
+e_ref = data[target][1]
+print(f"model trained on {len(data) - 1} metals: E_ads = {a:.2f} * eps_d + {b:.2f}")
+print(f"{target}: predicted {e_pred:.2f} eV | DFT reference {e_ref:.2f} eV | error {e_pred - e_ref:+.2f} eV")
+mae = st.mean(abs(predict(m)[2] - v[1]) for m, v in data.items())
+print(f"leave-one-out mean absolute error over all metals: {mae:.2f} eV")
+`;
+  const update=()=>{
+    lab.querySelectorAll('.el').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===M)));
+    lab.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.x===X)));
+    lab.querySelectorAll('[data-site]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.site===SITE)));
+    const mdl=model(X,M),ref=REF[X][M];
+    lab.querySelector('.r-ref').textContent=`${ref[0].toFixed(2)} eV`;lab.querySelector('.r-refsite').textContent=`most stable site: ${ref[1]}`;
+    lab.querySelector('.r-ed').textContent=`${ED[M].toFixed(2)} eV`;
+    lab.querySelector('.r-pred').textContent=`${mdl.pred.toFixed(2)} eV`;lab.querySelector('.r-err').textContent=`error ${(mdl.pred-ref[0]>=0?'+':'')}${(mdl.pred-ref[0]).toFixed(2)} eV`;
+    lab.querySelector('.r-mae').textContent=`${loo(X).toFixed(2)} eV`;
+    pyBox.textContent=pyModel();paintCode(pyBox);umaBox.textContent=umaScript();paintCode(umaBox);
+    drawSurf();drawScatter();drawCompare();};
+  pt.addEventListener('click',e=>{const b=e.target.closest('.el');if(b){M=b.dataset.m;update();}});
+  lab.addEventListener('click',e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-site]');if(x){X=x.dataset.x;update();}if(s){SITE=s.dataset.site;update();}});
+  const scRO=new ResizeObserver(drawScatter);scRO.observe(sfig);
+  /* downloads: each script as a runnable .py file; a free counter (Abacus) keeps the running total */
+  const CNT='https://abacus.jasoncameron.dev/OP/christiandradeh-portfolio/python-downloads';
+  const cntEl=lab.querySelector('.dlcount');
+  const showCount=v=>{if(cntEl&&typeof v==='number'&&v>0){cntEl.textContent=`Scripts downloaded from this page so far: ${v.toLocaleString('en-US')}.`;cntEl.hidden=false;}};
+  const counter=async op=>{try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000);
+    const r=await fetch(CNT.replace('OP',op),{signal:ctl.signal,cache:'no-store'});clearTimeout(t);if(r.ok)showCount((await r.json()).value);}catch(err){}};
+  counter('get');
+  const standalone=()=>{const data={};Object.keys(ED).forEach(m=>data[m]=[ED[m],REF[X][m][0]]);
+    return pyModel()
+      .replace('data = json.loads(DATA_JSON)   # metal -> [d-band center (eV), E_ads (eV)], set by the page',`data = json.loads('${JSON.stringify(data)}')   # metal -> [d-band center (eV), E_ads (eV)] for ${X}`)
+      .replace('target = TARGET                # the metal you picked',`target = "${M}"                # the metal you picked`);};
+  lab.addEventListener('click',e=>{const b=e.target.closest('.dl');if(!b)return;
+    const uma=b.dataset.dl==='uma',text=uma?umaScript():standalone();
+    const name=uma?`uma_ads_${X}_${M}${M==='Ru'?'0001':'111'}_${SITE}.py`:`dband_model_${X}_${M}.py`;
+    const url=URL.createObjectURL(new Blob([text],{type:'text/x-python'}));
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    b.textContent='Downloaded';setTimeout(()=>{b.textContent='Download .py';},1600);
+    counter('hit');});
+  /* run the visible Python with Pyodide, loaded only when asked */
+  let pyReady=null;
+  const loadPy=()=>pyReady||(pyReady=new Promise((res,rej)=>{const base='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';const s=document.createElement('script');s.src=base+'pyodide.js';s.onload=()=>window.loadPyodide({indexURL:base}).then(res,rej);s.onerror=()=>rej(new Error('blocked'));document.head.appendChild(s);}));
+  const con=lab.querySelector('.console'),runBtn=lab.querySelector('.run');
+  runBtn.addEventListener('click',async()=>{
+    runBtn.disabled=true;con.textContent='Loading Python (Pyodide) in your browser…';
+    try{const py=await loadPy();let out='';py.setStdout({batched:t=>{out+=t+'\n';}});
+      const data={};Object.keys(ED).forEach(m=>data[m]=[ED[m],REF[X][m][0]]);
+      py.globals.set('DATA_JSON',JSON.stringify(data));py.globals.set('TARGET',M);
+      await py.runPythonAsync(pyBox.textContent);con.textContent='>>> python model.py\n'+out;}
+    catch(err){const m=model(X,M);con.textContent=`Python could not load here (this preview blocks it, or you are offline).\nThe numbers above come from the same model in JavaScript:\npredicted ${m.pred.toFixed(2)} eV vs DFT ${REF[X][M][0].toFixed(2)} eV.`;}
+    runBtn.disabled=false;});
+  update();
+}
+
+/* contact and feedback forms: sent to my email through FormSubmit; if that fails, offer the visitor's email app */
+const MAILTO='andradch@oregonstate.edu',FIELD={name:'Name',email:'Email',message:'Message',time_saved:'Time saved'};
+document.querySelectorAll('form.msgform').forEach(f=>{
+  const st=f.querySelector('.form-status'),btn=f.querySelector('button[type=submit]');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const fd=new FormData(f);
+    if(String(fd.get('_honey')||'').trim()){st.textContent='Thank you!';f.reset();return;}
+    f.querySelectorAll('input,textarea').forEach(i=>i.removeAttribute('aria-invalid'));
+    const bad=[...f.querySelectorAll('input:not([name=_honey]),textarea')].filter(i=>(i.required&&!i.value.trim())||!i.checkValidity());
+    if(bad.length){bad.forEach(i=>i.setAttribute('aria-invalid','true'));st.textContent=bad.length>1?'Please check the highlighted fields.':'Please check the highlighted field.';bad[0].focus();return;}
+    const data={_subject:f.dataset.subject,_template:'table',_captcha:'false'};
+    fd.forEach((v,k)=>{if(k!=='_honey'&&String(v).trim())data[k]=String(v).trim();});
+    btn.disabled=true;st.textContent='Sending…';
+    let sent=false;
+    try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+      const r=await fetch('https://formsubmit.co/ajax/'+MAILTO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal});
+      clearTimeout(t);const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true';}catch(err){}
+    btn.disabled=false;
+    if(sent){st.textContent='Thank you! Your message is on its way to my inbox.';f.reset();return;}
+    const body=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,v])=>`${FIELD[k]||k}: ${v}`).join('\n\n');
+    st.textContent='The form could not send your message right now. ';
+    const a=document.createElement('a');a.href=`mailto:${MAILTO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    a.textContent='Send it from your email app instead';st.append(a,` (${MAILTO}).`);
+  });
+});
+
+/* ALD thickness calculator (about 1.1 Å per cycle, about 3 Å per alumina layer) */
+const ac=document.querySelector('.aldcalc');
+if(ac){const r=ac.querySelector('#cyc'),bar=ac.querySelector('.stackbar i');
+  const up=()=>{const n=+r.value,d=n*0.11;ac.querySelector('.cyco').textContent=n;ac.querySelector('.thk').textContent=(d<10?d.toFixed(1):Math.round(d))+' nm';ac.querySelector('.thk2').textContent=`about ${Math.round(n*1.1/3)} atomic layers`;bar.style.width=(n/500*100)+'%';};
+  r.addEventListener('input',up);up();}
+
+/* back to where you were: browser history keeps the exact scroll position; without history, land on the card */
+document.querySelectorAll('a.backbtn').forEach(a=>a.addEventListener('click',e=>{
+  let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(err){}
+  if(same&&history.length>1){e.preventDefault();history.back();}
+}));
+const fab=document.querySelector('.backfab');
+if(fab){const t=()=>fab.classList.toggle('show',scrollY>320);addEventListener('scroll',t,{passive:true});t();}
+
+/* keyboard access for boxes that scroll sideways (code, equations, consoles) */
+const markScroll=()=>{const used={};document.querySelectorAll('.code pre,.eq,.console,.guide pre').forEach(el=>{
+  if(el.scrollWidth<=el.clientWidth+1||el.dataset.scrollFocus)return;
+  let name=(el.closest('.code')?.querySelector('header b')||el.querySelector('b'))?.textContent?.trim()||'Content';
+  used[name]=(used[name]||0)+1;if(used[name]>1)name+=' '+used[name];
+  el.dataset.scrollFocus='1';el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label',name+' (scrolls sideways)');});};
+markScroll();addEventListener('resize',markScroll);
+
+/* CV: print and PDF download only where the page is not inside a sandboxed preview */
+let framed=true;try{framed=window.self!==window.top;}catch(e){}
+document.querySelectorAll('.printbtn').forEach(b=>{if(!framed){b.hidden=false;b.addEventListener('click',()=>window.print());}});
+document.querySelectorAll('.pdfnote').forEach(n=>n.hidden=!framed);
+}
+
+</script>
+<script>
+/* Same gas, different metals: explorer, d-band cartoon, chart tooltips, Ni vs Fe race */
+(() => {
+const syn = document.getElementById('syn-pt');
+if (!syn) return;
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = {
+  Fe:{z:26,n:'Iron',f:'(110)',c:'#A0522D',g:'g-mFe',ed:-0.92,O:-3.50,CO:-2.13,cut:'Yes, easily',makes:'Carbide, chains and coke',kind:'fe',
+    why:'Iron breaks C–O easily, but carbon and oxygen bind so hard that they stay. Carbon dissolves into the metal (iron carbide is the working Fischer–Tropsch phase) or grows into coke, and oxygen makes oxide.',
+    src:'Sources: de Smit et al. 2010; Cheng et al. 2010; Nørskov et al. 2011.'},
+  Co:{z:27,n:'Cobalt',f:'(0001)',c:'#D97BA6',g:'g-mCo',ed:-1.17,O:-2.72,CO:-2.02,cut:'Yes',makes:'Long chains (FT)',kind:'ft',
+    why:'Cobalt sits near the top of the methanation volcano: it breaks C–O, and the CHₓ pieces live long enough to couple into chains before hydrogen caps them.',
+    src:'Sources: Vannice 1975; Andersson et al. 2006.'},
+  Ni:{z:28,n:'Nickel',f:'(111)',c:'#78B98A',g:'g-mNi',ed:-1.29,O:-2.47,CO:-2.21,cut:'Yes, slowly (via C–OH)',makes:'Methane',kind:'ch4',
+    why:'On nickel, cutting C–O (through C–OH) is the slow step. The few carbons that form are hydrogenated before they meet another carbon, so methane leaves.',
+    src:'Sources: Nørskov et al. 2011; Andersson et al. 2008; Vannice 1975.'},
+  Cu:{z:29,n:'Copper',f:'(111)',c:'#DA915B',g:'g-mCu',ed:-2.67,O:-1.97,CO:-1.26,cut:'No',makes:'Methanol',kind:'meoh',
+    why:'Copper cannot pay to break C–O, so it adds hydrogen to the intact molecule. Industrial methanol is made on Cu/ZnO/Al₂O₃.',
+    src:'Sources: Behrens et al. 2012; Brodén et al. 1976.'},
+  Ru:{z:44,n:'Ruthenium',f:'(0001)',c:'#1F9EA0',g:'g-mRu',ed:-1.41,O:-3.03,CO:-2.21,cut:'Yes',makes:'Long chains (FT)',kind:'ft',
+    why:'Ruthenium was the most active metal per surface site in Vannice’s comparison, and it gave the heaviest products: it breaks C–O and grows chains.',
+    src:'Source: Vannice 1975.'},
+  Rh:{z:45,n:'Rhodium',f:'(111)',c:'#6FA3D8',g:'g-mRh',ed:-1.73,O:-2.19,CO:-2.29,cut:'Partly',makes:'Hydrocarbons and C₂ oxygenates',kind:'rh',
+    why:'Rhodium breaks some C–O but keeps some intact, so besides hydrocarbons it makes C₂ oxygenates: ethanol, acetaldehyde and acetic acid.',
+    src:'Source: Bhasin et al. 1978.'},
+  Pd:{z:46,n:'Palladium',f:'(111)',c:'#9AA9E0',g:'g-mPd',ed:-1.83,O:-1.43,CO:-2.30,cut:'No',makes:'Methanol (at pressure)',kind:'meoh',
+    why:'Palladium holds CO but cannot break it. Under pressure it hydrogenates the intact CO to methanol with high selectivity.',
+    src:'Source: Poutsma et al. 1978.'},
+  Ag:{z:47,n:'Silver',f:'(111)',c:'#C2C1B8',g:'g-mAg',ed:-4.30,O:-0.78,CO:-0.59,cut:'No',makes:'Almost nothing',kind:'none',
+    why:'Silver’s d band is full and deep, so CO and O barely stick.',
+    src:'Source: Ko et al. 2015.'},
+  Os:null,
+  Ir:{z:77,n:'Iridium',f:'(111)',c:'#7D8FCB',g:'g-mIr',ed:-2.11,O:-1.97,CO:-2.27,cut:'Rarely',makes:'CO-covered, slow CH₄',kind:'block',
+    why:'Iridium binds CO strongly but O weakly, so C–O rarely breaks and CO covers the surface. It was the slowest methanation metal in Vannice’s list; at pressure it behaves like Pd.',
+    src:'Sources: Vannice 1975; Poutsma et al. 1978.'},
+  Pt:{z:78,n:'Platinum',f:'(111)',c:'#AEB6C1',g:'g-mPt',ed:-2.25,O:-1.33,CO:-2.04,cut:'Rarely',makes:'CO-covered, slow CH₄',kind:'block',
+    why:'Platinum holds CO almost as tightly as ruthenium (0.17 eV less) but O 1.70 eV less, so it cannot pay to break C–O. CO covers the sites, as in a cold catalytic converter.',
+    src:'Sources: Ko et al. 2015; Vannice 1975.'},
+  Au:{z:79,n:'Gold',f:'(111)',c:'#E5BD45',g:'g-mAu',ed:-3.56,O:-0.57,CO:-0.83,cut:'No',makes:'Almost nothing',kind:'none',
+    why:'A full, deep d band and large 5d orbitals make gold the weakest binder of all: the gold ring.',
+    src:'Source: Hammer and Nørskov 1995.'}
+};
+const ORDER = ['Fe','Co','Ni','Cu','Ru','Rh','Pd','Ag','Os','Ir','Pt','Au'];
+const ev = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + ' eV';
+const fill = el => ({C:'url(#g-C) #3B3F45', O:'url(#g-O) #D6402F', H:'url(#g-H) #ffffff'}[el]);
+const atom = (el, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill(el)}" stroke="rgba(16,35,42,.35)" stroke-width="1.2"/>`;
+const txt = (s, x, y, cls = '', anchor = 'start') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${s}</text>`;
+const surf = m => Array.from({length: 9}, (_, i) => `<circle cx="${40 + 60 * i}" cy="244" r="28" fill="url(#${m.g}) ${m.c}" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/>`).join('');
+const up = (x, y1, y2) => `<path d="M${x} ${y1} L${x} ${y2}" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><path d="M${x - 9} ${y2 + 12} L${x} ${y2} L${x + 9} ${y2 + 12}" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ch4 = (x, y) => atom('C', x, y, 15) + atom('H', x - 27, y - 5, 9) + atom('H', x + 27, y - 5, 9) + atom('H', x - 8, y + 24, 9) + atom('H', x + 9, y - 27, 9);
+const SCENES = {
+  meoh: m => surf(m) + atom('C', 160, 198, 15) + atom('O', 160, 166, 15) + atom('H', 250, 212, 9) + atom('H', 310, 212, 9) +
+    atom('C', 410, 104, 15) + atom('O', 446, 88, 15) + atom('H', 466, 104, 9) + atom('H', 388, 86, 9) + atom('H', 392, 124, 9) + atom('H', 418, 130, 9) +
+    up(500, 150, 70) + txt('CO stays whole; H is added', 24, 34) + txt('CH₃OH leaves', 430, 52, 'tl', 'middle'),
+  ch4: m => surf(m) + atom('C', 190, 212, 15) + atom('O', 310, 210, 15) + atom('H', 310, 180, 9) + atom('H', 370, 212, 9) +
+    ch4(420, 104) + up(480, 150, 70) + txt('C–O breaks slowly (via C–OH)', 24, 34) + txt('CH₄ leaves', 420, 52, 'tl', 'middle'),
+  ft: m => {
+    let s = surf(m), pts = [[110, 210], [150, 188], [190, 210], [230, 188], [270, 210], [310, 188]];
+    pts.forEach(([x, y], i) => { if (i) s += `<line x1="${pts[i - 1][0]}" y1="${pts[i - 1][1]}" x2="${x}" y2="${y}" stroke="#3B3F45" stroke-width="5"/>`; });
+    pts.forEach(([x, y]) => { s += atom('H', x, y - 28, 8); });
+    pts.forEach(([x, y]) => { s += atom('C', x, y, 14); });
+    return s + atom('O', 430, 210, 15) + atom('H', 430, 180, 9) + txt('C–O breaks, CHₓ pieces couple', 24, 34) + txt('chains grow', 230, 140, 'tl', 'middle');
+  },
+  rh: m => surf(m) + `<line x1="150" y1="210" x2="190" y2="188" stroke="#3B3F45" stroke-width="5"/><line x1="190" y1="188" x2="226" y2="172" stroke="#D6402F" stroke-width="5"/>` +
+    atom('C', 150, 210, 14) + atom('C', 190, 188, 14) + atom('O', 228, 170, 14) + atom('H', 130, 186, 8) + atom('H', 170, 168, 8) +
+    `<line x1="330" y1="210" x2="370" y2="188" stroke="#3B3F45" stroke-width="5"/>` + atom('C', 330, 210, 14) + atom('C', 370, 188, 14) +
+    atom('C', 460, 198, 15) + atom('O', 460, 166, 15) + txt('Some C–O breaks, some stays', 24, 34) + txt('C₂ oxygenates and chains', 280, 130, 'tl', 'middle'),
+  fe: m => {
+    let s = surf(m);
+    [70, 190, 310].forEach(x => { s += atom('C', x, 262, 11); });
+    const hex = [[400, 150], [428, 134], [456, 150], [456, 182], [428, 198], [400, 182]];
+    hex.forEach(([x, y], i) => { const [a, b] = hex[(i + 1) % 6]; s += `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="#3B3F45" stroke-width="4"/>`; });
+    hex.forEach(([x, y]) => { s += atom('C', x, y, 11); });
+    return s + atom('O', 130, 212, 15) + atom('O', 250, 212, 15) + atom('H', 520, 212, 9) +
+      txt('C–O breaks fast; C and O stay', 24, 34) + txt('C inside: carbide', 190, 292, 'mut', 'middle') + txt('coke', 428, 112, 'tl', 'middle') + txt('O: oxide', 190, 176, 'mut', 'middle');
+  },
+  block: m => {
+    let s = surf(m);
+    for (let i = 0; i < 9; i++) { const x = 40 + 60 * i; s += atom('C', x, 200, 13) + atom('O', x, 172, 13); }
+    s += `<path d="M300 40 C 330 110, 380 110, 410 40" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 6"/>`;
+    return s + atom('H', 290, 40, 9) + atom('H', 308, 40, 9) + txt('CO covers every site', 24, 34) + txt('H₂ finds no room', 440, 54, 'mut', 'start');
+  },
+  none: m => surf(m) + `<path d="M150 70 C 230 230, 330 230, 410 70" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 6"/>` +
+    atom('C', 410, 76, 15) + atom('O', 432, 52, 15) + txt('CO barely sticks and bounces off', 24, 34)
+};
+let cur = 'Ni';
+syn.innerHTML = ORDER.map(k => {
+  const m = M[k];
+  if (!m) return `<button type="button" class="el" disabled aria-label="76 Os, osmium: not in these data sets"><small>76</small> <b>Os</b> <span>no data</span></button>`;
+  return `<button type="button" class="el" style="--c:${m.c}" data-m="${k}" aria-pressed="${k === cur}" aria-label="${m.z} ${k}${m.f}, ${m.n}"><small>${m.z}</small> <b>${k}</b> <span>${m.f}</span></button>`;
+}).join('');
+const scene = document.getElementById('syn-scene');
+const q = s => document.querySelector(s);
+const show = k => {
+  cur = k; const m = M[k];
+  syn.querySelectorAll('.el[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === k)));
+  q('.r-makes').textContent = m.makes; q('.r-makes-src').textContent = m.n + ' ' + m.f;
+  q('.r-cut').textContent = m.cut; q('.r-ed').textContent = ev(m.ed); q('.r-o').textContent = ev(m.O); q('.r-co').textContent = ev(m.CO);
+  q('.syn-why').textContent = m.why; q('.syn-src').textContent = m.src + ' Numbers: Ko et al. 2015 (PBE-D2); d-band centers from Ruban et al. 1997.';
+  scene.innerHTML = `<g class="scene-in">${SCENES[m.kind](m)}</g>`;
+  scene.setAttribute('aria-label', `${m.n}: ${m.makes}. ${m.why}`);
+};
+syn.addEventListener('click', e => { const b = e.target.closest('.el[data-m]'); if (b) show(b.dataset.m); });
+show(cur);
+
+/* d-band cartoon */
+const dsvg = document.getElementById('syn-dband'), slider = document.getElementById('syn-ed');
+const Y = E => 20 + (2 - E) / 10 * 330;
+const drawD = ed => {
+  const top = Y(ed + 1.2), bot = Y(ed - 1.2), ef = Y(0), ea = ed + 1.5, f = 1 / (1 + Math.exp(ea / 0.35));
+  const fillTop = Math.max(top, ef);
+  const yA = Y(ea), yB = Y(-6.7), yX = Y(-6.0), mid = (top + bot) / 2;
+  let s = `<line x1="20" y1="${ef}" x2="540" y2="${ef}" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="10 8"/>` + txt('E<tspan baseline-shift="sub" font-size="75%">F</tspan>', 536, ef - 8, 'ef', 'end');
+  s += `<rect x="50" y="${top}" width="120" height="${bot - top}" rx="8" fill="var(--compbg)" stroke="var(--teal)" stroke-width="2"/>`;
+  if (fillTop < bot) s += `<rect x="50" y="${fillTop}" width="120" height="${bot - fillTop}" rx="8" fill="var(--teal)"/>`;
+  s += txt('metal d band', 110, Math.min(bot + 22, 360), 'tl', 'middle');
+  s += `<line x1="410" y1="${yX}" x2="490" y2="${yX}" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/>` + txt('adsorbate (O, C)', 450, yX + 26, 'mut', 'middle');
+  [yA, yB].forEach(yy => { s += `<line x1="170" y1="${mid}" x2="240" y2="${yy}" class="ink" stroke-width="1.2" stroke-dasharray="4 5" opacity=".5"/><line x1="330" y1="${yy}" x2="410" y2="${yX}" class="ink" stroke-width="1.2" stroke-dasharray="4 5" opacity=".5"/>`; });
+  s += `<line x1="240" y1="${yB}" x2="330" y2="${yB}" class="ink" stroke-width="8" stroke-linecap="round"/>` + txt('bonding: filled', 285, yB + 24, 'mut', 'middle');
+  s += f > 0.5 ? `<line x1="240" y1="${yA}" x2="330" y2="${yA}" class="ink" stroke-width="8" stroke-linecap="round"/>`
+               : `<line x1="240" y1="${yA}" x2="330" y2="${yA}" class="ink" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"/>`;
+  s += txt('antibonding', 285, yA - 12, '', 'middle');
+  dsvg.innerHTML = s;
+  const empty = 1 - f;
+  document.getElementById('syn-ed-out').textContent = ev(ed);
+  document.getElementById('syn-meter').style.width = (empty * 100).toFixed(0) + '%';
+  document.getElementById('syn-empty').textContent = empty > 0.66 ? 'mostly empty → strong bond' : empty > 0.33 ? 'partly filled → medium bond' : 'mostly filled → weak bond';
+};
+const pick = document.getElementById('syn-ed-pick');
+pick.innerHTML = ['Fe','Co','Ni','Ru','Rh','Pd','Ir','Pt','Cu','Au','Ag'].map(k => `<button type="button" data-ed="${M[k].ed}" aria-pressed="${k === 'Ni'}">${k}</button>`).join('');
+pick.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; slider.value = b.dataset.ed; pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawD(+b.dataset.ed); });
+slider.addEventListener('input', () => { pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(Math.abs(+x.dataset.ed - +slider.value) < 0.005))); drawD(+slider.value); });
+drawD(+slider.value);
+
+/* tooltips on the two charts */
+document.querySelectorAll('#syn-scatter,#syn-strips').forEach(box => {
+  const tip = box.querySelector('.tip');
+  const on = g => { const r = g.getBoundingClientRect(), b = box.getBoundingClientRect(); tip.textContent = g.dataset.tip; tip.style.left = (r.left + r.width / 2 - b.left) + 'px'; tip.style.top = (r.top - b.top) + 'px'; tip.classList.add('on'); };
+  const off = () => tip.classList.remove('on');
+  box.querySelectorAll('.pt').forEach(g => { g.addEventListener('mouseenter', () => on(g)); g.addEventListener('focus', () => on(g)); g.addEventListener('mouseleave', off); g.addEventListener('blur', off); });
+});
+
+/* the race: nickel vs iron */
+const rsvg = document.getElementById('race'), stepsBox = document.getElementById('race-steps');
+const SX = i => 40 + 60 * i;
+const base = {C:[220,182], O:[220,150], H1:[70,212], H2:[310,212], H3:[370,212], H4:[430,212], H5:[490,212], K1:[428,60], K2:[456,44], K3:[484,60]};
+const R = {
+  Ni: {col:'#78B98A', g:'g-mNi', cap:['CO and H₂ land on nickel', 'C–O breaks slowly, through C–OH', 'H finishes the carbon: CH₄ leaves, the surface stays clean'],
+       st:[{}, {C:[190,214], O:[310,210], H2:[310,180]},
+           {C:[190,72], O:[310,210], H2:[310,180], H1:[163,66], H3:[217,66], H4:[181,96], H5:[199,44]}],
+       hide:[['K1','K2','K3'], ['K1','K2','K3'], ['K1','K2','K3']]},
+  Fe: {col:'#A0522D', g:'g-mFe', cap:['CO and H₂ land on iron', 'C–O breaks fast', 'C and O stay: C goes inside (carbide) and grows coke; O makes oxide'],
+       st:[{}, {C:[190,214], O:[250,214]},
+           {C:[250,262], O:[250,214], K1:[400,196], K2:[428,180], K3:[456,196]}],
+       hide:[['K1','K2','K3'], ['K1','K2','K3'], []]}
+};
+let rk = 'Ni', step = 0, timer = null;
+const ids = Object.keys(base);
+const buildRace = () => {
+  const r = R[rk];
+  let s = Array.from({length: 9}, (_, i) => `<circle cx="${SX(i)}" cy="244" r="28" fill="url(#${r.g}) ${r.col}" stroke="rgba(16,35,42,.3)" stroke-width="1.2"/>`).join('');
+  ids.forEach(id => { const el = id[0] === 'H' ? 'H' : (id === 'O' ? 'O' : 'C'); const rad = el === 'H' ? 9 : (id[0] === 'K' ? 12 : 15);
+    s += `<g class="atom-g" data-id="${id}">${atom(el, 0, 0, rad)}</g>`; });
+  rsvg.innerHTML = s; place(true);
+};
+const place = instant => {
+  const r = R[rk], st = Object.assign({}, base, r.st[step]);
+  rsvg.querySelectorAll('.atom-g').forEach(g => {
+    const id = g.dataset.id, [x, y] = st[id];
+    if (instant || reduce) g.style.transition = 'none'; else g.style.transition = '';
+    g.style.transform = `translate(${x}px, ${y}px)`;
+    g.style.opacity = r.hide[step].includes(id) ? '0' : '1';
+  });
+  if (instant) requestAnimationFrame(() => rsvg.querySelectorAll('.atom-g').forEach(g => { g.style.transition = ''; }));
+  stepsBox.querySelectorAll('p').forEach((p, i) => { p.textContent = `${i + 1}. ${r.cap[i]}`; p.classList.toggle('on', i === step); });
+  rsvg.setAttribute('aria-label', `${rk === 'Ni' ? 'Nickel' : 'Iron'}, step ${step + 1} of 3: ${r.cap[step]}`);
+};
+const stop = () => { if (timer) { clearInterval(timer); timer = null; document.getElementById('race-play').textContent = 'Play'; } };
+document.getElementById('race-pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop();
+  rk = b.dataset.r; step = 0; document.querySelectorAll('#race-pick button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); buildRace(); });
+document.getElementById('race-step').addEventListener('click', () => { stop(); step = (step + 1) % 3; place(false); });
+document.getElementById('race-reset').addEventListener('click', () => { stop(); step = 0; place(false); });
+document.getElementById('race-play').addEventListener('click', e => {
+  if (timer) { stop(); return; }
+  e.target.textContent = 'Pause'; step = 0; place(false);
+  timer = setInterval(() => { if (step >= 2) { stop(); return; } step++; place(false); }, reduce ? 400 : 1500);
+});
+buildRace();
+})();
+
+</script>
+</body>
+</html>
