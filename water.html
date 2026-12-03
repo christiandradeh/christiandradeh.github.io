@@ -223,7 +223,7 @@ code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,mono
 .path::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .path li{position:relative;display:grid;gap:2px 24px;padding:0 0 22px 44px}
 @media(min-width:760px){.path li{grid-template-columns:8em minmax(0,1fr)}}
-.path li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--d,#0f7c80) 58%,color-mix(in srgb,var(--d,#0f7c80),#000 30%) 100%)}
+.path li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--d,#0f7c80);background:radial-gradient(circle at 35% 30%,#fff 0,var(--d,#0f7c80) 58%,color-mix(in srgb,var(--d,#0f7c80),#000 30%) 100%)}
 .yr{font-weight:700;white-space:nowrap}
 .path p{margin:0}
 
@@ -547,6 +547,37 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
 .backfab:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media print{.site-head,.site-foot,.no-print,.skip,.backfab{display:none!important}body{font-size:10.5pt;color:#000;background:#fff}.band{padding:0}a{color:#000;text-decoration:none}.rsec{margin-top:14px}.role{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){.scene .items>*,.efig .marker,.card,.meter i,.backfab{transition:none}.bob{animation:none}}
+/* featured projects and more projects (home page) */
+.cards.featured{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cards.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:1/-1;flex-direction:row}.card.wide .th{position:relative;flex:0 0 50%;aspect-ratio:auto;min-height:270px}.card.wide .th svg{position:absolute;inset:0}.card.wide .cb{padding:26px 28px}.card.wide h3{font-size:clamp(24px,2.3vw,30px)}}
+@media(min-width:1100px){.cards.featured{grid-template-columns:repeat(3,minmax(0,1fr))}.card.wide{grid-column:span 2}}
+.card .num{position:absolute;top:12px;left:12px;z-index:1;font:800 14px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;padding:7px 10px;border-radius:999px;background:rgba(10,44,51,.86);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.cb .fit{margin:0 0 14px;font-size:14px;line-height:1.35;color:var(--muted)}
+.cb .fit span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.75;margin-bottom:2px}
+.more{margin-top:clamp(40px,5vw,60px)}
+.more-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 40px;margin-bottom:18px}
+.more-head h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.more-head p{margin:0;max-width:52ch;color:var(--muted)}
+.cards.more-cards{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cards.more-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.story .th{position:relative;aspect-ratio:3/1;min-height:0}.story .th svg{position:absolute;inset:0}
+.story .q{font-size:clamp(19px,1.6vw,22px);line-height:1.22;margin:0 0 8px}
+.cb .t{font-size:15px;color:var(--muted);margin:0 0 8px}
+.cb .t b{color:var(--ink)}
+.halves{margin-top:clamp(40px,5vw,60px)}
+.halves>h3{margin:0 0 6px;font-size:clamp(22px,2.2vw,28px);font-weight:800}
+.halves>p{margin:0 0 18px;color:var(--muted);max-width:60ch}
+.side h4{margin:0;color:var(--ink);font-size:21px;line-height:1.22}
+/* credits page */
+.credits-grid{display:grid;gap:30px 56px}
+@media(min-width:900px){.credits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.credits h2{font-size:clamp(22px,2.2vw,28px);margin-top:0}
+.credits h2:not(:first-child){margin-top:30px}
+.credits ul{margin:0;padding-left:1.15em}
+.credits li{margin:0 0 10px}
+.credits p{margin:0 0 12px}
+
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#10232a;--muted:#4d5e64;--line:#e2ded6;--panel:#f6f3ee;--panel2:#fbfaf7;--teal:#0f7c80;--coralink:#b8432e;--rim:rgba(16,35,42,.32);--bar:#a9b4b6;--expbg:#fde7e1;--expink:#8a2e1c;--compbg:#dcf1f0;--compink:#0b5c5f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c181c;--ink:#e6eeee;--muted:#a3b5b6;--line:#22383d;--panel:#12242a;--panel2:#0f1f24;--teal:#6fd3cf;--coralink:#ff8f75;--rim:rgba(255,255,255,.5);--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}}:root[data-theme=dark]{--bg:#0c181c;--ink:#e6eeee;--muted:#a3b5b6;--line:#22383d;--panel:#12242a;--panel2:#0f1f24;--teal:#6fd3cf;--coralink:#ff8f75;--rim:rgba(255,255,255,.5);--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}.th{--panel2:#0f1f24;--coralink:#ff8f75;--bar:#55686c;--expbg:#47231a;--expink:#ffb4a3;--compbg:#113f3e;--compink:#8fe3df}}
 
 </style>
 </head>
@@ -555,13 +586,13 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-head"><div class="head-in">
 <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="at" cx="13" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="29" cy="27" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="21" cy="14" r="9" fill="url(#g-Ru) #1F9EA0"/><circle class="at" cx="33" cy="9" r="5" fill="url(#g-o) #D6402F"/></svg><span>Christian Andrade</span></a>
-<nav aria-label="Main"><ul class="nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#ventures">Entrepreneurship</a></li><li><a href="index.html#community">Community</a></li><li><a href="adsorption-lab.html">Adsorption lab</a></li><li><a href="cv.html">CV</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
+<nav aria-label="Main"><ul class="nav"><li><a href="index.html#about">About</a></li><li><a href="index.html#work" aria-current="page">Projects</a></li><li><a href="index.html#ventures">Entrepreneurship</a></li><li><a href="index.html#community">Community</a></li><li><a href="adsorption-lab.html">Adsorption lab</a></li><li><a href="cv.html">CV</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="band dark cs-head warm" aria-labelledby="cs-h">
  <div class="wrap cs-grid">
  <div>
-  <a class="crumb backbtn" href="index.html#card-water">Back to all work</a>
+  <a class="crumb backbtn" href="index.html#card-water">Back to all projects</a>
   <div class="chips"><span class="chip exp">Experimental</span></div>
   <h1 id="cs-h">A report card for water</h1>
   <p class="ctxline">University of Cuenca and the Bayas Drinking Water Board, Ecuador, 2017 to 2023</p>
@@ -630,28 +661,28 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:28px}
   <ul class="tags"><li>Water and wastewater analysis</li><li>Regulatory compliance (INEN, TULSMA)</li><li>Statistics and indices</li><li>Filtration</li><li>Community communication</li></ul>
  </div>
 </section>
-<nav class="band pager" aria-label="Previous and next case study"><div class="wrap"><p class="pos">Case study 8 of 8 · Experimental</p><div class="pager-row"><a class="prev" href="thin-films.html"><span>← Previous case study</span><strong>Growing films one layer at a time</strong></a><a class="next" href="index.html#work"><span>This is the last case study →</span><strong>Back to all work</strong></a></div></div></nav><nav class="band tint sitemap no-print" aria-labelledby="map-h"><div class="wrap">
+<nav class="band pager" aria-label="Previous and next project"><div class="wrap"><p class="pos">Featured project 5 of 5 · Experimental</p><div class="pager-row"><a class="prev" href="hydrogen.html"><span>← Previous project</span><strong>Hydrogen from banana waste</strong></a><a class="next" href="thin-films.html"><span>Next: more projects →</span><strong>Growing films one layer at a time</strong></a></div></div></nav><nav class="band tint sitemap no-print" aria-labelledby="map-h"><div class="wrap">
  <div class="sec-head"><h2 id="map-h">Where you are</h2><p>The whole portfolio, laid out like the home page. Your page is highlighted; choose any block to go there.</p></div>
  <div class="frame">
   <a class="sk sk-hero" href="index.html#top"><b>Home</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
   <a class="sk" href="index.html#about"><b>About</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
   <div class="sk-work has-here">
-   <a class="sk-head" href="index.html#work"><b>Work: all case studies</b></a>
+   <a class="sk-head" href="index.html#work"><b>Projects</b></a>
    <div class="sk-groups">
-    <div><p class="sk-label"><i class="dot comp" aria-hidden="true"></i>Computational</p><div class="sk-cards"><a class="sk-card comp" href="fischer-tropsch.html"><span class="thumb" aria-hidden="true"></span>Liquid fuels with tiny metal clusters</a><a class="sk-card comp" href="ceria.html"><span class="thumb" aria-hidden="true"></span>Platinum-doped ceria and hydrogen</a><a class="sk-card comp" href="cote.html"><span class="thumb" aria-hidden="true"></span>Electrocatalysis: a catalyst that rebuilds itself</a><a class="sk-card comp" href="ald.html"><span class="thumb" aria-hidden="true"></span>Painting platinum with atoms</a><a class="sk-card comp" href="umaflow.html"><span class="thumb" aria-hidden="true"></span>UMAFlow: two months to seven minutes</a></div></div>
-    <div><p class="sk-label"><i class="dot exp" aria-hidden="true"></i>Experimental</p><div class="sk-cards"><a class="sk-card exp" href="hydrogen.html"><span class="thumb" aria-hidden="true"></span>Hydrogen from banana waste</a><a class="sk-card exp" href="thin-films.html"><span class="thumb" aria-hidden="true"></span>Growing films one layer at a time</a><a class="sk-card exp" href="water.html" aria-current="page"><span class="thumb" aria-hidden="true"></span>A report card for water<em class="here">You are here</em></a></div></div>
+    <div><p class="sk-label">Featured projects</p><div class="sk-cards"><a class="sk-card comp" href="fischer-tropsch.html"><span class="thumb" aria-hidden="true"></span>Liquid fuels with tiny metal clusters</a><a class="sk-card comp" href="cote.html"><span class="thumb" aria-hidden="true"></span>Electrocatalysis: a catalyst that rebuilds itself</a><a class="sk-card comp" href="umaflow.html"><span class="thumb" aria-hidden="true"></span>UMAFlow: two months to seven minutes</a><a class="sk-card exp" href="hydrogen.html"><span class="thumb" aria-hidden="true"></span>Hydrogen from banana waste</a><a class="sk-card exp" href="water.html" aria-current="page"><span class="thumb" aria-hidden="true"></span>A report card for water<em class="here">You are here</em></a></div></div>
+    <div><p class="sk-label">More projects</p><div class="sk-cards"><a class="sk-card exp" href="thin-films.html"><span class="thumb" aria-hidden="true"></span>Growing films one layer at a time</a><a class="sk-card comp" href="ald.html"><span class="thumb" aria-hidden="true"></span>Painting platinum with atoms</a><a class="sk-card comp" href="ceria.html"><span class="thumb" aria-hidden="true"></span>Platinum-doped ceria and hydrogen</a></div></div>
    </div>
   </div>
   <div class="sk-row"><a class="sk" href="index.html#bridge"><b>Experiment meets theory</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="adsorption-lab.html"><b>Adsorption lab</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
   <div class="sk-row"><a class="sk" href="index.html#ventures"><b>Entrepreneurship</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#community"><b>Community</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#artifacts"><b>Artifacts</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
-  <div class="sk-row"><a class="sk" href="index.html#journey"><b>My path</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="cv.html"><b>CV</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#contact"><b>Contact</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
+  <div class="sk-row"><a class="sk" href="index.html#journey"><b>My path</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="cv.html"><b>CV</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="index.html#contact"><b>Contact</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a><a class="sk" href="credits.html"><b>Credits and sources</b><i aria-hidden="true"></i><i aria-hidden="true"></i></a></div>
  </div>
 </div></nav>
 <a class="backfab backbtn" href="index.html#card-water">← Back<span class="long">&nbsp;to where you were</span></a>
 </main>
 <footer class="site-foot"><div class="foot-in">
-<p>© 2026 Christian Andrade, Corvallis, Oregon. <a href="mailto:andradch@oregonstate.edu">andradch@oregonstate.edu</a></p>
-<p>Accessibility: semantic headings, a text description for every diagram, keyboard-friendly controls, colours checked for contrast and for colour-blind readers, and less motion when your device asks for it. Body text is set in Atkinson Hyperlegible, a typeface designed for readability. Atom drawings are simplified illustrations, not to scale.</p>
+<p>© 2026 Christian Andrade, Corvallis, Oregon. <a href="mailto:andradch@oregonstate.edu">andradch@oregonstate.edu</a> · <a href="credits.html">Credits and sources</a></p>
+<p>Accessibility: semantic headings, a text description for every diagram, keyboard-friendly controls, colors checked for contrast and for color-blind readers, and less motion when your device asks for it. Body text is set in Atkinson Hyperlegible, a typeface designed for readability. Atom drawings are simplified illustrations, not to scale.</p>
 </div></footer>
 <script>
 {
@@ -1044,7 +1075,7 @@ if(lab){
   const GRID=[null,null,'Ni','Cu','Ru','Rh','Pd','Ag',null,'Ir','Pt','Au'];
   let M='Pt',X='CO',SITE='top';
   const pt=lab.querySelector('.ptable');
-  pt.innerHTML=GRID.map(m=>m?`<button type="button" class="el" data-m="${m}" aria-pressed="${m===M}" aria-label="${NAME[m][1]}"><small>${NAME[m][0]}</small><b>${m}</b><span>${m==='Ru'?'(0001)':'(111)'}</span></button>`:'<span></span>').join('');
+  pt.innerHTML=GRID.map(m=>m?`<button type="button" class="el" data-m="${m}" aria-pressed="${m===M}" aria-label="${NAME[m][0]} ${m} ${m==='Ru'?'(0001)':'(111)'}, ${NAME[m][1]}"><small>${NAME[m][0]}</small> <b>${m}</b> <span>${m==='Ru'?'(0001)':'(111)'}</span></button>`:'<span></span>').join('');
   const fit=pts=>{const n=pts.length,mx=pts.reduce((s,p)=>s+p[0],0)/n,my=pts.reduce((s,p)=>s+p[1],0)/n;const a=pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/pts.reduce((s,p)=>s+(p[0]-mx)**2,0);return [a,my-a*mx];};
   const model=(x,m)=>{const train=Object.keys(ED).filter(k=>k!==m).map(k=>[ED[k],REF[x][k][0]]);const [a,b]=fit(train);return {a,b,pred:a*ED[m]+b};};
   const loo=x=>{const ms=Object.keys(ED);return ms.reduce((s,m)=>s+Math.abs(model(x,m).pred-REF[x][m][0]),0)/ms.length;};
@@ -1192,6 +1223,14 @@ document.querySelectorAll('a.backbtn').forEach(a=>a.addEventListener('click',e=>
 }));
 const fab=document.querySelector('.backfab');
 if(fab){const t=()=>fab.classList.toggle('show',scrollY>320);addEventListener('scroll',t,{passive:true});t();}
+
+/* keyboard access for boxes that scroll sideways (code, equations, consoles) */
+const markScroll=()=>{const used={};document.querySelectorAll('.code pre,.eq,.console,.guide pre').forEach(el=>{
+  if(el.scrollWidth<=el.clientWidth+1||el.dataset.scrollFocus)return;
+  let name=(el.closest('.code')?.querySelector('header b')||el.querySelector('b'))?.textContent?.trim()||'Content';
+  used[name]=(used[name]||0)+1;if(used[name]>1)name+=' '+used[name];
+  el.dataset.scrollFocus='1';el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label',name+' (scrolls sideways)');});};
+markScroll();addEventListener('resize',markScroll);
 
 /* CV: print and PDF download only where the page is not inside a sandboxed preview */
 let framed=true;try{framed=window.self!==window.top;}catch(e){}
